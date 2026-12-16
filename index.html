@@ -13,8 +13,8 @@ header,.card{background:var(--s1);border:1px solid var(--bd);border-radius:16px;
 header{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .brand{font-size:17px;font-weight:800;color:var(--ac)}
 .brand span{display:block;font-size:11px;color:var(--mu)}
-.hdr-btns{display:flex;gap:8px;align-items:center}
-.home-btn{background:var(--s2);border:1px solid var(--bd);color:var(--tx);border-radius:9px;padding:6px 10px;font-size:14px;font-weight:800;cursor:pointer}
+.hdr-btns{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.icon-btn{background:var(--s2);border:1px solid var(--bd);color:var(--tx);border-radius:9px;padding:6px 9px;font-size:13px;font-weight:800;cursor:pointer}
 .hide{display:none!important}
 h2{font-size:16px;margin-bottom:10px}
 h3{font-size:12px;color:var(--bl);text-transform:uppercase;margin-bottom:8px}
@@ -34,6 +34,7 @@ input,select{width:100%;background:var(--bg);border:1px solid var(--bd);color:va
 .btn{width:100%;border:none;padding:12px;border-radius:11px;font-size:14px;font-weight:800;cursor:pointer}
 .green{background:var(--ac);color:#052e16}
 .amber{background:var(--am);color:#1c1917}
+.redbtn{background:var(--rd);color:#fff}
 .sec{background:var(--s2);color:var(--tx);border:1px solid var(--bd)}
 .coin-box{text-align:center;padding:16px;background:var(--bg);border:1px dashed var(--bd);border-radius:14px;margin:12px 0}
 .coin{width:76px;height:76px;border-radius:50%;background:linear-gradient(135deg,#fbbf24,#d97706);color:#111;font-weight:900;display:flex;align-items:center;justify-content:center;margin:0 auto 10px}
@@ -48,13 +49,12 @@ input,select{width:100%;background:var(--bg);border:1px solid var(--bd);color:va
 .sub{display:flex;justify-content:space-between;font-size:12px;color:var(--bl);padding-top:8px;border-top:1px solid rgba(255,255,255,.08)}
 .last-w{margin-top:8px;background:rgba(239,68,68,.14);border:1px solid rgba(239,68,68,.45);color:#fecaca;padding:6px 10px;border-radius:9px;font-size:11.5px;font-weight:700}
 .alert{background:rgba(245,158,11,.16);border:1px solid var(--am);color:#fde68a;padding:9px 12px;border-radius:11px;font-size:12.5px;font-weight:700}
+.sync-bar{background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.35);color:#bae6fd;padding:7px 11px;border-radius:10px;font-size:11.5px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
 .red-pop{margin-top:8px;background:rgba(239,68,68,.18);border:1px solid var(--rd);color:#fca5a5;padding:7px 10px;border-radius:9px;font-size:12px;font-weight:800}
 table{width:100%;border-collapse:collapse;font-size:12.5px}
 th{text-align:left;color:var(--mu);font-size:10.5px;padding-bottom:6px;border-bottom:1px solid var(--bd)}
 td{padding:6px 0;border-bottom:1px solid rgba(255,255,255,.05)}
 .st-tag{font-size:10.5px;color:var(--mu);display:block}
-.st-out{color:#fca5a5}
-.st-rh{color:#fde68a}
 .r{text-align:right}
 .lnk{background:none;border:none;color:var(--bl);font-size:12px;font-weight:700;cursor:pointer}
 .pen-btn{background:var(--s2);border:1px solid var(--bd);color:var(--bl);border-radius:8px;padding:3px 7px;font-size:12px;cursor:pointer;line-height:1}
@@ -71,12 +71,14 @@ td{padding:6px 0;border-bottom:1px solid rgba(255,255,255,.05)}
 .fow-chip{background:var(--bg);border:1px solid var(--bd);border-radius:9px;padding:5px 8px;font-size:11.5px;color:#e2e8f0}
 .pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .k{padding:12px 6px;border-radius:12px;border:1px solid var(--bd);background:var(--s2);color:var(--tx);font-size:13.5px;font-weight:800;cursor:pointer}
-.bg{position:fixed;inset:0;background:rgba(2,6,23,.85);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+.bg{position:fixed;inset:0;background:rgba(2,6,23,.86);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+.req-bg{z-index:90}
 .mod{position:relative;background:var(--s1);border:1px solid var(--bd);border-radius:16px;padding:16px;width:100%;max-width:400px}
-.hist-mod{max-width:500px;max-height:85vh;overflow-y:auto}
+.wide-mod{max-width:510px;max-height:86vh;overflow-y:auto}
 .hist-item{background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:10px}
-.hist-head{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:6px}
+.hist-head{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:4px}
 .hist-win{font-size:13.5px;font-weight:800;color:var(--ac)}
+.hist-meta{font-size:11.5px;color:#cbd5e1;margin-bottom:4px}
 .hist-potm{font-size:12px;color:#fbbf24;font-weight:700;margin-bottom:8px}
 .x-btn{position:absolute;top:12px;right:12px;width:30px;height:30px;border-radius:50%;border:1px solid var(--bd);background:var(--s2);color:var(--tx);font-size:16px;font-weight:800;line-height:1;cursor:pointer}
 .wkt-blink{position:fixed;inset:0;pointer-events:none;background:rgba(239,68,68,.42);z-index:75;animation:slowBlink2 1.6s ease-in-out forwards}
@@ -107,8 +109,9 @@ td{padding:6px 0;border-bottom:1px solid rgba(255,255,255,.05)}
   <header>
     <div class="brand">SCORE CHUSKO MAMA<span>Fast Match Live Scorer</span></div>
     <div class="hdr-btns">
-      <button type="button" class="home-btn" title="Previous Matches &amp; Scorecards" onclick="openHistory()">&#127968;</button>
-      <button type="button" class="sec" style="padding:6px 10px;border-radius:9px;font-size:12px;font-weight:700;cursor:pointer" onclick="resetAll()">New Match</button>
+      <button type="button" class="icon-btn" title="Search Matches &amp; Live Room" onclick="openSearch()">&#128269;</button>
+      <button type="button" class="icon-btn" title="Match History &amp; Scorecards" onclick="openHistory()">&#127968;</button>
+      <button type="button" class="sec" style="padding:6px 10px;border-radius:9px;font-size:12px;font-weight:700;cursor:pointer" onclick="guardedAction('resetAll')">New Match</button>
     </div>
   </header>
   <section id="pSetup" class="card">
@@ -127,7 +130,7 @@ td{padding:6px 0;border-bottom:1px solid rgba(255,255,255,.05)}
       <div><label>Enni Overs Match?</label><input id="mOvers" type="number" min="1" value="6" oninput="persistState()"></div>
       <div><label>1 Bowler Over Limit</label><input id="bLimit" type="number" min="1" value="4" oninput="persistState()"></div>
     </div>
-    <button type="button" class="btn green" onclick="toToss()">Toss Page Ki Vellu</button>
+    <button type="button" class="btn green" onclick="guardedAction('toToss')">Toss Page Ki Vellu</button>
   </section>
   <section id="pToss" class="card hide">
     <h2>2. Toss Time</h2>
@@ -136,18 +139,19 @@ td{padding:6px 0;border-bottom:1px solid rgba(255,255,255,.05)}
       <button type="button" id="btnH" class="btn sec" onclick="setCall('Heads')">Heads</button>
       <button type="button" id="btnT" class="btn sec" onclick="setCall('Tails')">Tails</button>
     </div>
-    <button type="button" class="btn amber" onclick="flipCoin()">Flip Coin</button>
+    <button type="button" class="btn amber" onclick="guardedAction('flipCoin')">Flip Coin</button>
     <div class="coin-box"><div id="coin" class="coin">TOSS</div><div id="tossMsg" style="font-size:14px;font-weight:700">Heads leda Tails select chesi Flip Coin nokku!</div></div>
-    <div id="tossChoice" class="hide"><label id="winPrompt">Gelichina Team Decision:</label><div class="row"><button type="button" class="btn green" onclick="pickRole('BAT')">Batting</button><button type="button" class="btn sec" onclick="pickRole('BOWL')">Bowling</button></div></div>
+    <div id="tossChoice" class="hide"><label id="winPrompt">Gelichina Team Decision:</label><div class="row"><button type="button" class="btn green" onclick="guardedAction('pickRole','BAT')">Batting</button><button type="button" class="btn sec" onclick="guardedAction('pickRole','BOWL')">Bowling</button></div></div>
   </section>
-  <section id="pOpeners" class="card hide">
+    <section id="pOpeners" class="card hide">
     <h2 id="openTitle">3. Openers &amp; Bowler</h2>
     <label>First Batting - Striker</label><select id="sSel" style="margin-bottom:10px"></select>
     <label>First Batting - Non-Striker</label><select id="nsSel" style="margin-bottom:10px"></select>
     <label>Opening Bowler</label><select id="bSel" style="margin-bottom:14px"></select>
-    <button type="button" class="btn green" onclick="startGame()">Match Start Cheyyi</button>
+    <button type="button" class="btn green" onclick="guardedAction('startGame')">Match Start Cheyyi</button>
   </section>
-    <section id="pLive" class="hide" style="display:flex;flex-direction:column;gap:10px">
+  <section id="pLive" class="hide" style="display:flex;flex-direction:column;gap:10px">
+    <div class="sync-bar"><span id="roomCodeLbl">Room: -</span><span id="accessLbl">Scorer Access: Active</span></div>
     <div class="banner">
       <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--mu)"><span style="color:var(--ac);font-weight:800">LIVE - <span id="innLbl">1st Innings</span></span><span id="tossBadge"></span></div>
       <div class="sc-row"><strong id="batLbl" style="font-size:18px">Team</strong><div><span id="scLbl" class="big">0/0</span> <span id="ovLbl" style="font-size:13px;color:var(--mu)">(0.0/6)</span></div></div>
@@ -156,9 +160,9 @@ td{padding:6px 0;border-bottom:1px solid rgba(255,255,255,.05)}
     </div>
     <div id="alertBox" class="alert hide"></div>
     <div class="card">
-      <div style="display:flex;justify-content:space-between;margin-bottom:6px"><h3 style="margin:0">Current Batters</h3><div class="act-grp"><button type="button" class="pen-btn" onclick="openEditCreaseBat()">&#9998;</button><button type="button" class="lnk" style="color:#fde68a" onclick="openRetireHurt()">Retire Hurt</button><button type="button" class="lnk" onclick="swapStrike()">Strike Marchu</button></div></div>
+      <div style="display:flex;justify-content:space-between;margin-bottom:6px"><h3 style="margin:0">Current Batters</h3><div class="act-grp"><button type="button" class="pen-btn" onclick="guardedAction('openEditCreaseBat')">&#9998;</button><button type="button" class="lnk" style="color:#fde68a" onclick="guardedAction('openRetireHurt')">Retire Hurt</button><button type="button" class="lnk" onclick="guardedAction('swapStrike')">Strike Marchu</button></div></div>
       <table><thead><tr><th>Batter</th><th class="r">R</th><th class="r">B</th><th class="r">4s</th><th class="r">6s</th><th class="r">SR</th></tr></thead><tbody id="batBody"></tbody></table>
-      <div style="display:flex;justify-content:space-between;margin-top:12px;margin-bottom:6px"><h3 style="margin:0">Current Bowler (Max <span id="capLbl">4</span> ov)</h3><div class="act-grp"><button type="button" id="bowlPenBtn" class="pen-btn" onclick="openEditBowler()">&#9998;</button><button type="button" class="lnk" style="color:#fca5a5" onclick="openInjury()">Bowler Injury</button></div></div>
+      <div style="display:flex;justify-content:space-between;margin-top:12px;margin-bottom:6px"><h3 style="margin:0">Current Bowler (Max <span id="capLbl">4</span> ov)</h3><div class="act-grp"><button type="button" id="bowlPenBtn" class="pen-btn" onclick="guardedAction('openEditBowler')">&#9998;</button><button type="button" class="lnk" style="color:#fca5a5" onclick="guardedAction('openInjury')">Bowler Injury</button></div></div>
       <table><thead><tr><th>Bowler</th><th class="r">O</th><th class="r">R</th><th class="r">W</th><th class="r">ECO</th></tr></thead><tbody id="bowlBody"></tbody></table>
     </div>
     <div class="card" style="padding:11px 14px">
@@ -169,10 +173,10 @@ td{padding:6px 0;border-bottom:1px solid rgba(255,255,255,.05)}
     <div class="card">
       <h3>Ball Update</h3>
       <div class="pad">
-        <button type="button" class="k" onclick="ball('0')">0</button><button type="button" class="k" onclick="ball('1')">1 Run</button><button type="button" class="k" onclick="ball('2')">2 Runs</button>
-        <button type="button" class="k" onclick="ball('3')">3 Runs</button><button type="button" class="k" style="border-color:var(--bl);color:var(--bl)" onclick="ball('4')">4 Runs</button><button type="button" class="k" style="border-color:var(--ac);color:var(--ac)" onclick="ball('6')">6 Runs</button>
-        <button type="button" class="k pw" onclick="ball('W')">W (Wicket)</button><button type="button" class="k pex" onclick="ball('Wd')">Wd (Wide)</button><button type="button" class="k pex" onclick="ball('Nb')">Nb (No Ball)</button>
-        <button type="button" class="k" style="grid-column:1 / -1" onclick="undo()">Undo</button>
+        <button type="button" class="k" onclick="guardedAction('ball','0')">0</button><button type="button" class="k" onclick="guardedAction('ball','1')">1 Run</button><button type="button" class="k" onclick="guardedAction('ball','2')">2 Runs</button>
+        <button type="button" class="k" onclick="guardedAction('ball','3')">3 Runs</button><button type="button" class="k" style="border-color:var(--bl);color:var(--bl)" onclick="guardedAction('ball','4')">4 Runs</button><button type="button" class="k" style="border-color:var(--ac);color:var(--ac)" onclick="guardedAction('ball','6')">6 Runs</button>
+        <button type="button" class="k pw" onclick="guardedAction('ball','W')">W (Wicket)</button><button type="button" class="k pex" onclick="guardedAction('ball','Wd')">Wd (Wide)</button><button type="button" class="k pex" onclick="guardedAction('ball','Nb')">Nb (No Ball)</button>
+        <button type="button" class="k" style="grid-column:1 / -1" onclick="guardedAction('undo')">Undo</button>
       </div>
     </div>
     <div class="card"><h3>Fall of Wickets (FOW)</h3><div id="fowBox" class="fow-list"><span style="font-size:12px;color:var(--mu)">Inka wickets padaledhu</span></div></div>
@@ -187,7 +191,7 @@ td{padding:6px 0;border-bottom:1px solid rgba(255,255,255,.05)}
   <section id="pRes" class="card hide" style="text-align:center">
     <h2>Match Result</h2><p id="resMain" style="font-size:18px;font-weight:800;color:var(--ac);margin:12px 0"></p><p id="resSub" style="font-size:13px;color:var(--mu);margin-bottom:10px"></p>
     <div class="potm-card"><span class="potm-badge">&#127942; Player of the Match</span><div id="potmName" class="potm-name">-</div><div id="potmPerf" class="potm-stats">-</div></div>
-    <button type="button" class="btn green" onclick="resetAll()">Kotha Match Start Cheyyi</button>
+    <button type="button" class="btn green" onclick="guardedAction('resetAll')">Kotha Match Start Cheyyi</button>
   </section>
 </div>
 <div id="modal" class="bg hide">
@@ -199,22 +203,65 @@ td{padding:6px 0;border-bottom:1px solid rgba(255,255,255,.05)}
     <div id="nextBatWrap" class="hide" style="margin-bottom:14px"><label>Next Batter Evaru?</label><select id="mSel"></select></div>
     <div id="editBallWrap" class="hide" style="margin-bottom:14px"><label>Kotha Ball Value Select Cheyyi:</label><select id="editBallSel"><option value="0">0 (Dot)</option><option value="1">1 Run</option><option value="2">2 Runs</option><option value="3">3 Runs</option><option value="4">4 Runs</option><option value="6">6 Runs</option><option value="Wd">Wd (Wide)</option><option value="Nb">Nb (No Ball)</option></select></div>
     <div id="otherSelWrap" class="hide" style="margin-bottom:14px"><select id="oSel" onchange="checkBowlWarn()"></select><div id="bowlWarn" class="red-pop hide"></div></div>
-    <button type="button" class="btn green" onclick="confirmModal()">Confirm</button>
+    <button type="button" class="btn green" onclick="guardedAction('confirmModal')">Confirm</button>
   </div>
 </div>
 <div id="histModal" class="bg hide">
-  <div class="mod hist-mod">
+  <div class="mod wide-mod">
     <button type="button" class="x-btn" onclick="closeHistory()">&times;</button>
-    <h2>&#127968; Previous Matches</h2>
-    <p style="font-size:12px;color:var(--mu);margin-bottom:12px">Winner, Player of the Match &amp; Scorecards:</p>
+    <h2>&#127968; Match History</h2>
+    <p style="font-size:12px;color:var(--mu);margin-bottom:12px">Date, Teams, Overs, Result, POTM &amp; Full Scorecards:</p>
     <div id="histList"></div>
   </div>
 </div>
+<div id="searchModal" class="bg hide">
+  <div class="mod wide-mod">
+    <button type="button" class="x-btn" onclick="closeSearch()">&times;</button>
+    <h2>&#128269; Search Matches &amp; Live Room</h2>
+    <label>Search (e.g. Nani vs Rahul, RR vs MI, player, date)</label>
+    <input id="searchInput" placeholder="Type match or player name..." oninput="runSearch()" style="margin-bottom:10px">
+    <div class="row" style="margin-bottom:12px">
+      <input id="joinCodeInput" placeholder="Live Room Code (e.g. RR-MI-123)">
+      <button type="button" class="btn amber" style="flex:0 0 auto;width:auto;padding:9px 14px" onclick="requestLiveJoin()">Join Live</button>
+    </div>
+    <div id="searchStatus" style="font-size:12px;color:var(--bl);margin-bottom:10px"></div>
+    <div id="searchResults"></div>
+  </div>
+</div>
+<div id="reqModal" class="bg req-bg hide">
+  <div class="mod" style="text-align:center">
+    <h2>Live Scoring Request</h2>
+    <p id="reqText" style="font-size:13.5px;color:#e2e8f0;margin:10px 0 16px">Mee friend live match score veyadaniki permission aduguthunnadu!</p>
+    <div class="row">
+      <button type="button" class="btn green" onclick="respondJoinRequest(true)">Accept</button>
+      <button type="button" class="btn redbtn" onclick="respondJoinRequest(false)">Ignore</button>
+    </div>
+  </div>
+</div>
 <script>
-const N=13,STORE_KEY='scm_state_v1',HIST_KEY='scm_history_v1';
-const g={page:'pSetup',t1:{name:'Team 1',p:Array(N).fill(''),cap:0},t2:{name:'Team 2',p:Array(N).fill(''),cap:0},p1:[],p2:[],c1:'',c2:'',mOv:6,bLim:4,call:'Heads',win:1,bat:1,bowl:2,inn:1,tgt:null,inn1Txt:'',runs:0,wkts:0,balls:0,s:'',ns:'',b:'',lastB:'',lastWkt:'',out:[],outInfo:{},rh:[],inj:[],done:[],fow:[],alert:'',bStat:{},wStat:{},fStat:{},ov:[],prevOv:[],prevOvRuns:null,hist:[],mode:'',editIdx:null,potmName:'',potmPerf:'',resMain:'',resSub:'',savedMatch:false};
+const N=13,STORE_KEY='scm_state_v2',HIST_KEY='scm_history_v2',DEV_KEY='scm_dev_id_v1',SYNC_API='https://kvdb.io/api/v1/scm_live_';
+const g={page:'pSetup',roomId:'',t1:{name:'Team 1',p:Array(N).fill(''),cap:0},t2:{name:'Team 2',p:Array(N).fill(''),cap:0},p1:[],p2:[],c1:'',c2:'',mOv:6,bLim:4,call:'Heads',win:1,bat:1,bowl:2,inn:1,tgt:null,inn1Txt:'',runs:0,wkts:0,balls:0,s:'',ns:'',b:'',lastB:'',lastWkt:'',out:[],outInfo:{},rh:[],inj:[],done:[],fow:[],alert:'',bStat:{},wStat:{},fStat:{},ov:[],prevOv:[],prevOvRuns:null,hist:[],mode:'',editIdx:null,potmName:'',potmPerf:'',resMain:'',resSub:'',savedMatch:false,matchDate:'',canScore:true,pendingReq:null,rev:0};
+const devId=localStorage.getItem(DEV_KEY)||('dev_'+Math.random().toString(36).slice(2,9));
+localStorage.setItem(DEV_KEY,devId);
 let matchHistory=JSON.parse(localStorage.getItem(HIST_KEY)||'[]');
-function persistState(){try{localStorage.setItem(STORE_KEY,JSON.stringify(g))}catch(_e){}}
+let actionBusy=false;
+const bc=('BroadcastChannel' in window)?new BroadcastChannel('scm_live_channel'):null;
+
+const fnMap={resetAll,toToss,flipCoin,pickRole,startGame,openEditCreaseBat,openRetireHurt,swapStrike,openEditBowler,openInjury,ball,undo,confirmModal};
+function guardedAction(name,...args){
+  if(actionBusy)return;
+  if(!g.canScore&&['ball','undo','confirmModal','openEditCreaseBat','openRetireHurt','swapStrike','openEditBowler','openInjury'].includes(name)){
+    return alert('Ee match ki scoring access ledu (Ignore chesaru / owner matrame score veyagaladu).');
+  }
+  actionBusy=true;
+  try{if(typeof fnMap[name]==='function')fnMap[name](...args)}finally{setTimeout(()=>{actionBusy=false},80)}
+}
+function persistState(){
+  g.rev=(g.rev||0)+1;
+  try{localStorage.setItem(STORE_KEY,JSON.stringify(g))}catch(_e){}
+  if(g.page==='pLive'||g.page==='pRes'||g.page==='pOpeners'||g.page==='pToss')upsertLiveSnapshot();
+  pushCloudSync();
+}
 function persistHistory(){try{localStorage.setItem(HIST_KEY,JSON.stringify(matchHistory))}catch(_e){}}
 function updatePlayerName(t,i,v){(t===1?g.t1:g.t2).p[i]=v;persistState()}
 function renderSlots(n){const o=n===1?g.t1:g.t2,box=document.getElementById('box'+n);if(!box)return;box.innerHTML=o.p.map((v,i)=>`<div class="slot"><span>P${i+1}</span><input placeholder="Player ${i+1}" value="${String(v).replace(/"/g,'&quot;')}" oninput="updatePlayerName(${n},${i},this.value)"><button type="button" class="cap ${o.cap===i?'on':''}" onclick="setCap(${n},${i})">${o.cap===i?'* Capt':'Capt'}</button></div>`).join('')}
@@ -234,11 +281,18 @@ function showSetupMsg(msg){
   if(!box){box=document.createElement('div');box.id='setupErrBox';box.className='red-pop';box.style.marginBottom='10px';const btn=document.querySelector('#pSetup .btn.green');if(btn)btn.parentNode.insertBefore(box,btn)}
   box.textContent=msg;box.classList.remove('hide');
 }
+function makeRoomCode(n1,n2){
+  const a=(n1||'T1').replace(/[^a-zA-Z0-9]/g,'').slice(0,3).toUpperCase()||'T1';
+  const b=(n2||'T2').replace(/[^a-zA-Z0-9]/g,'').slice(0,3).toUpperCase()||'T2';
+  return `${a}-${b}-${Math.floor(100+Math.random()*900)}`;
+}
 function toToss(){
   const n1=(document.getElementById('t1Name')?.value||'').trim()||'Team 1',n2=(document.getElementById('t2Name')?.value||'').trim()||'Team 2',p1=readBox('box1'),p2=readBox('box2'),mOv=parseInt(document.getElementById('mOvers')?.value,10)||6,bLim=parseInt(document.getElementById('bLimit')?.value,10)||4;
   if(p1.length<2||p2.length<2){showSetupMsg('Rendu teams lo kaneesam 2 players names enter cheyyi mama!');return}
   const errBox=document.getElementById('setupErrBox');if(errBox)errBox.classList.add('hide');
-  Object.assign(g,{p1,p2,c1:p1[g.t1.cap]||p1[0],c2:p2[g.t2.cap]||p2[0],mOv,bLim});g.t1.name=n1;g.t2.name=n2;
+  const roomId=g.roomId||makeRoomCode(n1,n2);
+  const matchDate=g.matchDate||new Date().toLocaleString('en-IN',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+  Object.assign(g,{roomId,matchDate,p1,p2,c1:p1[g.t1.cap]||p1[0],c2:p2[g.t2.cap]||p2[0],mOv,bLim,canScore:true});g.t1.name=n1;g.t2.name=n2;
   document.getElementById('callerSel').innerHTML=`<option value="1">${n1} (${g.c1} C)</option><option value="2">${n2} (${g.c2} C)</option>`;setCall('Heads');
   document.getElementById('tossChoice')?.classList.add('hide');document.getElementById('coin').textContent='TOSS';document.getElementById('tossMsg').textContent='Heads leda Tails select chesi Flip Coin nokku!';goPage('pToss');
 }
@@ -251,9 +305,9 @@ function flipCoin(){
 function pickRole(role){const o=g.win===1?2:1;g.bat=role==='BAT'?g.win:o;g.bowl=role==='BAT'?o:g.win;document.getElementById('tossBadge').textContent=`${g.win===1?g.t1.name:g.t2.name} (${role})`;setupOpeners()}
 const players=t=>t===1?g.p1:g.p2,tName=t=>t===1?g.t1.name:g.t2.name,capName=t=>t===1?g.c1:g.c2,tagC=(p,t)=>p===capName(t)?`${p} (C)`:p,ovFmt=b=>`${Math.floor(b/6)}.${b%6}`;
 function setupOpeners(){document.getElementById('openTitle').textContent=`${g.inn===1?'1st':'2nd'} Innings: ${tName(g.bat)}`;const bp=players(g.bat),wp=players(g.bowl);document.getElementById('sSel').innerHTML=bp.map(p=>`<option value="${p}">${tagC(p,g.bat)}</option>`).join('');document.getElementById('nsSel').innerHTML=bp.map((p,i)=>`<option value="${p}" ${i===1?'selected':''}>${tagC(p,g.bat)}</option>`).join('');document.getElementById('bSel').innerHTML=wp.map(p=>`<option value="${p}">${tagC(p,g.bowl)}</option>`).join('');goPage('pOpeners')}
-function startGame(){const s=document.getElementById('sSel').value,ns=document.getElementById('nsSel').value,b=document.getElementById('bSel').value;if(s===ns)return alert('Striker & Non-Striker veru veru ga undali!');Object.assign(g,{runs:0,wkts:0,balls:0,s,ns,b,lastB:'',lastWkt:'',out:[],outInfo:{},rh:[],inj:[],done:[],fow:[],alert:'',bStat:{},wStat:{},fStat:{},ov:[],prevOv:[],prevOvRuns:null,hist:[],potmName:'',potmPerf:'',resMain:'',resSub:'',savedMatch:false});addB(s);addB(ns);addW(b);document.getElementById('capLbl').textContent=g.bLim;goPage('pLive');render()}
+function startGame(){const s=document.getElementById('sSel').value,ns=document.getElementById('nsSel').value,b=document.getElementById('bSel').value;if(s===ns)return alert('Striker & Non-Striker veru veru ga undali!');Object.assign(g,{runs:0,wkts:0,balls:0,s,ns,b,lastB:'',lastWkt:'',out:[],outInfo:{},rh:[],inj:[],done:[],fow:[],alert:'',bStat:{},wStat:{},fStat:{},ov:[],prevOv:[],prevOvRuns:null,hist:[],potmName:'',potmPerf:'',resMain:'',resSub:'',savedMatch:false,canScore:true});addB(s);addB(ns);addW(b);document.getElementById('capLbl').textContent=g.bLim;goPage('pLive');render()}
 const addB=p=>{if(!g.bStat[p])g.bStat[p]={r:0,b:0,f:0,sx:0}},addW=p=>{if(!g.wStat[p])g.wStat[p]={b:0,r:0,w:0}},addF=p=>{if(!g.fStat[p])g.fStat[p]={c:0,ro:0}},swapStrike=()=>{[g.s,g.ns]=[g.ns,g.s];render()};
-function playNoBallSiren(){
+  function playNoBallSiren(){
   try{
     const AudioCtx=window.AudioContext||window.webkitAudioContext;if(!AudioCtx)return;
     const ctx=new AudioCtx();if(ctx.state==='suspended')ctx.resume();
@@ -279,7 +333,7 @@ function triggerSix(batterName){
   wrap.classList.remove('hide');banner.style.animation='none';void banner.offsetWidth;banner.style.animation='sixPop 1.7s ease forwards';
   setTimeout(()=>{wrap.classList.add('hide');layer.innerHTML=''},2250);
 }
-  function ovRunsCalc(list){return list.reduce((a,item)=>(item.l==='Wd'||item.l==='Nb'||item.l==='W')?a+(item.l==='Wd'||item.l==='Nb'?1:0):a+(parseInt(item.l,10)||0),0)}
+function ovRunsCalc(list){return list.reduce((a,item)=>(item.l==='Wd'||item.l==='Nb'||item.l==='W')?a+(item.l==='Wd'||item.l==='Nb'?1:0):a+(parseInt(item.l,10)||0),0)}
 function finishOver(){g.prevOv=g.ov.slice();g.prevOvRuns=ovRunsCalc(g.ov);[g.s,g.ns]=[g.ns,g.s];g.lastB=g.b;g.ov=[]}
 function availBowlers(skipCur=false){return players(g.bowl).filter(p=>!g.inj.includes(p)&&(!skipCur||p!==g.b)&&((g.wStat[p]&&g.wStat[p].b)||0)<g.bLim*6)}
 function availNextBatters(skipPlayer=''){return players(g.bat).filter(p=>!g.out.includes(p)&&!g.rh.includes(p)&&p!==g.s&&p!==g.ns&&p!==skipPlayer)}
@@ -296,7 +350,7 @@ function ball(tp){
 }
 function openEditBowler(){const curW=g.wStat[g.b];if(curW&&curW.b>0)return alert('Ee over lo already balls vesaru! Over ayyaka or Injury option vaadu.');showModal('EDIT_BOWL')}
 function openEditCreaseBat(){const bs=g.bStat[g.s],nsB=g.bStat[g.ns];if((bs&&bs.b>0)||(nsB&&nsB.b>0))return alert('Crease lo unna batters already balls adaru! Retire Hurt option vaadu.');showModal('EDIT_BAT')}
-function openEditOverBall(idx){const item=g.ov[idx];if(!item||item.l==='W')return alert('Wicket ball ni Undo dwara marchukovali.');g.editIdx=idx;showModal('EDIT_BALL')}
+function openEditOverBall(idx){if(!g.canScore)return alert('Scoring access ledu mama.');const item=g.ov[idx];if(!item||item.l==='W')return alert('Wicket ball ni Undo dwara marchukovali.');g.editIdx=idx;showModal('EDIT_BALL')}
 function openInjury(){if(!availBowlers(true).length)return alert('Injury replacement kosam migilina bowlers leru!');showModal('INJ')}
 function openRetireHurt(){if(!availNextBatters().length)return alert('Retire hurt replacement kosam migilina batters leru!');showModal('RH')}
 function refreshNextBatters(){const whoSel=document.getElementById('outSel').value,avail=availNextBatters(whoSel),wrap=document.getElementById('nextBatWrap'),sel=document.getElementById('mSel');if(!avail.length){wrap.classList.add('hide');sel.innerHTML='';return}wrap.classList.remove('hide');sel.innerHTML=avail.map(p=>`<option value="${p}">${tagC(p,g.bat)}</option>`).join('')}
@@ -342,19 +396,15 @@ function confirmModal(){
   }else if(g.mode==='BOWL'){const v=document.getElementById('oSel').value;if(g.lastB&&v===g.lastB){checkBowlWarn();return}g.b=v;addW(v)}
   else if(g.mode==='INJ'){const v=document.getElementById('oSel').value;if(!g.inj.includes(g.b))g.inj.push(g.b);g.alert=`${g.b} injury -> ${v} bowling`;g.b=v;addW(v)}
   g.mode='';g.editIdx=null;document.getElementById('modal').classList.add('hide');render();
-}
-function computePotm(){
+  }
+  function computePotm(){
   const allP=[...new Set([...g.p1,...g.p2])].filter(Boolean);let best=null,bestPts=-1;
   allP.forEach(p=>{const b=g.bStat[p]||{r:0,b:0,f:0,sx:0},w=g.wStat[p]||{b:0,r:0,w:0},f=g.fStat[p]||{c:0,ro:0},pts=b.r+(b.f*2)+(b.sx*3)+(w.w*25)+(f.c*10)+(f.ro*10)-(w.r*0.25);if(pts>bestPts){bestPts=pts;best={name:p,r:b.r,b:b.b,w:w.w,wr:w.r,wb:w.b,c:f.c,ro:f.ro}}});
   if(!best)return{name:'-',perf:'-'};
   const parts=[`${best.r} runs (${best.b}b)`];if(best.w>0||best.wb>0)parts.push(`${best.w} wkts (${best.wr}/${ovFmt(best.wb)} ov)`);if(best.c>0)parts.push(`${best.c} catch${best.c>1?'es':''}`);if(best.ro>0)parts.push(`${best.ro} run-out`);
   return{name:best.name,perf:parts.join(' • ')};
 }
-function showPotm(){
-  const p=computePotm();g.potmName=p.name;g.potmPerf=p.perf;
-  document.getElementById('potmName').textContent=p.name;
-  document.getElementById('potmPerf').textContent=p.perf;
-}
+function showPotm(){const p=computePotm();g.potmName=p.name;g.potmPerf=p.perf;document.getElementById('potmName').textContent=p.name;document.getElementById('potmPerf').textContent=p.perf}
 function checkEnd(){
   const maxB=g.mOv*6,maxW=players(g.bat).length-1;
   if(g.inn===2&&g.runs>=g.tgt){endMatch(`${tName(g.bat)} ${maxW-g.wkts} wkt(s) tho gelichindhi!`);return true}
@@ -364,62 +414,160 @@ function checkEnd(){
   }
   return false;
 }
-function recordMatchToHistory(){
-  if(g.savedMatch)return;g.savedMatch=true;
+function buildMatchRecord(status='Completed',winnerTxt=''){
   const p=computePotm();
-  matchHistory.unshift({
-    id:Date.now(),
-    time:new Date().toLocaleString('en-IN',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}),
-    winner:g.resMain,
-    summary:g.resSub,
+  return {
+    id:g.roomId||'m_'+Date.now(),
+    roomId:g.roomId||'',
+    status,
+    date:g.matchDate||new Date().toLocaleString('en-IN',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}),
+    teams:`${g.t1.name} vs ${g.t2.name}`,
+    overs:`${g.mOv} Ov (${ovFmt(g.balls)} played)`,
+    winner:winnerTxt||g.resMain||'In Progress',
+    summary:g.resSub||`${g.inn1Txt?g.inn1Txt+' | ':''}${tName(g.bat)}: ${g.runs}/${g.wkts} (${ovFmt(g.balls)} ov)`,
     potmName:p.name,
     potmPerf:p.perf,
-    batTeam:tName(g.bat),
-    bowlTeam:tName(g.bowl),
-    batPlayers:g.p1.slice(),
-    bowlPlayers:g.p2.slice(),
+    batPlayers:players(g.bat).slice(),
+    bowlPlayers:players(g.bowl).slice(),
     bStat:JSON.parse(JSON.stringify(g.bStat)),
     wStat:JSON.parse(JSON.stringify(g.wStat)),
     out:g.out.slice(),
     outInfo:JSON.parse(JSON.stringify(g.outInfo)),
-    rh:g.rh.slice(),
-    inj:g.inj.slice()
-  });
-  matchHistory=matchHistory.slice(0,25);
+    rh:g.rh.slice()
+  };
+}
+function upsertLiveSnapshot(){
+  if(!g.t1.name||!g.t2.name||g.page==='pSetup')return;
+  const rec=buildMatchRecord('Live',`${tName(g.bat)} ${g.runs}/${g.wkts} (${ovFmt(g.balls)}/${g.mOv} ov)`);
+  const idx=matchHistory.findIndex(x=>x.id===rec.id);
+  if(idx>=0)matchHistory[idx]=rec;else matchHistory.unshift(rec);
+  matchHistory=matchHistory.slice(0,40);
+  persistHistory();
+}
+function recordMatchToHistory(){
+  if(g.savedMatch)return;g.savedMatch=true;
+  const rec=buildMatchRecord('Completed',g.resMain);
+  const idx=matchHistory.findIndex(x=>x.id===rec.id);
+  if(idx>=0)matchHistory[idx]=rec;else matchHistory.unshift(rec);
+  matchHistory=matchHistory.slice(0,40);
   persistHistory();
 }
 function endMatch(msg){
-  g.resMain=msg;
-  g.resSub=`${g.inn1Txt} | ${tName(g.bat)}: ${g.runs}/${g.wkts} (${ovFmt(g.balls)} ov)`;
-  document.getElementById('resMain').textContent=g.resMain;
-  document.getElementById('resSub').textContent=g.resSub;
+  g.resMain=msg;g.resSub=`${g.inn1Txt?g.inn1Txt+' | ':''}${tName(g.bat)}: ${g.runs}/${g.wkts} (${ovFmt(g.balls)} ov)`;
+  document.getElementById('resMain').textContent=g.resMain;document.getElementById('resSub').textContent=g.resSub;
   showPotm();recordMatchToHistory();goPage('pRes');
-  }
-  function openHistory(){
+}
+function renderMatchCardHtml(m){
+  const batRows=(m.batPlayers||[]).map(pl=>{
+    const x=(m.bStat&&m.bStat[pl])||{r:0,b:0,f:0,sx:0},sr=x.b?((x.r/x.b)*100).toFixed(1):'0.0';
+    const st=(m.out||[]).includes(pl)?`Out - ${(m.outInfo&&m.outInfo[pl])||'Out'}`:((m.rh||[]).includes(pl)?'Retired Hurt':'Not Out');
+    return `<tr><td><strong>${pl}</strong><span class="st-tag">${st}</span></td><td class="r">${x.r}</td><td class="r">${x.b}</td><td class="r">${x.f}</td><td class="r">${x.sx}</td><td class="r">${sr}</td></tr>`;
+  }).join('');
+  const bowlKeys=Object.keys(m.wStat||{}).filter(pl=>m.wStat[pl]&&m.wStat[pl].b>0);
+  const bowlRows=bowlKeys.length?bowlKeys.map(pl=>{const bw=m.wStat[pl],eco=bw.b?((bw.r/bw.b)*6).toFixed(2):'0.00';return `<tr><td><strong>${pl}</strong></td><td class="r">${ovFmt(bw.b)}</td><td class="r">${bw.r}</td><td class="r"><strong>${bw.w}</strong></td><td class="r">${eco}</td></tr>`}).join(''):`<tr><td colspan="5" style="color:var(--mu);font-size:11.5px">No bowling data</td></tr>`;
+  const joinBtn=(m.status==='Live'&&m.roomId)?`<button type="button" class="lnk" style="color:var(--am)" onclick="quickJoinFromCard('${m.roomId}')">Join Live (${m.roomId})</button>`:'';
+  return `<div class="hist-item"><div class="hist-head"><span class="hist-win">${m.teams} • ${m.status}</span><span style="font-size:11px;color:var(--mu)">${m.date}</span></div><div class="hist-meta">Overs: ${m.overs} | Result: <strong>${m.winner}</strong></div><div class="hist-meta">${m.summary}</div><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="hist-potm" style="margin:0">&#127942; POTM: ${m.potmName} (${m.potmPerf})</span>${joinBtn}</div><div style="font-size:11px;font-weight:800;color:var(--ac);margin-top:8px;margin-bottom:4px">BATTING CARD</div><table><thead><tr><th>Batter</th><th class="r">R</th><th class="r">B</th><th class="r">4s</th><th class="r">6s</th><th class="r">SR</th></tr></thead><tbody>${batRows}</tbody></table><div style="font-size:11px;font-weight:800;color:var(--bl);margin-top:10px;margin-bottom:4px">BOWLING CARD</div><table><thead><tr><th>Bowler</th><th class="r">O</th><th class="r">R</th><th class="r">W</th><th class="r">ECO</th></tr></thead><tbody>${bowlRows}</tbody></table></div>`;
+}
+function openHistory(){
   const box=document.getElementById('histList');
-  if(!matchHistory.length){
-    box.innerHTML=`<p style="font-size:13px;color:var(--mu);text-align:center;padding:14px 0">Inka previous matches levu mama. Match complete ayyaka ikkada scorecards tho vasthayi!</p>`;
-  }else{
-    box.innerHTML=matchHistory.map(m=>{
-      const batRows=(m.batPlayers||[]).map(pl=>{
-        const x=(m.bStat&&m.bStat[pl])||{r:0,b:0,f:0,sx:0};
-        const sr=x.b?((x.r/x.b)*100).toFixed(1):'0.0';
-        const st=(m.out||[]).includes(pl)?`Out - ${(m.outInfo&&m.outInfo[pl])||'Out'}`:((m.rh||[]).includes(pl)?'Retired Hurt':'Not Out');
-        return `<tr><td><strong>${pl}</strong><span class="st-tag">${st}</span></td><td class="r">${x.r}</td><td class="r">${x.b}</td><td class="r">${x.f}</td><td class="r">${x.sx}</td><td class="r">${sr}</td></tr>`;
-      }).join('');
-      const bowlKeys=Object.keys(m.wStat||{}).filter(pl=>m.wStat[pl]&&m.wStat[pl].b>0);
-      const bowlRows=bowlKeys.length?bowlKeys.map(pl=>{
-        const bw=m.wStat[pl];
-        const eco=bw.b?((bw.r/bw.b)*6).toFixed(2):'0.00';
-        return `<tr><td><strong>${pl}</strong></td><td class="r">${ovFmt(bw.b)}</td><td class="r">${bw.r}</td><td class="r"><strong>${bw.w}</strong></td><td class="r">${eco}</td></tr>`;
-      }).join(''):`<tr><td colspan="5" style="color:var(--mu);font-size:11.5px">No bowling data</td></tr>`;
-      return `<div class="hist-item"><div class="hist-head"><span class="hist-win">${m.winner}</span><span style="font-size:11px;color:var(--mu)">${m.time}</span></div><div style="font-size:12px;color:#cbd5e1;margin-bottom:4px">${m.summary}</div><div class="hist-potm">&#127942; POTM: ${m.potmName} (${m.potmPerf})</div><div style="font-size:11px;font-weight:800;color:var(--ac);margin-bottom:4px">BATTING CARD</div><table><thead><tr><th>Batter</th><th class="r">R</th><th class="r">B</th><th class="r">4s</th><th class="r">6s</th><th class="r">SR</th></tr></thead><tbody>${batRows}</tbody></table><div style="font-size:11px;font-weight:800;color:var(--bl);margin-top:10px;margin-bottom:4px">BOWLING CARD</div><table><thead><tr><th>Bowler</th><th class="r">O</th><th class="r">R</th><th class="r">W</th><th class="r">ECO</th></tr></thead><tbody>${bowlRows}</tbody></table></div>`;
-    }).join('');
-  }
+  box.innerHTML=matchHistory.length?matchHistory.map(renderMatchCardHtml).join(''):`<p style="font-size:13px;color:var(--mu);text-align:center;padding:14px 0">Inka matches save avaledhu mama.</p>`;
   document.getElementById('histModal').classList.remove('hide');
 }
 function closeHistory(){document.getElementById('histModal').classList.add('hide')}
+function openSearch(){document.getElementById('searchModal').classList.remove('hide');document.getElementById('searchStatus').textContent='';runSearch()}
+function closeSearch(){document.getElementById('searchModal').classList.add('hide')}
+function runSearch(){
+  const q=(document.getElementById('searchInput')?.value||'').trim().toLowerCase();
+  const list=matchHistory.filter(m=>{
+    if(!q)return true;
+    const hay=`${m.teams} ${m.winner} ${m.summary} ${m.potmName} ${m.date} ${m.roomId} ${(m.batPlayers||[]).join(' ')} ${(m.bowlPlayers||[]).join(' ')}`.toLowerCase();
+    return hay.includes(q);
+  });
+  document.getElementById('searchResults').innerHTML=list.length?list.map(renderMatchCardHtml).join(''):`<p style="font-size:12.5px;color:var(--mu);text-align:center;padding:10px 0">"${q}" ki matching match dorakaledhu.</p>`;
+  }
+  function quickJoinFromCard(code){document.getElementById('joinCodeInput').value=code;requestLiveJoin()}
+async function pushCloudSync(){
+  if(!g.roomId)return;
+  const payload={rev:g.rev,from:devId,state:g,req:g.pendingReq||null};
+  if(bc)bc.postMessage(payload);
+  try{await fetch(SYNC_API+encodeURIComponent(g.roomId),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})}catch(_e){}
+}
+async function pullCloudSync(){
+  if(!g.roomId)return;
+  try{
+    const res=await fetch(SYNC_API+encodeURIComponent(g.roomId),{cache:'no-store'});
+    if(!res.ok)return;
+    const data=await res.json();
+    if(!data||!data.state)return;
+    if(data.req&&data.req.from!==devId&&data.req.status==='pending'){
+      g.pendingReq=data.req;
+      document.getElementById('reqText').textContent=`${data.req.from} live match (${g.roomId}) score veyadaniki permission aduguthunnadu!`;
+      document.getElementById('reqModal').classList.remove('hide');
+    }
+    if(data.state.rev>(g.rev||0)&&data.from!==devId){
+      const keepAccess=g.canScore;
+      Object.assign(g,data.state);
+      g.canScore=keepAccess;
+      try{localStorage.setItem(STORE_KEY,JSON.stringify(g))}catch(_e){}
+      if(g.page==='pLive'||g.page==='pRes')render();
+      goPage(g.page||'pLive',{save:false});
+    }
+  }catch(_e){}
+}
+async function requestLiveJoin(){
+  const code=(document.getElementById('joinCodeInput')?.value||'').trim().toUpperCase();
+  if(!code)return alert('Room code enter cheyyi (e.g. RR-MI-123)!');
+  g.roomId=code;g.canScore=false;
+  const stEl=document.getElementById('searchStatus');
+  stEl.textContent=`Request sent for ${code}... Owner Accept/Ignore kosam wait chesthundhi.`;
+  const reqObj={id:Date.now(),from:devId,status:'pending'};
+  if(bc)bc.postMessage({type:'JOIN_REQ',roomId:code,req:reqObj});
+  try{await fetch(SYNC_API+encodeURIComponent(code)+'_req',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(reqObj)})}catch(_e){}
+  let tries=0;
+  const timer=setInterval(async()=>{
+    tries++;
+    try{
+      const r=await fetch(SYNC_API+encodeURIComponent(code)+'_req',{cache:'no-store'});
+      if(r.ok){
+        const info=await r.json();
+        if(info&&info.from===devId&&info.status==='accepted'){
+          clearInterval(timer);g.canScore=true;stEl.textContent='Accepted! Live scoring access icharu.';
+          await pullCloudSync();closeSearch();goPage(g.page||'pLive');render();return;
+        }
+        if(info&&info.from===devId&&info.status==='ignored'){
+          clearInterval(timer);g.canScore=false;stEl.textContent='Ignored! Scoring access ledu (view matrame).';return;
+        }
+      }
+    }catch(_e){}
+    if(tries>=12){clearInterval(timer);stEl.textContent='No response yet. Try again or check room code.'}
+  },1500);
+}
+async function respondJoinRequest(accepted){
+  document.getElementById('reqModal').classList.add('hide');
+  const req=g.pendingReq;g.pendingReq=null;
+  if(!req)return;
+  const updated={...req,status:accepted?'accepted':'ignored'};
+  if(bc)bc.postMessage({type:'JOIN_RES',roomId:g.roomId,req:updated});
+  try{await fetch(SYNC_API+encodeURIComponent(g.roomId)+'_req',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(updated)})}catch(_e){}
+}
+if(bc){
+  bc.onmessage=ev=>{
+    const d=ev.data;if(!d)return;
+    if(d.type==='JOIN_REQ'&&g.roomId&&d.roomId===g.roomId&&d.req.from!==devId&&g.canScore){
+      g.pendingReq=d.req;
+      document.getElementById('reqText').textContent=`${d.req.from} live match (${g.roomId}) score veyadaniki permission aduguthunnadu!`;
+      document.getElementById('reqModal').classList.remove('hide');
+    }else if(d.state&&d.state.rev>(g.rev||0)&&d.from!==devId){
+      const keepAccess=g.canScore;Object.assign(g,d.state);g.canScore=keepAccess;
+      try{localStorage.setItem(STORE_KEY,JSON.stringify(g))}catch(_e){}
+      goPage(g.page||'pLive',{save:false});if(g.page==='pLive')render();
+    }
+  };
+}
+setInterval(()=>{if(g.roomId)pullCloudSync()},2500);
 function render(){
+  document.getElementById('roomCodeLbl').textContent=`Room: ${g.roomId||'-'}`;
+  document.getElementById('accessLbl').textContent=g.canScore?'Scorer Access: Active':'View Only (Locked)';
   document.getElementById('innLbl').textContent=g.inn===1?'1st Innings':'2nd Innings';document.getElementById('batLbl').textContent=tName(g.bat);document.getElementById('scLbl').textContent=`${g.runs}/${g.wkts}`;document.getElementById('ovLbl').textContent=`(${ovFmt(g.balls)}/${g.mOv} ov)`;
   document.getElementById('crrLbl').textContent=`CRR: ${g.balls?((g.runs/g.balls)*6).toFixed(2):'0.00'}`;document.getElementById('tgtLbl').textContent=g.inn===2?`Target ${g.tgt} - Need ${Math.max(0,g.tgt-g.runs)} off ${g.mOv*6-g.balls}b`:`Bowling: ${tName(g.bowl)}`;
   const lw=document.getElementById('lastWktBox');if(g.lastWkt){lw.textContent=`Last Wkt: ${g.lastWkt}`;lw.classList.remove('hide')}else lw.classList.add('hide');
@@ -434,51 +582,39 @@ function render(){
   document.getElementById('fowBox').innerHTML=g.fow.length?g.fow.map(x=>`<span class="fow-chip">${x}</span>`).join(''):`<span style="font-size:12px;color:var(--mu)">Inka wickets padaledhu</span>`;
   document.getElementById('fullBatBody').innerHTML=players(g.bat).map(p=>{
     const x=g.bStat[p]||{r:0,b:0,f:0,sx:0},sr=x.b?((x.r/x.b)*100).toFixed(1):'0.0',isOut=g.out.includes(p),isRh=g.rh.includes(p),isCur=p===g.s||p===g.ns;
-    let stText='Yet to bat',stClass='';if(isOut){stText=`Out - ${g.outInfo[p]||'Out'}`;stClass='st-out'}else if(isRh){stText='Retired Hurt';stClass='st-rh'}else if(isCur)stText=p===g.s?'Batting *':'Not Out';
-    return `<tr><td><strong>${tagC(p,g.bat)}</strong><span class="st-tag ${stClass}">${stText}</span></td><td class="r"><strong>${x.r}</strong></td><td class="r">${x.b}</td><td class="r">${x.f}</td><td class="r">${x.sx}</td><td class="r">${sr}</td></tr>`;
+    let stText='Yet to bat';if(isOut)stText=`Out - ${g.outInfo[p]||'Out'}`;else if(isRh)stText='Retired Hurt';else if(isCur)stText=p===g.s?'Batting *':'Not Out';
+    return `<tr><td><strong>${tagC(p,g.bat)}</strong><span class="st-tag">${stText}</span></td><td class="r"><strong>${x.r}</strong></td><td class="r">${x.b}</td><td class="r">${x.f}</td><td class="r">${x.sx}</td><td class="r">${sr}</td></tr>`;
   }).join('');
   const bowledList=Object.keys(g.wStat).filter(p=>g.wStat[p]&&g.wStat[p].b>0);
   document.getElementById('fullBowlBody').innerHTML=bowledList.length?bowledList.map(p=>{const bw=g.wStat[p],bEco=bw.b?((bw.r/bw.b)*6).toFixed(2):'0.00',injTxt=g.inj.includes(p)?' (Injured)':'';return `<tr><td><strong>${tagC(p,g.bowl)}${injTxt}</strong></td><td class="r">${ovFmt(bw.b)}</td><td class="r">${bw.r}</td><td class="r"><strong>${bw.w}</strong></td><td class="r">${bEco}</td></tr>`}).join(''):`<tr><td colspan="5" style="color:var(--mu);font-size:12px">Inka bowling start avvaledhu</td></tr>`;
-  persistState();
+  if(g.page==='pLive'||g.page==='pRes'||g.page==='pOpeners'||g.page==='pToss')upsertLiveSnapshot();
+  try{localStorage.setItem(STORE_KEY,JSON.stringify(g))}catch(_e){}
+  pushCloudSync();
 }
 function resetAll(){
   localStorage.removeItem(STORE_KEY);
-  Object.assign(g,{page:'pSetup',t1:{name:'Team 1',p:Array(N).fill(''),cap:0},t2:{name:'Team 2',p:Array(N).fill(''),cap:0},p1:[],p2:[],c1:'',c2:'',mOv:6,bLim:4,call:'Heads',win:1,bat:1,bowl:2,inn:1,tgt:null,inn1Txt:'',runs:0,wkts:0,balls:0,s:'',ns:'',b:'',lastB:'',lastWkt:'',out:[],outInfo:{},rh:[],inj:[],done:[],fow:[],alert:'',bStat:{},wStat:{},fStat:{},ov:[],prevOv:[],prevOvRuns:null,hist:[],mode:'',editIdx:null,potmName:'',potmPerf:'',resMain:'',resSub:'',savedMatch:false});
+  Object.assign(g,{page:'pSetup',roomId:'',t1:{name:'Team 1',p:Array(N).fill(''),cap:0},t2:{name:'Team 2',p:Array(N).fill(''),cap:0},p1:[],p2:[],c1:'',c2:'',mOv:6,bLim:4,call:'Heads',win:1,bat:1,bowl:2,inn:1,tgt:null,inn1Txt:'',runs:0,wkts:0,balls:0,s:'',ns:'',b:'',lastB:'',lastWkt:'',out:[],outInfo:{},rh:[],inj:[],done:[],fow:[],alert:'',bStat:{},wStat:{},fStat:{},ov:[],prevOv:[],prevOvRuns:null,hist:[],mode:'',editIdx:null,potmName:'',potmPerf:'',resMain:'',resSub:'',savedMatch:false,matchDate:'',canScore:true,pendingReq:null,rev:0});
   document.getElementById('t1Name').value='';document.getElementById('t2Name').value='';document.getElementById('mOvers').value='6';document.getElementById('bLimit').value='4';
   document.getElementById('tossChoice').classList.add('hide');document.getElementById('coin').textContent='TOSS';document.getElementById('tossMsg').textContent='Heads leda Tails select chesi Flip Coin nokku!';
-  syncTabs();showTab(1);renderSlots(1);renderSlots(2);goPage('pSetup');
+  renderSlots(1);renderSlots(2);syncTabs();goPage('pSetup');
 }
 function restoreState(){
   try{
-    const raw=localStorage.getItem(STORE_KEY);
-    if(!raw)return;
-    const saved=JSON.parse(raw);
-    Object.assign(g,saved);
+    const raw=localStorage.getItem(STORE_KEY);if(!raw)return;
+    Object.assign(g,JSON.parse(raw));
     document.getElementById('t1Name').value=g.t1.name==='Team 1'?'':g.t1.name;
     document.getElementById('t2Name').value=g.t2.name==='Team 2'?'':g.t2.name;
-    document.getElementById('mOvers').value=g.mOv||6;
-    document.getElementById('bLimit').value=g.bLim||4;
-    document.getElementById('capLbl').textContent=g.bLim||4;
+    document.getElementById('mOvers').value=g.mOv||6;document.getElementById('bLimit').value=g.bLim||4;document.getElementById('capLbl').textContent=g.bLim||4;
     if(g.p1.length&&g.p2.length){
       document.getElementById('callerSel').innerHTML=`<option value="1">${g.t1.name} (${g.c1} C)</option><option value="2">${g.t2.name} (${g.c2} C)</option>`;
       const bp=players(g.bat)||[],wp=players(g.bowl)||[];
       document.getElementById('sSel').innerHTML=bp.map(p=>`<option value="${p}">${tagC(p,g.bat)}</option>`).join('');
       document.getElementById('nsSel').innerHTML=bp.map(p=>`<option value="${p}">${tagC(p,g.bat)}</option>`).join('');
       document.getElementById('bSel').innerHTML=wp.map(p=>`<option value="${p}">${tagC(p,g.bowl)}</option>`).join('');
-      if(g.s)document.getElementById('sSel').value=g.s;
-      if(g.ns)document.getElementById('nsSel').value=g.ns;
-      if(g.b)document.getElementById('bSel').value=g.b;
+      if(g.s)document.getElementById('sSel').value=g.s;if(g.ns)document.getElementById('nsSel').value=g.ns;if(g.b)document.getElementById('bSel').value=g.b;
       document.getElementById('tossBadge').textContent=`${g.win===1?g.t1.name:g.t2.name} (${g.bat===g.win?'BAT':'BOWL'})`;
     }
-    if(g.page==='pLive'||g.page==='pRes'){
-      render();
-      if(g.page==='pRes'){
-        document.getElementById('resMain').textContent=g.resMain;
-        document.getElementById('resSub').textContent=g.resSub;
-        document.getElementById('potmName').textContent=g.potmName||'-';
-        document.getElementById('potmPerf').textContent=g.potmPerf||'-';
-      }
-    }
+    if(g.page==='pLive'||g.page==='pRes'){render();if(g.page==='pRes'){document.getElementById('resMain').textContent=g.resMain;document.getElementById('resSub').textContent=g.resSub;document.getElementById('potmName').textContent=g.potmName||'-';document.getElementById('potmPerf').textContent=g.potmPerf||'-'}}
     goPage(g.page||'pSetup',{save:false});
   }catch(_e){}
 }
