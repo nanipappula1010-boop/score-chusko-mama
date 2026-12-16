@@ -91,8 +91,8 @@ td{padding:6px 0;border-bottom:1px solid rgba(255,255,255,.05)}
 .potm-badge{display:inline-block;background:rgba(245,158,11,.2);border:1px solid var(--am);color:#fde68a;font-size:11px;font-weight:900;padding:3px 10px;border-radius:99px;text-transform:uppercase;letter-spacing:.6px}
 .potm-name{font-size:22px;font-weight:900;color:#fbbf24;margin-top:8px}
 .potm-stats{font-size:13px;color:#f1f5f9;font-weight:700;margin-top:6px}
-          </style>
-          <body>
+           </style>
+           <body>
 <div id="wktBlink" class="wkt-blink hide"></div>
 <div id="fourCelem" class="four-pop hide"><div class="four-card"><div class="four-txt">&#128293; FOUR! &#128293;</div><div id="fourBatter" class="four-sub">Crisp Boundary!</div></div></div>
 <div id="sixCelem" class="six-pop hide"><div id="confettiLayer"></div><div id="sixCard" class="six-banner"><div class="six-txt">&#127882; SIXER! &#127882;</div><div id="sixBatter" class="six-sub">Party Time!</div></div></div>
@@ -165,7 +165,34 @@ td{padding:6px 0;border-bottom:1px solid rgba(255,255,255,.05)}
         <button type="button" class="k" style="grid-column:1 / -1" onclick="undo()">Undo</button>
       </div>
     </div>
-    <script>
+    <div class="card"><h3>Fall of Wickets (FOW)</h3><div id="fowBox" class="fow-list"><span style="font-size:12px;color:var(--mu)">Inka wickets padaledhu</span></div></div>
+    <div class="card">
+      <h3>Full Scorecard (CREX View)</h3>
+      <div style="font-size:11.5px;font-weight:800;color:var(--ac);margin-bottom:6px">BATTING CARD</div>
+      <table><thead><tr><th>Player</th><th class="r">R</th><th class="r">B</th><th class="r">4s</th><th class="r">6s</th><th class="r">SR</th></tr></thead><tbody id="fullBatBody"></tbody></table>
+      <div style="font-size:11.5px;font-weight:800;color:var(--bl);margin-top:14px;margin-bottom:6px">BOWLING CARD</div>
+      <table><thead><tr><th>Bowler</th><th class="r">O</th><th class="r">R</th><th class="r">W</th><th class="r">ECO</th></tr></thead><tbody id="fullBowlBody"></tbody></table>
+    </div>
+  </section>
+  <section id="pRes" class="card hide" style="text-align:center">
+    <h2>Match Result</h2><p id="resMain" style="font-size:18px;font-weight:800;color:var(--ac);margin:12px 0"></p><p id="resSub" style="font-size:13px;color:var(--mu);margin-bottom:10px"></p>
+    <div class="potm-card"><span class="potm-badge">&#127942; Player of the Match</span><div id="potmName" class="potm-name">-</div><div id="potmPerf" class="potm-stats">-</div></div>
+    <button type="button" class="btn green" onclick="resetAll()">Kotha Match Start Cheyyi</button>
+  </section>
+</div>
+<div id="modal" class="bg hide">
+  <div class="mod">
+    <button type="button" class="x-btn" onclick="closeModal()">&times;</button><h2 id="mTitle">Select</h2><p id="mDesc" style="font-size:12px;color:var(--mu);margin-bottom:10px"></p>
+    <div id="outPickWrap" class="hide" style="margin-bottom:10px"><label id="whoLbl">Evaru Out Ayyaru?</label><select id="outSel" onchange="refreshNextBatters()"></select></div>
+    <div id="howOutWrap" class="hide" style="margin-bottom:10px"><label>Ela Out Ayyaru?</label><select id="howSel" onchange="toggleCatcher()"><option value="Catch Out">Catch Out</option><option value="Bowled">Bowled</option><option value="Hit Wicket">Hit Wicket</option><option value="Run Out">Run Out</option><option value="LBW">LBW</option></select></div>
+    <div id="catcherWrap" class="hide" style="margin-bottom:10px"><label>Catch Evaru Pattaru?</label><select id="catchSel"></select></div>
+    <div id="nextBatWrap" class="hide" style="margin-bottom:14px"><label>Next Batter Evaru?</label><select id="mSel"></select></div>
+    <div id="editBallWrap" class="hide" style="margin-bottom:14px"><label>Kotha Ball Value Select Cheyyi:</label><select id="editBallSel"><option value="0">0 (Dot)</option><option value="1">1 Run</option><option value="2">2 Runs</option><option value="3">3 Runs</option><option value="4">4 Runs</option><option value="6">6 Runs</option><option value="Wd">Wd (Wide)</option><option value="Nb">Nb (No Ball)</option></select></div>
+    <div id="otherSelWrap" class="hide" style="margin-bottom:14px"><select id="oSel" onchange="checkBowlWarn()"></select><div id="bowlWarn" class="red-pop hide"></div></div>
+    <button type="button" class="btn green" onclick="confirmModal()">Confirm</button>
+  </div>
+</div>
+<script>
 const N=13;
 const g={t1:{name:'Team 1',p:Array(N).fill(''),cap:0},t2:{name:'Team 2',p:Array(N).fill(''),cap:0},p1:[],p2:[],c1:'',c2:'',mOv:6,bLim:4,call:'Heads',win:1,bat:1,bowl:2,inn:1,tgt:null,inn1Txt:'',runs:0,wkts:0,balls:0,s:'',ns:'',b:'',lastB:'',lastWkt:'',out:[],outInfo:{},rh:[],inj:[],done:[],fow:[],alert:'',bStat:{},wStat:{},fStat:{},ov:[],prevOv:[],prevOvRuns:null,hist:[],mode:'',editIdx:null};
 function updatePlayerName(t,i,v){(t===1?g.t1:g.t2).p[i]=v}
@@ -173,14 +200,14 @@ function renderSlots(n){const o=n===1?g.t1:g.t2,box=document.getElementById('box
 function setCap(n,i){(n===1?g.t1:g.t2).cap=i;renderSlots(n)}
 function showTab(n){document.getElementById('tab1').classList.toggle('on',n===1);document.getElementById('tab2').classList.toggle('on',n===2);document.getElementById('box1').classList.toggle('hide',n!==1);document.getElementById('box2').classList.toggle('hide',n!==2)}
 function syncTabs(){document.getElementById('tab1').textContent=(document.getElementById('t1Name').value.trim()||'Team 1')+' (13)';document.getElementById('tab2').textContent=(document.getElementById('t2Name').value.trim()||'Team 2')+' (13)'}
-function goPage(id){['pSetup','pToss','pOpeners','pLive','pRes'].forEach(x=>document.getElementById(x).classList.add('hide'));document.getElementById(id).classList.remove('hide');scrollTo(0,0)}
+function goPage(id){['pSetup','pToss','pOpeners','pLive','pRes'].forEach(x=>{const el=document.getElementById(x);if(el)el.classList.add('hide')});const target=document.getElementById(id);if(target)target.classList.remove('hide');window.scrollTo(0,0)}
 function readBox(id){return Array.from(document.querySelectorAll('#'+id+' input')).map(e=>e.value.trim()).filter(Boolean)}
 function toToss(){
-  const n1=document.getElementById('t1Name').value.trim()||'Team 1',n2=document.getElementById('t2Name').value.trim()||'Team 2',p1=readBox('box1'),p2=readBox('box2'),mOv=parseInt(document.getElementById('mOvers').value,10),bLim=parseInt(document.getElementById('bLimit').value,10);
+  const n1=(document.getElementById('t1Name').value||'').trim()||'Team 1',n2=(document.getElementById('t2Name').value||'').trim()||'Team 2',p1=readBox('box1'),p2=readBox('box2'),mOv=parseInt(document.getElementById('mOvers').value,10)||6,bLim=parseInt(document.getElementById('bLimit').value,10)||4;
   if(p1.length<2||p2.length<2)return alert('Rendu teams lo min 2 players enter cheyyi!');
-  if(!mOv||!bLim)return alert('Valid overs & limit enter cheyyi!');
   Object.assign(g,{p1,p2,c1:p1[g.t1.cap]||p1[0],c2:p2[g.t2.cap]||p2[0],mOv,bLim});g.t1.name=n1;g.t2.name=n2;
-  document.getElementById('callerSel').innerHTML=`<option value="1">${n1} (${g.c1} C)</option><option value="2">${n2} (${g.c2} C)</option>`;setCall('Heads');goPage('pToss');
+  document.getElementById('callerSel').innerHTML=`<option value="1">${n1} (${g.c1} C)</option><option value="2">${n2} (${g.c2} C)</option>`;setCall('Heads');
+  document.getElementById('tossChoice').classList.add('hide');document.getElementById('coin').textContent='TOSS';document.getElementById('tossMsg').textContent='Heads leda Tails select chesi Flip Coin nokku!';goPage('pToss');
 }
 function setCall(c){g.call=c;document.getElementById('btnH').style.borderColor=c==='Heads'?'var(--am)':'var(--bd)';document.getElementById('btnT').style.borderColor=c==='Tails'?'var(--am)':'var(--bd)'}
 function flipCoin(){
@@ -219,7 +246,7 @@ function triggerSix(batterName){
   wrap.classList.remove('hide');banner.style.animation='none';void banner.offsetWidth;banner.style.animation='sixPop 1.7s ease forwards';
   setTimeout(()=>{wrap.classList.add('hide');layer.innerHTML=''},2250);
 }
-function ovRunsCalc(list){return list.reduce((a,item)=>(item.l==='Wd'||item.l==='Nb'||item.l==='W')?a+(item.l==='Wd'||item.l==='Nb'?1:0):a+(parseInt(item.l,10)||0),0)}
+          function ovRunsCalc(list){return list.reduce((a,item)=>(item.l==='Wd'||item.l==='Nb'||item.l==='W')?a+(item.l==='Wd'||item.l==='Nb'?1:0):a+(parseInt(item.l,10)||0),0)}
 function finishOver(){g.prevOv=g.ov.slice();g.prevOvRuns=ovRunsCalc(g.ov);[g.s,g.ns]=[g.ns,g.s];g.lastB=g.b;g.ov=[]}
 function availBowlers(skipCur=false){return players(g.bowl).filter(p=>!g.inj.includes(p)&&(!skipCur||p!==g.b)&&((g.wStat[p]&&g.wStat[p].b)||0)<g.bLim*6)}
 function availNextBatters(skipPlayer=''){return players(g.bat).filter(p=>!g.out.includes(p)&&!g.rh.includes(p)&&p!==g.s&&p!==g.ns&&p!==skipPlayer)}
@@ -234,7 +261,7 @@ function ball(tp){
   g.ov.push({l:String(r),c:r===4?'p4':r===6?'p6':'',batter:g.s,bowler:g.b,legal:true});if(r%2===1)[g.s,g.ns]=[g.ns,g.s];
   render();if(checkEnd())return;if(g.balls%6===0){finishOver();render();showModal('BOWL')}
 }
-      function openEditBowler(){const curW=g.wStat[g.b];if(curW&&curW.b>0)return alert('Ee over lo already balls vesaru! Over ayyaka or Injury option vaadu.');showModal('EDIT_BOWL')}
+function openEditBowler(){const curW=g.wStat[g.b];if(curW&&curW.b>0)return alert('Ee over lo already balls vesaru! Over ayyaka or Injury option vaadu.');showModal('EDIT_BOWL')}
 function openEditCreaseBat(){const bs=g.bStat[g.s],nsB=g.bStat[g.ns];if((bs&&bs.b>0)||(nsB&&nsB.b>0))return alert('Crease lo unna batters already balls adaru! Retire Hurt option vaadu.');showModal('EDIT_BAT')}
 function openEditOverBall(idx){const item=g.ov[idx];if(!item||item.l==='W')return alert('Wicket ball ni Undo dwara marchukovali.');g.editIdx=idx;showModal('EDIT_BALL')}
 function openInjury(){if(!availBowlers(true).length)return alert('Injury replacement kosam migilina bowlers leru!');showModal('INJ')}
@@ -330,4 +357,3 @@ renderSlots(1);renderSlots(2);
 </script>
 </body>
 </html>
-      
