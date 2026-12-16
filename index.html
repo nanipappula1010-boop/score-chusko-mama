@@ -239,7 +239,7 @@ td{padding:6px 0;border-bottom:1px solid rgba(255,255,255,.05)}
   </div>
 </div>
 <script>
-const N=13,STORE_KEY='scm_state_v2',HIST_KEY='scm_history_v2',DEV_KEY='scm_dev_id_v1',SYNC_API='https://kvdb.io/api/v1/scm_live_';
+const N=13,STORE_KEY='scm_state_v3',HIST_KEY='scm_history_v3',DEV_KEY='scm_dev_id_v1',SYNC_API='https://kvdb.io/api/v1/scm_live_';
 const g={page:'pSetup',roomId:'',t1:{name:'Team 1',p:Array(N).fill(''),cap:0},t2:{name:'Team 2',p:Array(N).fill(''),cap:0},p1:[],p2:[],c1:'',c2:'',mOv:6,bLim:4,call:'Heads',win:1,bat:1,bowl:2,inn:1,tgt:null,inn1Txt:'',runs:0,wkts:0,balls:0,s:'',ns:'',b:'',lastB:'',lastWkt:'',out:[],outInfo:{},rh:[],inj:[],done:[],fow:[],alert:'',bStat:{},wStat:{},fStat:{},ov:[],prevOv:[],prevOvRuns:null,hist:[],mode:'',editIdx:null,potmName:'',potmPerf:'',resMain:'',resSub:'',savedMatch:false,matchDate:'',canScore:true,pendingReq:null,rev:0};
 const devId=localStorage.getItem(DEV_KEY)||('dev_'+Math.random().toString(36).slice(2,9));
 localStorage.setItem(DEV_KEY,devId);
@@ -247,6 +247,7 @@ let matchHistory=JSON.parse(localStorage.getItem(HIST_KEY)||'[]');
 let actionBusy=false;
 const bc=('BroadcastChannel' in window)?new BroadcastChannel('scm_live_channel'):null;
 
+function ensure13Array(arr){const list=Array.isArray(arr)?arr.slice(0,N):[];while(list.length<N)list.push('');return list}
 const fnMap={resetAll,toToss,flipCoin,pickRole,startGame,openEditCreaseBat,openRetireHurt,swapStrike,openEditBowler,openInjury,ball,undo,confirmModal};
 function guardedAction(name,...args){
   if(actionBusy)return;
@@ -259,12 +260,23 @@ function guardedAction(name,...args){
 function persistState(){
   g.rev=(g.rev||0)+1;
   try{localStorage.setItem(STORE_KEY,JSON.stringify(g))}catch(_e){}
-  if(g.page==='pLive'||g.page==='pRes'||g.page==='pOpeners'||g.page==='pToss')upsertLiveSnapshot();
-  pushCloudSync();
+  if(g.page==='pLive'||g.page==='pRes'||g.page==='pOpeners'||g.page==='pToss'){upsertLiveSnapshot();pushCloudSync()}
 }
 function persistHistory(){try{localStorage.setItem(HIST_KEY,JSON.stringify(matchHistory))}catch(_e){}}
-function updatePlayerName(t,i,v){(t===1?g.t1:g.t2).p[i]=v;persistState()}
-function renderSlots(n){const o=n===1?g.t1:g.t2,box=document.getElementById('box'+n);if(!box)return;box.innerHTML=o.p.map((v,i)=>`<div class="slot"><span>P${i+1}</span><input placeholder="Player ${i+1}" value="${String(v).replace(/"/g,'&quot;')}" oninput="updatePlayerName(${n},${i},this.value)"><button type="button" class="cap ${o.cap===i?'on':''}" onclick="setCap(${n},${i})">${o.cap===i?'* Capt':'Capt'}</button></div>`).join('')}
+function updatePlayerName(t,i,v){
+  const team=t===1?g.t1:g.t2;
+  team.p=ensure13Array(team.p);
+  team.p[i]=v;
+  try{localStorage.setItem(STORE_KEY,JSON.stringify(g))}catch(_e){}
+}
+function renderSlots(n){
+  const o=n===1?g.t1:g.t2;o.p=ensure13Array(o.p);
+  const box=document.getElementById('box'+n);if(!box)return;
+  box.innerHTML=o.p.map((v,i)=>{
+    const safeVal=String(v||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+    return `<div class="slot"><span>P${i+1}</span><input id="p_${n}_${i}" type="text" autocomplete="off" placeholder="Player ${i+1}" value="${safeVal}" oninput="updatePlayerName(${n},${i},this.value)"><button type="button" class="cap ${o.cap===i?'on':''}" onclick="setCap(${n},${i})">${o.cap===i?'* Capt':'Capt'}</button></div>`;
+  }).join('');
+}
 function setCap(n,i){(n===1?g.t1:g.t2).cap=i;renderSlots(n);persistState()}
 function showTab(n){document.getElementById('tab1').classList.toggle('on',n===1);document.getElementById('tab2').classList.toggle('on',n===2);document.getElementById('box1').classList.toggle('hide',n!==1);document.getElementById('box2').classList.toggle('hide',n!==2)}
 function syncTabs(){document.getElementById('tab1').textContent=(document.getElementById('t1Name').value.trim()||'Team 1')+' (13)';document.getElementById('tab2').textContent=(document.getElementById('t2Name').value.trim()||'Team 2')+' (13)'}
@@ -275,7 +287,7 @@ function goPage(id,{save=true}={}){
   if(save)persistState();
   window.scrollTo(0,0);
 }
-function readBox(id){return Array.from(document.querySelectorAll('#'+id+' input')).map(e=>e.value.trim()).filter(Boolean)}
+function readBox(id){return Array.from(document.querySelectorAll('#'+id+' input')).map(e=>(e.value||'').trim()).filter(Boolean)}
 function showSetupMsg(msg){
   let box=document.getElementById('setupErrBox');
   if(!box){box=document.createElement('div');box.id='setupErrBox';box.className='red-pop';box.style.marginBottom='10px';const btn=document.querySelector('#pSetup .btn.green');if(btn)btn.parentNode.insertBefore(box,btn)}
@@ -396,7 +408,7 @@ function confirmModal(){
   }else if(g.mode==='BOWL'){const v=document.getElementById('oSel').value;if(g.lastB&&v===g.lastB){checkBowlWarn();return}g.b=v;addW(v)}
   else if(g.mode==='INJ'){const v=document.getElementById('oSel').value;if(!g.inj.includes(g.b))g.inj.push(g.b);g.alert=`${g.b} injury -> ${v} bowling`;g.b=v;addW(v)}
   g.mode='';g.editIdx=null;document.getElementById('modal').classList.add('hide');render();
-  }
+        }
   function computePotm(){
   const allP=[...new Set([...g.p1,...g.p2])].filter(Boolean);let best=null,bestPts=-1;
   allP.forEach(p=>{const b=g.bStat[p]||{r:0,b:0,f:0,sx:0},w=g.wStat[p]||{b:0,r:0,w:0},f=g.fStat[p]||{c:0,ro:0},pts=b.r+(b.f*2)+(b.sx*3)+(w.w*25)+(f.c*10)+(f.ro*10)-(w.r*0.25);if(pts>bestPts){bestPts=pts;best={name:p,r:b.r,b:b.b,w:w.w,wr:w.r,wb:w.b,c:f.c,ro:f.ro}}});
@@ -484,7 +496,7 @@ function runSearch(){
     return hay.includes(q);
   });
   document.getElementById('searchResults').innerHTML=list.length?list.map(renderMatchCardHtml).join(''):`<p style="font-size:12.5px;color:var(--mu);text-align:center;padding:10px 0">"${q}" ki matching match dorakaledhu.</p>`;
-  }
+}
   function quickJoinFromCard(code){document.getElementById('joinCodeInput').value=code;requestLiveJoin()}
 async function pushCloudSync(){
   if(!g.roomId)return;
@@ -602,6 +614,8 @@ function restoreState(){
   try{
     const raw=localStorage.getItem(STORE_KEY);if(!raw)return;
     Object.assign(g,JSON.parse(raw));
+    g.t1.p=ensure13Array(g.t1.p);g.t2.p=ensure13Array(g.t2.p);
+    renderSlots(1);renderSlots(2);
     document.getElementById('t1Name').value=g.t1.name==='Team 1'?'':g.t1.name;
     document.getElementById('t2Name').value=g.t2.name==='Team 2'?'':g.t2.name;
     document.getElementById('mOvers').value=g.mOv||6;document.getElementById('bLimit').value=g.bLim||4;document.getElementById('capLbl').textContent=g.bLim||4;
