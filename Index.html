@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Score Chusko Mama</title>
+<style>
+:root{--bg:#0b1320;--s1:#131f33;--s2:#1c2c46;--bd:#2a3e5e;--tx:#f1f5f9;--mu:#94a3b8;--ac:#10b981;--bl:#38bdf8;--am:#f59e0b;--rd:#ef4444}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
+body{background:var(--bg);color:var(--tx);min-height:100vh;padding:12px;display:flex;justify-content:center}
+.app{width:100%;max-width:540px;display:flex;flex-direction:column;gap:12px}
+header,.card{background:var(--s1);border:1px solid var(--bd);border-radius:16px;padding:14px}
+header{display:flex;justify-content:space-between;align-items:center}
+.brand{font-size:17px;font-weight:800;color:var(--ac)}
+.brand span{display:block;font-size:11px;color:var(--mu)}
+.hide{display:none!important}
+h2{font-size:16px;margin-bottom:10px}
+h3{font-size:12px;color:var(--bl);text-transform:uppercase;margin-bottom:8px}
+label{display:block;font-size:12px;color:var(--mu);margin-bottom:4px}
+input,select{width:100%;background:var(--bg);border:1px solid var(--bd);color:var(--tx);padding:9px;border-radius:10px;font-size:14px}
+.row{display:flex;gap:10px}
+.row>*{flex:1}
+.tabs{display:flex;gap:8px;margin:10px 0}
+.tab{flex:1;padding:9px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--mu);font-weight:700;cursor:pointer}
+.tab.on{background:var(--s2);color:var(--ac);border-color:var(--ac)}
+.slots{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.slot{display:flex;align-items:center;gap:6px;background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:5px 8px}
+.slot span{width:42px;font-size:12px;color:var(--mu)}
+.slot input{border:none;background:transparent;padding:4px}
+.cap{border:1px solid var(--bd);background:var(--s2);color:var(--mu);border-radius:99px;padding:4px 8px;font-size:11px;font-weight:800;cursor:pointer}
+.cap.on{border-color:var(--am);color:var(--am)}
+.btn{width:100%;border:none;padding:12px;border-radius:11px;font-size:14px;font-weight:800;cursor:pointer}
+.green{background:var(--ac);color:#052e16}
+.amber{background:var(--am);color:#1c1917}
+.sec{background:var(--s2);color:var(--tx);border:1px solid var(--bd)}
+.coin-box{text-align:center;padding:16px;background:var(--bg);border:1px dashed var(--bd);border-radius:14px;margin:12px 0}
+.coin{width:76px;height:76px;border-radius:50%;background:linear-gradient(135deg,#fbbf24,#d97706);color:#111;font-weight:900;display:flex;align-items:center;justify-content:center;margin:0 auto 10px}
+.spin{animation:rot .6s ease}
+@keyframes rot{0%{transform:rotateY(0)}50%{transform:rotateY(540deg) scale(1.1)}100%{transform:rotateY(1080deg)}}
+.banner{background:linear-gradient(135deg,#102a2e,#16243b);border:1px solid #264852;border-radius:16px;padding:14px}
+.sc-row{display:flex;justify-content:space-between;align-items:baseline;margin:6px 0}
+.big{font-size:30px;font-weight:900}
+.sub{display:flex;justify-content:space-between;font-size:12px;color:var(--bl);padding-top:8px;border-top:1px solid rgba(255,255,255,.08)}
+.last-w{margin-top:8px;background:rgba(239,68,68,.14);border:1px solid rgba(239,68,68,.45);color:#fecaca;padding:6px 10px;border-radius:9px;font-size:11.5px;font-weight:700}
+.alert{background:rgba(245,158,11,.16);border:1px solid var(--am);color:#fde68a;padding:9px 12px;border-radius:11px;font-size:12.5px;font-weight:700}
+.red-pop{margin-top:8px;background:rgba(239,68,68,.18);border:1px solid var(--rd);color:#fca5a5;padding:7px 10px;border-radius:9px;font-size:12px;font-weight:800}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{text-align:left;color:var(--mu);font-size:10.5px;padding-bottom:6px;border-bottom:1px solid var(--bd)}
+td{padding:6px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.st-tag{font-size:10.5px;color:var(--mu);display:block}
+.st-out{color:#fca5a5}
+.r{text-align:right}
+.lnk{background:none;border:none;color:var(--bl);font-size:12px;font-weight:700;cursor:pointer}
+.ov-box{background:var(--bg);border:1px solid var(--bd);border-radius:11px;padding:8px 10px;margin-bottom:8px}
+.ov-top{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--mu);margin-bottom:6px;font-weight:700}
+.ov-strip{display:flex;gap:6px;overflow-x:auto;padding:2px 0;min-height:34px;align-items:center}
+.pill{min-width:30px;height:30px;border-radius:50%;background:var(--s2);border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex-shrink:0}
+.p4{border-color:var(--bl);color:var(--bl)}
+.p6{border-color:var(--ac);color:var(--ac)}
+.pw{border-color:var(--rd);color:var(--rd);background:rgba(239,68,68,.18)}
+.pex{border-color:var(--am);color:var(--am)}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.k{padding:13px 6px;border-radius:12px;border:1px solid var(--bd);background:var(--s2);color:var(--tx);font-size:14px;font-weight:800;cursor:pointer}
+.bg{position:fixed;inset:0;background:rgba(2,6,23,.85);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+.mod{position:relative;background:var(--s1);border:1px solid var(--bd);border-radius:16px;padding:16px;width:100%;max-width:400px}
+.x-btn{position:absolute;top:12px;right:12px;width:30px;height:30px;border-radius:50%;border:1px solid var(--bd);background:var(--s2);color:var(--tx);font-size:16px;font-weight:800;line-height:1;cursor:pointer}
+.six-pop{position:fixed;inset:0;pointer-events:none;display:flex;align-items:center;justify-content:center;z-index:80}
+.six-card{background:linear-gradient(135deg,#064e3b,#0f172a);border:2px solid var(--ac);box-shadow:0 0 36px rgba(16,185,129,.45);border-radius:20px;padding:18px 26px;text-align:center;animation:sixAnim 1.25s ease forwards}
+.six-txt{font-size:24px;font-weight:900;color:#6ee7b7;letter-spacing:.5px}
+.six-sub{font-size:12px;color:#d1fae5;margin-top:4px;font-weight:700}
+@keyframes sixAnim{0%{opacity:0;transform:scale(.55) rotate(-6deg)}20%{opacity:1;transform:scale(1.1) rotate(3deg)}75%{opacity:1;transform:scale(1) rotate(0)}100%{opacity:0;transform:scale(.9) translateY(-18px)}}
+</style>
+</head>
+<body>
+<div id="sixCelem" class="six-pop hide">
+  <div class="six-card">
+    <div class="six-txt">&#127882; SIXER! &#127882;</div>
+    <div id="sixBatter" class="six-sub">Massive Hit!</div>
+  </div>
+</div>
+
+<div class="app">
+  <header>
+    <div class="brand">SCORE CHUSKO MAMA<span>Fast Match Live Scorer</span></div>
+    <button class="sec" style="padding:6px 10px;border-radius:9px;font-size:12px;font-weight:700;cursor:pointer" onclick="resetAll()">New Match</button>
+  </header>
+
+  <section id="pSetup" class="card">
+    <h2>1. Teams, Players (Max 13) & Captain</h2>
+    <div class="row">
+      <div><label>Team 1 Peru</label><input id="t1Name" placeholder="Team 1" oninput="syncTabs()"></div>
+      <div><label>Team 2 Peru</label><input id="t2Name" placeholder="Team 2" oninput="syncTabs()"></div>
+    </div>
+    <div class="tabs">
+      <button id="tab1" class="tab on" onclick="showTab(1)">Team 1 (13)</button>
+      <button id="tab2" class="tab" onclick="showTab(2)">Team 2 (13)</button>
+    </div>
+    <div id="box1" class="slots"></div>
+    <div id="box2" class="slots hide"></div>
+    <div class="row" style="margin-bottom:12px">
+      <div><label>Enni Overs Match?</label><input id="mOvers" type="number" min="1" value="6"></div>
+      <div><label>1 Bowler Over Limit</label><input id="bLimit" type="number" min="1" value="4"></div>
+    </div>
+    <button class="btn green" onclick="toToss()">Toss Page Ki Vellu</button>
+  </section>
+
+  <section id="pToss" class="card hide">
+    <h2>2. Toss Time</h2>
+    <label>Toss Call Evaru?</label>
+    <select id="callerSel" style="margin-bottom:10px"></select>
+    <div class="row" style="margin-bottom:10px">
+      <button id="btnH" class="btn sec" onclick="setCall('Heads')">Heads</button>
+      <button id="btnT" class="btn sec" onclick="setCall('Tails')">Tails</button>
+    </div>
+    <button class="btn amber" onclick="flipCoin()">Flip Coin</button>
+    <div class="coin-box">
+      <div id="coin" class="coin">TOSS</div>
+      <div id="tossMsg" style="font-size:14px;font-weight:700">Heads leda Tails select chesi Flip Coin nokku!</div>
+    </div>
+    <div id="tossChoice" class="hide">
+      <label id="winPrompt">Gelichina Team Decision:</label>
+      <div class="row">
+        <button class="btn green" onclick="pickRole('BAT')">Batting</button>
+        <button class="btn sec" onclick="pickRole('BOWL')">Bowling</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="pOpeners" class="card hide">
+    <h2 id="openTitle">3. Openers & Bowler</h2>
+    <label>First Batting - Striker</label><select id="sSel" style="margin-bottom:10px"></select>
+    <label>First Batting - Non-Striker</label><select id="nsSel" style="margin-bottom:10px"></select>
+    <label>Opening Bowler</label><select id="bSel" style="margin-bottom:14px"></select>
+    <button class="btn green" onclick="startGame()">Match Start Cheyyi</button>
+  </section>
+
+  <section id="pLive" class="hide" style="display:flex;flex-direction:column;gap:10px">
+    <div class="banner">
+      <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--mu)">
+        <span style="color:var(--ac);font-weight:800">LIVE - <span id="innLbl">1st Innings</span></span>
+        <span id="tossBadge"></span>
+      </div>
+      <div class="sc-row">
+        <strong id="batLbl" style="font-size:18px">Team</strong>
+        <div><span id="scLbl" class="big">0/0</span> <span id="ovLbl" style="font-size:13px;color:var(--mu)">(0.0/6)</span></div>
+      </div>
+      <div class="sub"><span id="crrLbl">CRR: 0.00</span><span id="tgtLbl">1st Innings</span></div>
+      <div id="lastWktBox" class="last-w hide"></div>
+    </div>
+
+    <div id="alertBox" class="alert hide"></div>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;margin-bottom:6px">
+        <h3 style="margin:0">Current Batters</h3>
+        <button class="lnk" onclick="swapStrike()">Strike Marchu</button>
+      </div>
+      <table><thead><tr><th>Batter</th><th class="r">R</th><th class="r">B</th><th class="r">4s</th><th class="r">6s</th><th class="r">SR</th></tr></thead><tbody id="batBody"></tbody></table>
+
+      <div style="display:flex;justify-content:space-between;margin-top:12px;margin-bottom:6px">
+        <h3 style="margin:0">Current Bowler (Max <span id="capLbl">4</span> ov)</h3>
+        <button class="lnk" style="color:#fca5a5" onclick="openInjury()">Bowler Injury</button>
+      </div>
+      <table><thead><tr><th>Bowler</th><th class="r">O</th><th class="r">R</th><th class="r">W</th><th class="r">ECO</th></tr></thead><tbody id="bowlBody"></tbody></table>
+    </div>
+
+    <div class="card" style="padding:11px 14px">
+      <h3>Overs Tracker</h3>
+      <div class="ov-box">
+        <div class="ov-top"><span>THIS OVER (LIVE)</span><span id="curOvRuns">0 Runs</span></div>
+        <div id="overStrip" class="ov-strip"><span style="font-size:12px;color:var(--mu)">Ball score cheyyi...</span></div>
+      </div>
+      <div class="ov-box" style="margin-bottom:0">
+        <div class="ov-top"><span>PREVIOUS OVER</span><span id="prevOvRuns">-</span></div>
+        <div id="prevOverStrip" class="ov-strip"><span style="font-size:12px;color:var(--mu)">Inka over complete avvaledhu</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Ball Update</h3>
+      <div class="pad">
+        <button class="k" onclick="ball('0')">0</button>
+        <button class="k" onclick="ball('1')">1 Run</button>
+        <button class="k" onclick="ball('2')">2 Runs</button>
+        <button class="k" style="border-color:var(--bl);color:var(--bl)" onclick="ball('4')">4 Runs</button>
+        <button class="k" style="border-color:var(--ac);color:var(--ac)" onclick="ball('6')">6 Runs</button>
+        <button class="k pw" onclick="ball('W')">W (Wicket)</button>
+        <button class="k pex" onclick="ball('Wd')">Wd (Wide)</button>
+        <button class="k pex" onclick="ball('Nb')">Nb (No Ball)</button>
+        <button class="k" onclick="undo()">Undo</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Full Scorecard (CREX View)</h3>
+      <div style="font-size:11.5px;font-weight:800;color:var(--ac);margin-bottom:6px">BATTING CARD</div>
+      <table><thead><tr><th>Player</th><th class="r">R</th><th class="r">B</th><th class="r">4s</th><th class="r">6s</th><th class="r">SR</th></tr></thead><tbody id="fullBatBody"></tbody></table>
+
+      <div style="font-size:11.5px;font-weight:800;color:var(--bl);margin-top:14px;margin-bottom:6px">BOWLING CARD</div>
+      <table><thead><tr><th>Bowler</th><th class="r">O</th><th class="r">R</th><th class="r">W</th><th class="r">ECO</th></tr></thead><tbody id="fullBowlBody"></tbody></table>
+    </div>
+  </section>
+
+  <section id="pRes" class="card hide" style="text-align:center">
+    <h2>Match Result</h2>
+    <p id="resMain" style="font-size:18px;font-weight:800;color:var(--ac);margin:14px 0"></p>
+    <p id="resSub" style="font-size:13px;color:var(--mu);margin-bottom:16px"></p>
+    <button class="btn green" onclick="resetAll()">Kotha Match Start Cheyyi</button>
+  </section>
+</div>
+
+<div id="modal" class="bg hide">
+  <div class="mod">
+    <button type="button" class="x-btn" title="Back" onclick="closeModal()">&times;</button>
+    <h2 id="mTitle">Select</h2>
+    <p id="mDesc" style="font-size:12px;color:var(--mu);margin-bottom:10px"></p>
+    <div id="outPickWrap" class="hide" style="margin-bottom:10px">
+      <label>Evaru Out Ayyaru? (Striker / Non-Striker)</label>
+      <select id="outSel" onchange="refreshNextBatters()"></select>
+    </div>
+    <div id="nextBatWrap" class="hide" style="margin-bottom:14px">
+      <label>Next Batter Evaru?</label>
+      <select id="mSel"></select>
+    </div>
+    <div id="otherSelWrap" style="margin-bottom:14px">
+      <select id="oSel" onchange="checkBowlWarn()"></select>
+      <div id="bowlWarn" class="red-pop hide"></div>
+    </div>
+    <button class="btn green" onclick="confirmModal()">Confirm</button>
+  </div>
+</div>
+<script>
+const N=13;
+const g={t1:{name:'Team 1',p:Array(N).fill(''),cap:0},t2:{name:'Team 2',p:Array(N).fill(''),cap:0},p1:[],p2:[],c1:'',c2:'',mOv:6,bLim:4,call:'Heads',win:1,bat:1,bowl:2,inn:1,tgt:null,inn1Txt:'',runs:0,wkts:0,balls:0,s:'',ns:'',b:'',lastB:'',lastWkt:'',out:[],inj:[],done:[],alert:'',bStat:{},wStat:{},ov:[],prevOv:[],prevOvRuns:null,hist:[],mode:''};
+
+function renderSlots(num){
+  const o=num===1?g.t1:g.t2;
+  document.getElementById('box'+num).innerHTML=o.p.map((v,i)=>`<div class="slot"><span>P${i+1}</span><input placeholder="Player ${i+1}" value="${v}" oninput="(num===1?g.t1:g.t2).p[${i}]=this.value"><button type="button" class="cap ${o.cap===i?'on':''}" onclick="setCap(${num},${i})">${o.cap===i?'* Capt':'Capt'}</button></div>`).join('');
+}
+function setCap(num,i){(num===1?g.t1:g.t2).cap=i;renderSlots(num)}
+function showTab(num){
+  document.getElementById('tab1').classList.toggle('on',num===1);
+  document.getElementById('tab2').classList.toggle('on',num===2);
+  document.getElementById('box1').classList.toggle('hide',num!==1);
+  document.getElementById('box2').classList.toggle('hide',num!==2);
+}
+function syncTabs(){
+  document.getElementById('tab1').textContent=(document.getElementById('t1Name').value.trim()||'Team 1')+' (13)';
+  document.getElementById('tab2').textContent=(document.getElementById('t2Name').value.trim()||'Team 2')+' (13)';
+}
+function goPage(id){
+  ['pSetup','pToss','pOpeners','pLive','pRes'].forEach(x=>document.getElementById(x).classList.add('hide'));
+  document.getElementById(id).classList.remove('hide');
+  scrollTo(0,0);
+}
+function readBox(id){
+  return Array.from(document.querySelectorAll('#'+id+' input')).map(e=>e.value.trim()).filter(Boolean);
+}
+function toToss(){
+  const n1=document.getElementById('t1Name').value.trim()||'Team 1';
+  const n2=document.getElementById('t2Name').value.trim()||'Team 2';
+  const p1=readBox('box1'),p2=readBox('box2');
+  const mOv=parseInt(document.getElementById('mOvers').value,10);
+  const bLim=parseInt(document.getElementById('bLimit').value,10);
+  if(p1.length<2||p2.length<2)return alert('Rendu teams lo min 2 players enter cheyyi!');
+  if(!mOv||!bLim)return alert('Valid overs & limit enter cheyyi!');
+  const c1=p1[g.t1.cap]||p1[0],c2=p2[g.t2.cap]||p2[0];
+  Object.assign(g,{p1,p2,c1,c2,mOv,bLim});
+  g.t1.name=n1;g.t2.name=n2;
+  document.getElementById('callerSel').innerHTML=`<option value="1">${n1} (${c1} C)</option><option value="2">${n2} (${c2} C)</option>`;
+  setCall('Heads');
+  goPage('pToss');
+}
+function setCall(c){
+  g.call=c;
+  document.getElementById('btnH').style.borderColor=c==='Heads'?'var(--am)':'var(--bd)';
+  document.getElementById('btnT').style.borderColor=c==='Tails'?'var(--am)':'var(--bd)';
+}
+function flipCoin(){
+  const coin=document.getElementById('coin');
+  coin.classList.remove('spin');void coin.offsetWidth;coin.classList.add('spin');
+  const caller=parseInt(document.getElementById('callerSel').value,10);
+  const res=Math.random()<0.5?'Heads':'Tails';
+  setTimeout(()=>{
+    coin.textContent=res.toUpperCase();
+    g.win=res===g.call?caller:(caller===1?2:1);
+    const wName=g.win===1?g.t1.name:g.t2.name;
+    document.getElementById('tossMsg').innerHTML=`<strong>${res}</strong> padindhi! <strong>${wName}</strong> toss gelichindhi`;
+    document.getElementById('winPrompt').textContent=`${wName} em select chesthundhi?`;
+    document.getElementById('tossChoice').classList.remove('hide');
+  },320);
+}
+function pickRole(role){
+  const o=g.win===1?2:1;
+  g.bat=role==='BAT'?g.win:o;
+  g.bowl=role==='BAT'?o:g.win;
+  document.getElementById('tossBadge').textContent=`${g.win===1?g.t1.name:g.t2.name} (${role})`;
+  setupOpeners();
+}
+const players=t=>t===1?g.p1:g.p2;
+const tName=t=>t===1?g.t1.name:g.t2.name;
+const capName=t=>t===1?g.c1:g.c2;
+const tagC=(p,t)=>p===capName(t)?`${p} (C)`:p;
+const ovFmt=b=>`${Math.floor(b/6)}.${b%6}`;
+
+function setupOpeners(){
+  document.getElementById('openTitle').textContent=`${g.inn===1?'1st':'2nd'} Innings: ${tName(g.bat)}`;
+  const bp=players(g.bat),wp=players(g.bowl);
+  document.getElementById('sSel').innerHTML=bp.map(p=>`<option value="${p}">${tagC(p,g.bat)}</option>`).join('');
+  document.getElementById('nsSel').innerHTML=bp.map((p,i)=>`<option value="${p}" ${i===1?'selected':''}>${tagC(p,g.bat)}</option>`).join('');
+  document.getElementById('bSel').innerHTML=wp.map(p=>`<option value="${p}">${tagC(p,g.bowl)}</option>`).join('');
+  goPage('pOpeners');
+}
+function startGame(){
+  const s=document.getElementById('sSel').value,ns=document.getElementById('nsSel').value,b=document.getElementById('bSel').value;
+  if(s===ns)return alert('Striker & Non-Striker veru veru ga undali!');
+  Object.assign(g,{runs:0,wkts:0,balls:0,s,ns,b,lastB:'',lastWkt:'',out:[],inj:[],done:[],alert:'',bStat:{},wStat:{},ov:[],prevOv:[],prevOvRuns:null,hist:[]});
+  addB(s);addB(ns);addW(b);
+  document.getElementById('capLbl').textContent=g.bLim;
+  goPage('pLive');
+  render();
+}
+const addB=p=>{if(!g.bStat[p])g.bStat[p]={r:0,b:0,f:0,sx:0}};
+const addW=p=>{if(!g.wStat[p])g.wStat[p]={b:0,r:0,w:0}};
+const swapStrike=()=>{[g.s,g.ns]=[g.ns,g.s];render()};
+
+function triggerSix(batterName){
+  const wrap=document.getElementById('sixCelem');
+  document.getElementById('sixBatter').textContent=`${tagC(batterName,g.bat)} kottadu SIX!`;
+  wrap.classList.remove('hide');
+  const card=wrap.querySelector('.six-card');
+  card.style.animation='none';
+  void card.offsetWidth;
+  card.style.animation='sixAnim 1.25s ease forwards';
+  setTimeout(()=>wrap.classList.add('hide'),1250);
+}
+
+function ovRunsCalc(list){
+  return list.reduce((acc,item)=>{
+    if(item.l==='Wd'||item.l==='Nb'||item.l==='W')return acc+(item.l==='Wd'||item.l==='Nb'?1:0);
+    return acc+(parseInt(item.l,10)||0);
+  },0);
+}
+
+function finishOver(){
+  g.prevOv=g.ov.slice();
+  g.prevOvRuns=ovRunsCalc(g.ov);
+  [g.s,g.ns]=[g.ns,g.s];
+  g.lastB=g.b;
+  g.ov=[];
+}
+
+function availBowlers(skipCur=false){
+  return players(g.bowl).filter(p=>!g.inj.includes(p)&&(!skipCur||p!==g.b)&&((g.wStat[p]&&g.wStat[p].b)||0)<g.bLim*6);
+}
+function saveHist(){
+  g.hist.push(JSON.parse(JSON.stringify({runs:g.runs,wkts:g.wkts,balls:g.balls,s:g.s,ns:g.ns,b:g.b,lastB:g.lastB,lastWkt:g.lastWkt,out:g.out,inj:g.inj,done:g.done,alert:g.alert,bStat:g.bStat,wStat:g.wStat,ov:g.ov,prevOv:g.prevOv,prevOvRuns:g.prevOvRuns})));
+}
+function undo(){if(g.hist.length){Object.assign(g,g.hist.pop());render()}}
+
+function ball(tp){
+  saveHist();addB(g.s);addW(g.b);
+  const bs=g.bStat[g.s],ws=g.wStat[g.b];
+  if(tp==='Wd'||tp==='Nb'){g.runs+=1;ws.r+=1;g.ov.push({l:tp,c:'pex'});if(!checkEnd())render();return}
+  g.balls+=1;bs.b+=1;ws.b+=1;
+  if(ws.b>=g.bLim*6&&!g.done.includes(g.b)){g.done.push(g.b);g.alert=`${g.bLim} overs complete - ${g.b}`}
+  if(tp==='W'){
+    g.wkts+=1;ws.w+=1;g.ov.push({l:'W',c:'pw'});
+    render();if(checkEnd())return;
+    const remCount=players(g.bat).length-g.wkts-1;
+    if(remCount>0)showModal('BAT');
+    return;
+  }
+  const r=parseInt(tp,10);
+  g.runs+=r;bs.r+=r;ws.r+=r;if(r===4)bs.f+=1;
+  if(r===6){bs.sx+=1;triggerSix(g.s)}
+  g.ov.push({l:String(r),c:r===4?'p4':r===6?'p6':''});
+  if(r%2===1)[g.s,g.ns]=[g.ns,g.s];
+  render();if(checkEnd())return;
+  if(g.balls%6===0){
+    finishOver();
+    render();
+    showModal('BOWL');
+  }
+}
+function openInjury(){
+  if(!availBowlers(true).length)return alert('Injury replacement kosam migilina bowlers leru!');
+  showModal('INJ');
+}
+function refreshNextBatters(){
+  const whoOut=document.getElementById('outSel').value;
+  const avail=players(g.bat).filter(p=>!g.out.includes(p)&&p!==g.s&&p!==g.ns&&p!==whoOut);
+  const wrap=document.getElementById('nextBatWrap');
+  const sel=document.getElementById('mSel');
+  if(!avail.length){wrap.classList.add('hide');sel.innerHTML='';return}
+  wrap.classList.remove('hide');
+  sel.innerHTML=avail.map(p=>`<option value="${p}">${tagC(p,g.bat)}</option>`).join('');
+}
+function checkBowlWarn(){
+  const warn=document.getElementById('bowlWarn');
+  const picked=document.getElementById('oSel').value;
+  if(g.mode==='BOWL' && g.lastB && picked===g.lastB){
+    warn.textContent='Ee bowler ippude over vesadu!';
+    warn.classList.remove('hide');
+  }else{
+    warn.textContent='';
+    warn.classList.add('hide');
+  }
+}
+function showModal(mode){
+  g.mode=mode;
+  const outWrap=document.getElementById('outPickWrap'),nbWrap=document.getElementById('nextBatWrap'),oWrap=document.getElementById('otherSelWrap'),oSel=document.getElementById('oSel');
+  outWrap.classList.add('hide');nbWrap.classList.add('hide');oWrap.classList.add('hide');
+  document.getElementById('bowlWarn').classList.add('hide');
+  if(mode==='BAT'){
+    document.getElementById('mTitle').textContent='Wicket Update';
+    document.getElementById('mDesc').textContent='Evaru out ayyaro (run-out aithe non-striker kuda) & next batter select cheyyi:';
+    const outSel=document.getElementById('outSel');
+    outSel.innerHTML=`<option value="${g.s}">Striker: ${tagC(g.s,g.bat)}</option><option value="${g.ns}">Non-Striker: ${tagC(g.ns,g.bat)}</option>`;
+    outWrap.classList.remove('hide');
+    refreshNextBatters();
+  }else if(mode==='BOWL'){
+    document.getElementById('mTitle').textContent='Over Complete! Next Bowler';
+    document.getElementById('mDesc').textContent=`Over complete aindhi! Kotha bowler ni select cheyyi (Max ${g.bLim} ov):`;
+    const allEligible=players(g.bowl).filter(p=>!g.inj.includes(p)&&((g.wStat[p]&&g.wStat[p].b)||0)<g.bLim*6);
+    const list=allEligible.length?allEligible:players(g.bowl).filter(p=>!g.inj.includes(p));
+    oSel.innerHTML=list.map(p=>`<option value="${p}">${tagC(p,g.bowl)} (${Math.floor(((g.wStat[p]&&g.wStat[p].b)||0)/6)}/${g.bLim} ov)</option>`).join('');
+    const firstNonLast=list.find(p=>p!==g.lastB);
+    if(firstNonLast)oSel.value=firstNonLast;
+    oWrap.classList.remove('hide');
+    checkBowlWarn();
+  }else{
+    document.getElementById('mTitle').textContent=`${g.b} Injury Replacement`;
+    document.getElementById('mDesc').textContent='Migatha balls vesthunna bowler:';
+    oSel.innerHTML=availBowlers(true).map(p=>`<option value="${p}">${tagC(p,g.bowl)}</option>`).join('');
+    oWrap.classList.remove('hide');
+  }
+  document.getElementById('modal').classList.remove('hide');
+}
+function closeModal(){
+  document.getElementById('modal').classList.add('hide');
+  if(g.mode==='BAT'&&g.hist.length){undo()}
+  g.mode='';
+}
+function confirmModal(){
+  if(g.mode==='BAT'){
+    const whoOut=document.getElementById('outSel').value;
+    const nextB=document.getElementById('mSel').value;
+    if(!g.out.includes(whoOut))g.out.push(whoOut);
+    const st=g.bStat[whoOut]||{r:0,b:0};
+    g.lastWkt=`${tagC(whoOut,g.bat)} ${st.r}(${st.b})`;
+    if(nextB){
+      addB(nextB);
+      if(whoOut===g.s)g.s=nextB;
+      else g.ns=nextB;
+    }
+  }else if(g.mode==='BOWL'){
+    const v=document.getElementById('oSel').value;
+    if(g.lastB && v===g.lastB){
+      checkBowlWarn();
+      return;
+    }
+    g.b=v;addW(v);
+  }else if(g.mode==='INJ'){
+    const v=document.getElementById('oSel').value;
+    if(!g.inj.includes(g.b))g.inj.push(g.b);
+    g.alert=`${g.b} injury -> ${v} bowling`;
+    g.b=v;addW(v);
+  }
+  g.mode='';
+  document.getElementById('modal').classList.add('hide');
+  render();
+}
+function checkEnd(){
+  const maxB=g.mOv*6,maxW=players(g.bat).length-1;
+  if(g.inn===2&&g.runs>=g.tgt){endMatch(`${tName(g.bat)} ${maxW-g.wkts} wkt(s) tho gelichindhi!`);return true}
+  if(g.balls>=maxB||g.wkts>=maxW){
+    if(g.inn===1){
+      g.tgt=g.runs+1;g.inn1Txt=`${tName(g.bat)}: ${g.runs}/${g.wkts} (${ovFmt(g.balls)} ov)`;
+      alert(`1st Innings Over! Target: ${g.tgt}`);[g.bat,g.bowl]=[g.bowl,g.bat];g.inn=2;setupOpeners();return true;
+    }
+    endMatch(g.runs===g.tgt-1?'Match Tied!':`${tName(g.bowl)} ${(g.tgt-1)-g.runs} run(s) tho gelichindhi!`);return true;
+  }
+  return false;
+}
+function endMatch(msg){
+  document.getElementById('resMain').textContent=msg;
+  document.getElementById('resSub').textContent=`${g.inn1Txt} | ${tName(g.bat)}: ${g.runs}/${g.wkts} (${ovFmt(g.balls)} ov)`;
+  goPage('pRes');
+}
+function render(){
+  document.getElementById('innLbl').textContent=g.inn===1?'1st Innings':'2nd Innings';
+  document.getElementById('batLbl').textContent=tName(g.bat);
+  document.getElementById('scLbl').textContent=`${g.runs}/${g.wkts}`;
+  document.getElementById('ovLbl').textContent=`(${ovFmt(g.balls)}/${g.mOv} ov)`;
+  document.getElementById('crrLbl').textContent=`CRR: ${g.balls?((g.runs/g.balls)*6).toFixed(2):'0.00'}`;
+  document.getElementById('tgtLbl').textContent=g.inn===2?`Target ${g.tgt} - Need ${Math.max(0,g.tgt-g.runs)} off ${g.mOv*6-g.balls}b`:`Bowling: ${tName(g.bowl)}`;
+
+  const lw=document.getElementById('lastWktBox');
+  if(g.lastWkt){lw.textContent=`Last Wkt: ${g.lastWkt}`;lw.classList.remove('hide')}
+  else lw.classList.add('hide');
+
+  const al=document.getElementById('alertBox');al.textContent=g.alert;al.classList.toggle('hide',!g.alert);
+
+  document.getElementById('batBody').innerHTML=[g.s,g.ns].map((p,i)=>{
+    const x=g.bStat[p]||{r:0,b:0,f:0,sx:0};const sr=x.b?((x.r/x.b)*100).toFixed(1):'0.0';
+    return `<tr><td>${i===0?'* ':''}${tagC(p,g.bat)}</td><td class="r"><strong>${x.r}</strong></td><td class="r">${x.b}</td><td class="r">${x.f}</td><td class="r">${x.sx}</td><td class="r">${sr}</td></tr>`;
+  }).join('');
+
+  const w=g.wStat[g.b]||{b:0,r:0,w:0};const eco=w.b?((w.r/w.b)*6).toFixed(2):'0.00';
+  document.getElementById('bowlBody').innerHTML=`<tr><td><strong>${tagC(g.b,g.bowl)}</strong> (${ovFmt(w.b)}/${g.bLim})</td><td class="r">${ovFmt(w.b)}</td><td class="r">${w.r}</td><td class="r"><strong>${w.w}</strong></td><td class="r">${eco}</td></tr>`;
+
+  document.getElementById('curOvRuns').textContent=`${ovRunsCalc(g.ov)} Runs`;
+  document.getElementById('overStrip').innerHTML=g.ov.length?g.ov.map(o=>`<span class="pill ${o.c}">${o.l}</span>`).join(''):`<span style="font-size:12px;color:var(--mu)">New over...</span>`;
+
+  if(g.prevOv.length){
+    document.getElementById('prevOvRuns').textContent=`${g.prevOvRuns} Runs`;
+    document.getElementById('prevOverStrip').innerHTML=g.prevOv.map(o=>`<span class="pill ${o.c}">${o.l}</span>`).join('');
+  }else{
+    document.getElementById('prevOvRuns').textContent='-';
+    document.getElementById('prevOverStrip').innerHTML=`<span style="font-size:12px;color:var(--mu)">Inka over complete avvaledhu</span>`;
+  }
+
+  document.getElementById('fullBatBody').innerHTML=players(g.bat).map(p=>{
+    const x=g.bStat[p]||{r:0,b:0,f:0,sx:0};
+    const sr=x.b?((x.r/x.b)*100).toFixed(1):'0.0';
+    const isOut=g.out.includes(p);
+    const isCur=p===g.s||p===g.ns;
+    const stText=isOut?'Out':(isCur?(p===g.s?'Batting *':'Not Out'):'Yet to bat');
+    return `<tr><td><strong>${tagC(p,g.bat)}</strong><span class="st-tag ${isOut?'st-out':''}">${stText}</span></td><td class="r"><strong>${x.r}</strong></td><td class="r">${x.b}</td><td class="r">${x.f}</td><td class="r">${x.sx}</td><td class="r">${sr}</td></tr>`;
+  }).join('');
+
+  const bowledList=Object.keys(g.wStat).filter(p=>g.wStat[p]&&g.wStat[p].b>0);
+  document.getElementById('fullBowlBody').innerHTML=bowledList.length?bowledList.map(p=>{
+    const bw=g.wStat[p];
+    const bEco=bw.b?((bw.r/bw.b)*6).toFixed(2):'0.00';
+    const injTxt=g.inj.includes(p)?' (Injured)':'';
+    return `<tr><td><strong>${tagC(p,g.bowl)}${injTxt}</strong></td><td class="r">${ovFmt(bw.b)}</td><td class="r">${bw.r}</td><td class="r"><strong>${bw.w}</strong></td><td class="r">${bEco}</td></tr>`;
+  }).join(''):`<tr><td colspan="5" style="color:var(--mu);font-size:12px">Inka bowling start avvaledhu</td></tr>`;
+}
+function resetAll(){
+  g.t1={name:'Team 1',p:Array(N).fill(''),cap:0};g.t2={name:'Team 2',p:Array(N).fill(''),cap:0};
+  g.inn=1;g.tgt=null;g.alert='';g.lastB='';g.lastWkt='';g.prevOv=[];g.prevOvRuns=null;
+  document.getElementById('t1Name').value='';document.getElementById('t2Name').value='';
+  document.getElementById('tossChoice').classList.add('hide');document.getElementById('coin').textContent='TOSS';
+  document.getElementById('tossMsg').textContent='Heads leda Tails select chesi Flip Coin nokku!';
+  syncTabs();showTab(1);renderSlots(1);renderSlots(2);goPage('pSetup');
+}
+renderSlots(1);renderSlots(2);
+</script>
+</body>
+</html>
