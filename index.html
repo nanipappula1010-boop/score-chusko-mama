@@ -10,9 +10,11 @@
 body{background:var(--bg);color:var(--tx);min-height:100vh;padding:12px;display:flex;justify-content:center}
 .app{width:100%;max-width:540px;display:flex;flex-direction:column;gap:12px}
 header,.card{background:var(--s1);border:1px solid var(--bd);border-radius:16px;padding:14px}
-header{display:flex;justify-content:space-between;align-items:center}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .brand{font-size:17px;font-weight:800;color:var(--ac)}
 .brand span{display:block;font-size:11px;color:var(--mu)}
+.hdr-btns{display:flex;gap:8px;align-items:center}
+.home-btn{background:var(--s2);border:1px solid var(--bd);color:var(--tx);border-radius:9px;padding:6px 10px;font-size:14px;font-weight:800;cursor:pointer}
 .hide{display:none!important}
 h2{font-size:16px;margin-bottom:10px}
 h3{font-size:12px;color:var(--bl);text-transform:uppercase;margin-bottom:8px}
@@ -71,6 +73,11 @@ td{padding:6px 0;border-bottom:1px solid rgba(255,255,255,.05)}
 .k{padding:12px 6px;border-radius:12px;border:1px solid var(--bd);background:var(--s2);color:var(--tx);font-size:13.5px;font-weight:800;cursor:pointer}
 .bg{position:fixed;inset:0;background:rgba(2,6,23,.85);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
 .mod{position:relative;background:var(--s1);border:1px solid var(--bd);border-radius:16px;padding:16px;width:100%;max-width:400px}
+.hist-mod{max-width:500px;max-height:85vh;overflow-y:auto}
+.hist-item{background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:10px}
+.hist-head{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:6px}
+.hist-win{font-size:13.5px;font-weight:800;color:var(--ac)}
+.hist-potm{font-size:12px;color:#fbbf24;font-weight:700;margin-bottom:8px}
 .x-btn{position:absolute;top:12px;right:12px;width:30px;height:30px;border-radius:50%;border:1px solid var(--bd);background:var(--s2);color:var(--tx);font-size:16px;font-weight:800;line-height:1;cursor:pointer}
 .wkt-blink{position:fixed;inset:0;pointer-events:none;background:rgba(239,68,68,.42);z-index:75;animation:slowBlink2 1.6s ease-in-out forwards}
 @keyframes slowBlink2{0%{opacity:0}25%{opacity:1}50%{opacity:.08}75%{opacity:1}100%{opacity:0}}
@@ -92,7 +99,6 @@ td{padding:6px 0;border-bottom:1px solid rgba(255,255,255,.05)}
 .potm-name{font-size:22px;font-weight:900;color:#fbbf24;margin-top:8px}
 .potm-stats{font-size:13px;color:#f1f5f9;font-weight:700;margin-top:6px}
 </style>
-</head>
 <body>
 <div id="wktBlink" class="wkt-blink hide"></div>
 <div id="fourCelem" class="four-pop hide"><div class="four-card"><div class="four-txt">&#128293; FOUR! &#128293;</div><div id="fourBatter" class="four-sub">Crisp Boundary!</div></div></div>
@@ -100,13 +106,16 @@ td{padding:6px 0;border-bottom:1px solid rgba(255,255,255,.05)}
 <div class="app">
   <header>
     <div class="brand">SCORE CHUSKO MAMA<span>Fast Match Live Scorer</span></div>
-    <button type="button" class="sec" style="padding:6px 10px;border-radius:9px;font-size:12px;font-weight:700;cursor:pointer" onclick="resetAll()">New Match</button>
+    <div class="hdr-btns">
+      <button type="button" class="home-btn" title="Previous Matches &amp; Scorecards" onclick="openHistory()">&#127968;</button>
+      <button type="button" class="sec" style="padding:6px 10px;border-radius:9px;font-size:12px;font-weight:700;cursor:pointer" onclick="resetAll()">New Match</button>
+    </div>
   </header>
   <section id="pSetup" class="card">
     <h2>1. Teams, Players (Max 13) &amp; Captain</h2>
     <div class="row">
-      <div><label>Team 1 Peru</label><input id="t1Name" placeholder="Team 1" oninput="syncTabs()"></div>
-      <div><label>Team 2 Peru</label><input id="t2Name" placeholder="Team 2" oninput="syncTabs()"></div>
+      <div><label>Team 1 Peru</label><input id="t1Name" placeholder="Team 1" oninput="syncTabs();persistState()"></div>
+      <div><label>Team 2 Peru</label><input id="t2Name" placeholder="Team 2" oninput="syncTabs();persistState()"></div>
     </div>
     <div class="tabs">
       <button type="button" id="tab1" class="tab on" onclick="showTab(1)">Team 1 (13)</button>
@@ -115,8 +124,8 @@ td{padding:6px 0;border-bottom:1px solid rgba(255,255,255,.05)}
     <div id="box1" class="slots"></div>
     <div id="box2" class="slots hide"></div>
     <div class="row" style="margin-bottom:12px">
-      <div><label>Enni Overs Match?</label><input id="mOvers" type="number" min="1" value="6"></div>
-      <div><label>1 Bowler Over Limit</label><input id="bLimit" type="number" min="1" value="4"></div>
+      <div><label>Enni Overs Match?</label><input id="mOvers" type="number" min="1" value="6" oninput="persistState()"></div>
+      <div><label>1 Bowler Over Limit</label><input id="bLimit" type="number" min="1" value="4" oninput="persistState()"></div>
     </div>
     <button type="button" class="btn green" onclick="toToss()">Toss Page Ki Vellu</button>
   </section>
@@ -138,7 +147,7 @@ td{padding:6px 0;border-bottom:1px solid rgba(255,255,255,.05)}
     <label>Opening Bowler</label><select id="bSel" style="margin-bottom:14px"></select>
     <button type="button" class="btn green" onclick="startGame()">Match Start Cheyyi</button>
   </section>
-             <section id="pLive" class="hide" style="display:flex;flex-direction:column;gap:10px">
+    <section id="pLive" class="hide" style="display:flex;flex-direction:column;gap:10px">
     <div class="banner">
       <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--mu)"><span style="color:var(--ac);font-weight:800">LIVE - <span id="innLbl">1st Innings</span></span><span id="tossBadge"></span></div>
       <div class="sc-row"><strong id="batLbl" style="font-size:18px">Team</strong><div><span id="scLbl" class="big">0/0</span> <span id="ovLbl" style="font-size:13px;color:var(--mu)">(0.0/6)</span></div></div>
@@ -193,15 +202,32 @@ td{padding:6px 0;border-bottom:1px solid rgba(255,255,255,.05)}
     <button type="button" class="btn green" onclick="confirmModal()">Confirm</button>
   </div>
 </div>
+<div id="histModal" class="bg hide">
+  <div class="mod hist-mod">
+    <button type="button" class="x-btn" onclick="closeHistory()">&times;</button>
+    <h2>&#127968; Previous Matches</h2>
+    <p style="font-size:12px;color:var(--mu);margin-bottom:12px">Winner, Player of the Match &amp; Scorecards:</p>
+    <div id="histList"></div>
+  </div>
+</div>
 <script>
-const N=13;
-const g={t1:{name:'Team 1',p:Array(N).fill(''),cap:0},t2:{name:'Team 2',p:Array(N).fill(''),cap:0},p1:[],p2:[],c1:'',c2:'',mOv:6,bLim:4,call:'Heads',win:1,bat:1,bowl:2,inn:1,tgt:null,inn1Txt:'',runs:0,wkts:0,balls:0,s:'',ns:'',b:'',lastB:'',lastWkt:'',out:[],outInfo:{},rh:[],inj:[],done:[],fow:[],alert:'',bStat:{},wStat:{},fStat:{},ov:[],prevOv:[],prevOvRuns:null,hist:[],mode:'',editIdx:null};
-function updatePlayerName(t,i,v){(t===1?g.t1:g.t2).p[i]=v}
+const N=13,STORE_KEY='scm_state_v1',HIST_KEY='scm_history_v1';
+const g={page:'pSetup',t1:{name:'Team 1',p:Array(N).fill(''),cap:0},t2:{name:'Team 2',p:Array(N).fill(''),cap:0},p1:[],p2:[],c1:'',c2:'',mOv:6,bLim:4,call:'Heads',win:1,bat:1,bowl:2,inn:1,tgt:null,inn1Txt:'',runs:0,wkts:0,balls:0,s:'',ns:'',b:'',lastB:'',lastWkt:'',out:[],outInfo:{},rh:[],inj:[],done:[],fow:[],alert:'',bStat:{},wStat:{},fStat:{},ov:[],prevOv:[],prevOvRuns:null,hist:[],mode:'',editIdx:null,potmName:'',potmPerf:'',resMain:'',resSub:'',savedMatch:false};
+let matchHistory=JSON.parse(localStorage.getItem(HIST_KEY)||'[]');
+function persistState(){try{localStorage.setItem(STORE_KEY,JSON.stringify(g))}catch(_e){}}
+function persistHistory(){try{localStorage.setItem(HIST_KEY,JSON.stringify(matchHistory))}catch(_e){}}
+function updatePlayerName(t,i,v){(t===1?g.t1:g.t2).p[i]=v;persistState()}
 function renderSlots(n){const o=n===1?g.t1:g.t2,box=document.getElementById('box'+n);if(!box)return;box.innerHTML=o.p.map((v,i)=>`<div class="slot"><span>P${i+1}</span><input placeholder="Player ${i+1}" value="${String(v).replace(/"/g,'&quot;')}" oninput="updatePlayerName(${n},${i},this.value)"><button type="button" class="cap ${o.cap===i?'on':''}" onclick="setCap(${n},${i})">${o.cap===i?'* Capt':'Capt'}</button></div>`).join('')}
-function setCap(n,i){(n===1?g.t1:g.t2).cap=i;renderSlots(n)}
+function setCap(n,i){(n===1?g.t1:g.t2).cap=i;renderSlots(n);persistState()}
 function showTab(n){document.getElementById('tab1').classList.toggle('on',n===1);document.getElementById('tab2').classList.toggle('on',n===2);document.getElementById('box1').classList.toggle('hide',n!==1);document.getElementById('box2').classList.toggle('hide',n!==2)}
 function syncTabs(){document.getElementById('tab1').textContent=(document.getElementById('t1Name').value.trim()||'Team 1')+' (13)';document.getElementById('tab2').textContent=(document.getElementById('t2Name').value.trim()||'Team 2')+' (13)'}
-function goPage(id){['pSetup','pToss','pOpeners','pLive','pRes'].forEach(x=>{const el=document.getElementById(x);if(el)el.classList.add('hide')});const target=document.getElementById(id);if(target)target.classList.remove('hide');window.scrollTo(0,0)}
+function goPage(id,{save=true}={}){
+  g.page=id;
+  ['pSetup','pToss','pOpeners','pLive','pRes'].forEach(x=>{const el=document.getElementById(x);if(el)el.classList.add('hide')});
+  const target=document.getElementById(id);if(target)target.classList.remove('hide');
+  if(save)persistState();
+  window.scrollTo(0,0);
+}
 function readBox(id){return Array.from(document.querySelectorAll('#'+id+' input')).map(e=>e.value.trim()).filter(Boolean)}
 function showSetupMsg(msg){
   let box=document.getElementById('setupErrBox');
@@ -216,16 +242,16 @@ function toToss(){
   document.getElementById('callerSel').innerHTML=`<option value="1">${n1} (${g.c1} C)</option><option value="2">${n2} (${g.c2} C)</option>`;setCall('Heads');
   document.getElementById('tossChoice')?.classList.add('hide');document.getElementById('coin').textContent='TOSS';document.getElementById('tossMsg').textContent='Heads leda Tails select chesi Flip Coin nokku!';goPage('pToss');
 }
-function setCall(c){g.call=c;document.getElementById('btnH').style.borderColor=c==='Heads'?'var(--am)':'var(--bd)';document.getElementById('btnT').style.borderColor=c==='Tails'?'var(--am)':'var(--bd)'}
+function setCall(c){g.call=c;document.getElementById('btnH').style.borderColor=c==='Heads'?'var(--am)':'var(--bd)';document.getElementById('btnT').style.borderColor=c==='Tails'?'var(--am)':'var(--bd)';persistState()}
 function flipCoin(){
   const coin=document.getElementById('coin');coin.classList.remove('spin');void coin.offsetWidth;coin.classList.add('spin');
   const caller=parseInt(document.getElementById('callerSel').value,10),res=Math.random()<0.5?'Heads':'Tails';
-  setTimeout(()=>{coin.textContent=res.toUpperCase();g.win=res===g.call?caller:(caller===1?2:1);const wName=g.win===1?g.t1.name:g.t2.name;document.getElementById('tossMsg').innerHTML=`<strong>${res}</strong> padindhi! <strong>${wName}</strong> toss gelichindhi`;document.getElementById('winPrompt').textContent=`${wName} em select chesthundhi?`;document.getElementById('tossChoice').classList.remove('hide')},320);
+  setTimeout(()=>{coin.textContent=res.toUpperCase();g.win=res===g.call?caller:(caller===1?2:1);const wName=g.win===1?g.t1.name:g.t2.name;document.getElementById('tossMsg').innerHTML=`<strong>${res}</strong> padindhi! <strong>${wName}</strong> toss gelichindhi`;document.getElementById('winPrompt').textContent=`${wName} em select chesthundhi?`;document.getElementById('tossChoice').classList.remove('hide');persistState()},320);
 }
 function pickRole(role){const o=g.win===1?2:1;g.bat=role==='BAT'?g.win:o;g.bowl=role==='BAT'?o:g.win;document.getElementById('tossBadge').textContent=`${g.win===1?g.t1.name:g.t2.name} (${role})`;setupOpeners()}
 const players=t=>t===1?g.p1:g.p2,tName=t=>t===1?g.t1.name:g.t2.name,capName=t=>t===1?g.c1:g.c2,tagC=(p,t)=>p===capName(t)?`${p} (C)`:p,ovFmt=b=>`${Math.floor(b/6)}.${b%6}`;
 function setupOpeners(){document.getElementById('openTitle').textContent=`${g.inn===1?'1st':'2nd'} Innings: ${tName(g.bat)}`;const bp=players(g.bat),wp=players(g.bowl);document.getElementById('sSel').innerHTML=bp.map(p=>`<option value="${p}">${tagC(p,g.bat)}</option>`).join('');document.getElementById('nsSel').innerHTML=bp.map((p,i)=>`<option value="${p}" ${i===1?'selected':''}>${tagC(p,g.bat)}</option>`).join('');document.getElementById('bSel').innerHTML=wp.map(p=>`<option value="${p}">${tagC(p,g.bowl)}</option>`).join('');goPage('pOpeners')}
-function startGame(){const s=document.getElementById('sSel').value,ns=document.getElementById('nsSel').value,b=document.getElementById('bSel').value;if(s===ns)return alert('Striker & Non-Striker veru veru ga undali!');Object.assign(g,{runs:0,wkts:0,balls:0,s,ns,b,lastB:'',lastWkt:'',out:[],outInfo:{},rh:[],inj:[],done:[],fow:[],alert:'',bStat:{},wStat:{},fStat:{},ov:[],prevOv:[],prevOvRuns:null,hist:[]});addB(s);addB(ns);addW(b);document.getElementById('capLbl').textContent=g.bLim;goPage('pLive');render()}
+function startGame(){const s=document.getElementById('sSel').value,ns=document.getElementById('nsSel').value,b=document.getElementById('bSel').value;if(s===ns)return alert('Striker & Non-Striker veru veru ga undali!');Object.assign(g,{runs:0,wkts:0,balls:0,s,ns,b,lastB:'',lastWkt:'',out:[],outInfo:{},rh:[],inj:[],done:[],fow:[],alert:'',bStat:{},wStat:{},fStat:{},ov:[],prevOv:[],prevOvRuns:null,hist:[],potmName:'',potmPerf:'',resMain:'',resSub:'',savedMatch:false});addB(s);addB(ns);addW(b);document.getElementById('capLbl').textContent=g.bLim;goPage('pLive');render()}
 const addB=p=>{if(!g.bStat[p])g.bStat[p]={r:0,b:0,f:0,sx:0}},addW=p=>{if(!g.wStat[p])g.wStat[p]={b:0,r:0,w:0}},addF=p=>{if(!g.fStat[p])g.fStat[p]={c:0,ro:0}},swapStrike=()=>{[g.s,g.ns]=[g.ns,g.s];render()};
 function playNoBallSiren(){
   try{
@@ -253,7 +279,7 @@ function triggerSix(batterName){
   wrap.classList.remove('hide');banner.style.animation='none';void banner.offsetWidth;banner.style.animation='sixPop 1.7s ease forwards';
   setTimeout(()=>{wrap.classList.add('hide');layer.innerHTML=''},2250);
 }
-           function ovRunsCalc(list){return list.reduce((a,item)=>(item.l==='Wd'||item.l==='Nb'||item.l==='W')?a+(item.l==='Wd'||item.l==='Nb'?1:0):a+(parseInt(item.l,10)||0),0)}
+  function ovRunsCalc(list){return list.reduce((a,item)=>(item.l==='Wd'||item.l==='Nb'||item.l==='W')?a+(item.l==='Wd'||item.l==='Nb'?1:0):a+(parseInt(item.l,10)||0),0)}
 function finishOver(){g.prevOv=g.ov.slice();g.prevOvRuns=ovRunsCalc(g.ov);[g.s,g.ns]=[g.ns,g.s];g.lastB=g.b;g.ov=[]}
 function availBowlers(skipCur=false){return players(g.bowl).filter(p=>!g.inj.includes(p)&&(!skipCur||p!==g.b)&&((g.wStat[p]&&g.wStat[p].b)||0)<g.bLim*6)}
 function availNextBatters(skipPlayer=''){return players(g.bat).filter(p=>!g.out.includes(p)&&!g.rh.includes(p)&&p!==g.s&&p!==g.ns&&p!==skipPlayer)}
@@ -317,12 +343,17 @@ function confirmModal(){
   else if(g.mode==='INJ'){const v=document.getElementById('oSel').value;if(!g.inj.includes(g.b))g.inj.push(g.b);g.alert=`${g.b} injury -> ${v} bowling`;g.b=v;addW(v)}
   g.mode='';g.editIdx=null;document.getElementById('modal').classList.add('hide');render();
 }
-function showPotm(){
+function computePotm(){
   const allP=[...new Set([...g.p1,...g.p2])].filter(Boolean);let best=null,bestPts=-1;
   allP.forEach(p=>{const b=g.bStat[p]||{r:0,b:0,f:0,sx:0},w=g.wStat[p]||{b:0,r:0,w:0},f=g.fStat[p]||{c:0,ro:0},pts=b.r+(b.f*2)+(b.sx*3)+(w.w*25)+(f.c*10)+(f.ro*10)-(w.r*0.25);if(pts>bestPts){bestPts=pts;best={name:p,r:b.r,b:b.b,w:w.w,wr:w.r,wb:w.b,c:f.c,ro:f.ro}}});
-  if(!best)return;document.getElementById('potmName').textContent=best.name;
+  if(!best)return{name:'-',perf:'-'};
   const parts=[`${best.r} runs (${best.b}b)`];if(best.w>0||best.wb>0)parts.push(`${best.w} wkts (${best.wr}/${ovFmt(best.wb)} ov)`);if(best.c>0)parts.push(`${best.c} catch${best.c>1?'es':''}`);if(best.ro>0)parts.push(`${best.ro} run-out`);
-  document.getElementById('potmPerf').textContent=parts.join(' • ');
+  return{name:best.name,perf:parts.join(' • ')};
+}
+function showPotm(){
+  const p=computePotm();g.potmName=p.name;g.potmPerf=p.perf;
+  document.getElementById('potmName').textContent=p.name;
+  document.getElementById('potmPerf').textContent=p.perf;
 }
 function checkEnd(){
   const maxB=g.mOv*6,maxW=players(g.bat).length-1;
@@ -333,16 +364,70 @@ function checkEnd(){
   }
   return false;
 }
-function endMatch(msg){document.getElementById('resMain').textContent=msg;document.getElementById('resSub').textContent=`${g.inn1Txt} | ${tName(g.bat)}: ${g.runs}/${g.wkts} (${ovFmt(g.balls)} ov)`;showPotm();goPage('pRes')}
+function recordMatchToHistory(){
+  if(g.savedMatch)return;g.savedMatch=true;
+  const p=computePotm();
+  matchHistory.unshift({
+    id:Date.now(),
+    time:new Date().toLocaleString('en-IN',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}),
+    winner:g.resMain,
+    summary:g.resSub,
+    potmName:p.name,
+    potmPerf:p.perf,
+    batTeam:tName(g.bat),
+    bowlTeam:tName(g.bowl),
+    batPlayers:g.p1.slice(),
+    bowlPlayers:g.p2.slice(),
+    bStat:JSON.parse(JSON.stringify(g.bStat)),
+    wStat:JSON.parse(JSON.stringify(g.wStat)),
+    out:g.out.slice(),
+    outInfo:JSON.parse(JSON.stringify(g.outInfo)),
+    rh:g.rh.slice(),
+    inj:g.inj.slice()
+  });
+  matchHistory=matchHistory.slice(0,25);
+  persistHistory();
+}
+function endMatch(msg){
+  g.resMain=msg;
+  g.resSub=`${g.inn1Txt} | ${tName(g.bat)}: ${g.runs}/${g.wkts} (${ovFmt(g.balls)} ov)`;
+  document.getElementById('resMain').textContent=g.resMain;
+  document.getElementById('resSub').textContent=g.resSub;
+  showPotm();recordMatchToHistory();goPage('pRes');
+  }
+  function openHistory(){
+  const box=document.getElementById('histList');
+  if(!matchHistory.length){
+    box.innerHTML=`<p style="font-size:13px;color:var(--mu);text-align:center;padding:14px 0">Inka previous matches levu mama. Match complete ayyaka ikkada scorecards tho vasthayi!</p>`;
+  }else{
+    box.innerHTML=matchHistory.map(m=>{
+      const batRows=(m.batPlayers||[]).map(pl=>{
+        const x=(m.bStat&&m.bStat[pl])||{r:0,b:0,f:0,sx:0};
+        const sr=x.b?((x.r/x.b)*100).toFixed(1):'0.0';
+        const st=(m.out||[]).includes(pl)?`Out - ${(m.outInfo&&m.outInfo[pl])||'Out'}`:((m.rh||[]).includes(pl)?'Retired Hurt':'Not Out');
+        return `<tr><td><strong>${pl}</strong><span class="st-tag">${st}</span></td><td class="r">${x.r}</td><td class="r">${x.b}</td><td class="r">${x.f}</td><td class="r">${x.sx}</td><td class="r">${sr}</td></tr>`;
+      }).join('');
+      const bowlKeys=Object.keys(m.wStat||{}).filter(pl=>m.wStat[pl]&&m.wStat[pl].b>0);
+      const bowlRows=bowlKeys.length?bowlKeys.map(pl=>{
+        const bw=m.wStat[pl];
+        const eco=bw.b?((bw.r/bw.b)*6).toFixed(2):'0.00';
+        return `<tr><td><strong>${pl}</strong></td><td class="r">${ovFmt(bw.b)}</td><td class="r">${bw.r}</td><td class="r"><strong>${bw.w}</strong></td><td class="r">${eco}</td></tr>`;
+      }).join(''):`<tr><td colspan="5" style="color:var(--mu);font-size:11.5px">No bowling data</td></tr>`;
+      return `<div class="hist-item"><div class="hist-head"><span class="hist-win">${m.winner}</span><span style="font-size:11px;color:var(--mu)">${m.time}</span></div><div style="font-size:12px;color:#cbd5e1;margin-bottom:4px">${m.summary}</div><div class="hist-potm">&#127942; POTM: ${m.potmName} (${m.potmPerf})</div><div style="font-size:11px;font-weight:800;color:var(--ac);margin-bottom:4px">BATTING CARD</div><table><thead><tr><th>Batter</th><th class="r">R</th><th class="r">B</th><th class="r">4s</th><th class="r">6s</th><th class="r">SR</th></tr></thead><tbody>${batRows}</tbody></table><div style="font-size:11px;font-weight:800;color:var(--bl);margin-top:10px;margin-bottom:4px">BOWLING CARD</div><table><thead><tr><th>Bowler</th><th class="r">O</th><th class="r">R</th><th class="r">W</th><th class="r">ECO</th></tr></thead><tbody>${bowlRows}</tbody></table></div>`;
+    }).join('');
+  }
+  document.getElementById('histModal').classList.remove('hide');
+}
+function closeHistory(){document.getElementById('histModal').classList.add('hide')}
 function render(){
   document.getElementById('innLbl').textContent=g.inn===1?'1st Innings':'2nd Innings';document.getElementById('batLbl').textContent=tName(g.bat);document.getElementById('scLbl').textContent=`${g.runs}/${g.wkts}`;document.getElementById('ovLbl').textContent=`(${ovFmt(g.balls)}/${g.mOv} ov)`;
   document.getElementById('crrLbl').textContent=`CRR: ${g.balls?((g.runs/g.balls)*6).toFixed(2):'0.00'}`;document.getElementById('tgtLbl').textContent=g.inn===2?`Target ${g.tgt} - Need ${Math.max(0,g.tgt-g.runs)} off ${g.mOv*6-g.balls}b`:`Bowling: ${tName(g.bowl)}`;
   const lw=document.getElementById('lastWktBox');if(g.lastWkt){lw.textContent=`Last Wkt: ${g.lastWkt}`;lw.classList.remove('hide')}else lw.classList.add('hide');
   const al=document.getElementById('alertBox');al.textContent=g.alert;al.classList.toggle('hide',!g.alert);
   const curW=g.wStat[g.b],bPen=document.getElementById('bowlPenBtn');if(bPen)bPen.style.opacity=(curW&&curW.b>0)?'0.4':'1';
-  document.getElementById('batBody').innerHTML=[g.s,g.ns].map((p,i)=>{const x=g.bStat[p]||{r:0,b:0,f:0,sx:0},sr=x.b?((x.r/x.b)*100).toFixed(1):'0.0';return `<tr><td>${i===0?'* ':''}${tagC(p,g.bat)}</td><td class="r"><strong>${x.r}</strong></td><td class="r">${x.b}</td><td class="r">${x.f}</td><td class="r">${x.sx}</td><td class="r">${sr}</td></tr>`}).join('');
+  document.getElementById('batBody').innerHTML=[g.s,g.ns].filter(Boolean).map((p,i)=>{const x=g.bStat[p]||{r:0,b:0,f:0,sx:0},sr=x.b?((x.r/x.b)*100).toFixed(1):'0.0';return `<tr><td>${i===0?'* ':''}${tagC(p,g.bat)}</td><td class="r"><strong>${x.r}</strong></td><td class="r">${x.b}</td><td class="r">${x.f}</td><td class="r">${x.sx}</td><td class="r">${sr}</td></tr>`}).join('');
   const w=g.wStat[g.b]||{b:0,r:0,w:0},eco=w.b?((w.r/w.b)*6).toFixed(2):'0.00';
-  document.getElementById('bowlBody').innerHTML=`<tr><td><strong>${tagC(g.b,g.bowl)}</strong> (${ovFmt(w.b)}/${g.bLim})</td><td class="r">${ovFmt(w.b)}</td><td class="r">${w.r}</td><td class="r"><strong>${w.w}</strong></td><td class="r">${eco}</td></tr>`;
+  document.getElementById('bowlBody').innerHTML=g.b?`<tr><td><strong>${tagC(g.b,g.bowl)}</strong> (${ovFmt(w.b)}/${g.bLim})</td><td class="r">${ovFmt(w.b)}</td><td class="r">${w.r}</td><td class="r"><strong>${w.w}</strong></td><td class="r">${eco}</td></tr>`:'';
   document.getElementById('curOvRuns').textContent=`${ovRunsCalc(g.ov)} Runs`;
   document.getElementById('overStrip').innerHTML=g.ov.length?g.ov.map((o,idx)=>`<span class="pill ${o.c}" onclick="openEditOverBall(${idx})">${o.l}</span>`).join(''):`<span style="font-size:12px;color:var(--mu)">New over...</span>`;
   if(g.prevOv.length){document.getElementById('prevOvRuns').textContent=`${g.prevOvRuns} Runs`;document.getElementById('prevOverStrip').innerHTML=g.prevOv.map(o=>`<span class="pill ${o.c}" style="cursor:default">${o.l}</span>`).join('')}else{document.getElementById('prevOvRuns').textContent='-';document.getElementById('prevOverStrip').innerHTML=`<span style="font-size:12px;color:var(--mu)">Inka over complete avvaledhu</span>`}
@@ -354,13 +439,50 @@ function render(){
   }).join('');
   const bowledList=Object.keys(g.wStat).filter(p=>g.wStat[p]&&g.wStat[p].b>0);
   document.getElementById('fullBowlBody').innerHTML=bowledList.length?bowledList.map(p=>{const bw=g.wStat[p],bEco=bw.b?((bw.r/bw.b)*6).toFixed(2):'0.00',injTxt=g.inj.includes(p)?' (Injured)':'';return `<tr><td><strong>${tagC(p,g.bowl)}${injTxt}</strong></td><td class="r">${ovFmt(bw.b)}</td><td class="r">${bw.r}</td><td class="r"><strong>${bw.w}</strong></td><td class="r">${bEco}</td></tr>`}).join(''):`<tr><td colspan="5" style="color:var(--mu);font-size:12px">Inka bowling start avvaledhu</td></tr>`;
+  persistState();
 }
 function resetAll(){
-  g.t1={name:'Team 1',p:Array(N).fill(''),cap:0};g.t2={name:'Team 2',p:Array(N).fill(''),cap:0};g.inn=1;g.tgt=null;g.alert='';g.lastB='';g.lastWkt='';g.outInfo={};g.rh=[];g.fStat={};g.fow=[];g.prevOv=[];g.prevOvRuns=null;
-  document.getElementById('t1Name').value='';document.getElementById('t2Name').value='';document.getElementById('tossChoice').classList.add('hide');document.getElementById('coin').textContent='TOSS';document.getElementById('tossMsg').textContent='Heads leda Tails select chesi Flip Coin nokku!';
+  localStorage.removeItem(STORE_KEY);
+  Object.assign(g,{page:'pSetup',t1:{name:'Team 1',p:Array(N).fill(''),cap:0},t2:{name:'Team 2',p:Array(N).fill(''),cap:0},p1:[],p2:[],c1:'',c2:'',mOv:6,bLim:4,call:'Heads',win:1,bat:1,bowl:2,inn:1,tgt:null,inn1Txt:'',runs:0,wkts:0,balls:0,s:'',ns:'',b:'',lastB:'',lastWkt:'',out:[],outInfo:{},rh:[],inj:[],done:[],fow:[],alert:'',bStat:{},wStat:{},fStat:{},ov:[],prevOv:[],prevOvRuns:null,hist:[],mode:'',editIdx:null,potmName:'',potmPerf:'',resMain:'',resSub:'',savedMatch:false});
+  document.getElementById('t1Name').value='';document.getElementById('t2Name').value='';document.getElementById('mOvers').value='6';document.getElementById('bLimit').value='4';
+  document.getElementById('tossChoice').classList.add('hide');document.getElementById('coin').textContent='TOSS';document.getElementById('tossMsg').textContent='Heads leda Tails select chesi Flip Coin nokku!';
   syncTabs();showTab(1);renderSlots(1);renderSlots(2);goPage('pSetup');
 }
-renderSlots(1);renderSlots(2);
+function restoreState(){
+  try{
+    const raw=localStorage.getItem(STORE_KEY);
+    if(!raw)return;
+    const saved=JSON.parse(raw);
+    Object.assign(g,saved);
+    document.getElementById('t1Name').value=g.t1.name==='Team 1'?'':g.t1.name;
+    document.getElementById('t2Name').value=g.t2.name==='Team 2'?'':g.t2.name;
+    document.getElementById('mOvers').value=g.mOv||6;
+    document.getElementById('bLimit').value=g.bLim||4;
+    document.getElementById('capLbl').textContent=g.bLim||4;
+    if(g.p1.length&&g.p2.length){
+      document.getElementById('callerSel').innerHTML=`<option value="1">${g.t1.name} (${g.c1} C)</option><option value="2">${g.t2.name} (${g.c2} C)</option>`;
+      const bp=players(g.bat)||[],wp=players(g.bowl)||[];
+      document.getElementById('sSel').innerHTML=bp.map(p=>`<option value="${p}">${tagC(p,g.bat)}</option>`).join('');
+      document.getElementById('nsSel').innerHTML=bp.map(p=>`<option value="${p}">${tagC(p,g.bat)}</option>`).join('');
+      document.getElementById('bSel').innerHTML=wp.map(p=>`<option value="${p}">${tagC(p,g.bowl)}</option>`).join('');
+      if(g.s)document.getElementById('sSel').value=g.s;
+      if(g.ns)document.getElementById('nsSel').value=g.ns;
+      if(g.b)document.getElementById('bSel').value=g.b;
+      document.getElementById('tossBadge').textContent=`${g.win===1?g.t1.name:g.t2.name} (${g.bat===g.win?'BAT':'BOWL'})`;
+    }
+    if(g.page==='pLive'||g.page==='pRes'){
+      render();
+      if(g.page==='pRes'){
+        document.getElementById('resMain').textContent=g.resMain;
+        document.getElementById('resSub').textContent=g.resSub;
+        document.getElementById('potmName').textContent=g.potmName||'-';
+        document.getElementById('potmPerf').textContent=g.potmPerf||'-';
+      }
+    }
+    goPage(g.page||'pSetup',{save:false});
+  }catch(_e){}
+}
+renderSlots(1);renderSlots(2);syncTabs();restoreState();
 </script>
 </body>
 </html>
