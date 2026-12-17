@@ -581,21 +581,20 @@ function writeReqBus(obj){try{localStorage.setItem(REQ_BUS_KEY,JSON.stringify(ob
 function encodeRoomData(obj){return btoa(unescape(encodeURIComponent(JSON.stringify(obj)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 function decodeRoomData(value){try{const b64=String(value||'').replace(/-/g,'+').replace(/_/g,'/');const padded=b64+'='.repeat((4-b64.length%4)%4);return JSON.parse(decodeURIComponent(escape(atob(padded))))}catch(_e){return null}}
 const remoteReadCache=new Map();
+let lastKVError='No response details';
 async function keyValSet(key,value){
-  // KeyVal REST API returns JSON; accept documented success casing and tolerate whitespace.
-  // Retry transient network/server failures because room permissions must reach the other phone.
+  lastKVError='No response details';
   for(let attempt=0;attempt<3;attempt++){
     try{
       const r=await fetch(`${KV_BASE}/set/${encodeURIComponent(key)}/${value}`,{
         method:'GET',cache:'no-store',mode:'cors'
       });
-      const body=await r.text();
-      if(r.ok){
-        let d=null;try{d=JSON.parse(body)}catch(_e){}
-        const status=String(d&&d.status||'').toLowerCase();
-        if(status==='success'||status==='ok'||(d&&d.key))return true;
-      }
-    }catch(_e){}
+      const body=(await r.text()).slice(0,220);
+      let d=null;try{d=JSON.parse(body)}catch(_e){}
+      const status=String(d&&d.status||'').toLowerCase();
+      if(r.ok&&(status==='success'||status==='ok'||(d&&d.key)))return true;
+      lastKVError=`HTTP ${r.status}: ${body||'(empty response)'}`;
+    }catch(e){lastKVError=`Network/CORS: ${String(e&&e.message||e).slice(0,160)}`;}
     if(attempt<2)await new Promise(resolve=>setTimeout(resolve,450*(attempt+1)));
   }
   return false;
@@ -744,7 +743,7 @@ async function respondJoinRequest(accepted){
   const saved=await writeRemoteJson(reqKeyUrl(c),updatedReq);
   if(!saved){
     // Keep the request open so the host can retry instead of silently losing the decision.
-    alert('Server response save avvaledhu. Internet check chesi malli Accept/Ignore nokku.');
+    alert('Server response save avvaledhu. Debug: '+lastKVError+'. Ee message screenshot pampu.');
     return;
   }
   const bus=readReqBus();bus[c]=updatedReq;writeReqBus(bus);
