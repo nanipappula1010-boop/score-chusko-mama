@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Score Chusko Mama</title>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Teko:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0b1320;--s1:#131f33;--s2:#1c2c46;--bd:#2a3e5e;--tx:#f1f5f9;--mu:#94a3b8;--ac:#10b981;--bl:#38bdf8;--am:#f59e0b;--rd:#ef4444}
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
@@ -37,23 +36,8 @@ input,select{width:100%;background:var(--bg);border:1px solid var(--bd);color:va
 .amber{background:var(--am);color:#1c1917}
 .redbtn{background:var(--rd);color:#fff}
 .sec{background:var(--s2);color:var(--tx);border:1px solid var(--bd)}
-.poster-card{min-height:85vh;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;padding:18px 14px 20px;border-radius:20px;border:2px solid #334e78;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 22%,rgba(250,204,21,.28),rgba(14,116,144,.2) 42%,rgba(7,12,24,.98) 84%),linear-gradient(180deg,#071326 0%,#0b1528 58%,#140b12 100%)}
-.flood-grid{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 14% 12%,rgba(255,255,255,.16),transparent 26%),radial-gradient(circle at 86% 12%,rgba(255,255,255,.16),transparent 26%),repeating-linear-gradient(-14deg,rgba(250,204,21,.05) 0 3px,transparent 3px 28px)}
-.stadium-crowd{position:absolute;left:0;right:0;bottom:0;height:96px;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(0,0,0,.78));border-top:1px solid rgba(255,255,255,.06)}
-.poster-top{position:relative;z-index:2;width:100%;display:flex;flex-direction:column;align-items:center;gap:6px}
-.poster-crown{font-size:32px;line-height:1;filter:drop-shadow(0 4px 10px rgba(245,158,11,.65))}
-.poster-art-row{display:flex;align-items:center;justify-content:center;gap:12px;font-size:28px;filter:drop-shadow(0 6px 12px rgba(0,0,0,.65))}
-.poster-main{position:relative;z-index:2;margin:8px 0}
-.poster-title{font-family:'Anton','Teko',Impact,sans-serif;font-size:clamp(46px,12.5vw,68px);line-height:.94;letter-spacing:1.2px;text-transform:uppercase;transform:skewY(-5deg);padding:4px 8px}
-.poster-w{display:block;color:#ffffff;text-shadow:0 3px 0 #1e293b,0 7px 14px rgba(0,0,0,.85)}
-.poster-y{display:block;color:#facc15;font-size:clamp(54px,14.5vw,78px);text-shadow:0 3px 0 #92400e,0 7px 0 #451a03,0 14px 26px rgba(0,0,0,.9)}
-.poster-tag{position:relative;z-index:2;font-size:13px;font-weight:800;font-style:italic;color:#f8fafc;margin-top:8px;text-shadow:0 2px 8px rgba(0,0,0,.9)}
-.poster-tag em{color:#facc15;font-style:italic}
-.gully-pill{position:relative;z-index:2;margin-top:12px;background:linear-gradient(180deg,#dc2626,#7f1d1d);color:#ffffff;border:2px solid #ffffff;border-radius:10px;padding:7px 14px;font-family:'Anton','Teko',sans-serif;font-size:15px;letter-spacing:.9px;text-transform:uppercase;box-shadow:0 6px 16px rgba(0,0,0,.65)}
-.poster-foot{position:relative;z-index:2;width:100%;display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:12px}
-.poster-line{font-size:11px;font-weight:900;letter-spacing:1px;color:#e2e8f0;text-transform:uppercase}
-.lets-start-btn{background:linear-gradient(180deg,#ef4444,#b91c1c);color:#ffffff;border:2.5px solid #ffffff;border-radius:14px;padding:14px 36px;font-family:'Anton','Teko',sans-serif;font-size:24px;letter-spacing:1.2px;text-transform:uppercase;cursor:pointer;box-shadow:0 8px 24px rgba(220,38,38,.52),0 0 0 3px rgba(255,255,255,.16);transition:transform .14s ease}
-.lets-start-btn:active{transform:scale(.96)}
+.home-photo-screen{width:100%;border-radius:18px;overflow:hidden;border:1px solid var(--bd);background:#060c18;cursor:pointer}
+.home-photo-screen img{display:block;width:100%;height:auto}
 .coin-box{text-align:center;padding:16px;background:var(--bg);border:1px dashed var(--bd);border-radius:14px;margin:12px 0}
 .coin{width:76px;height:76px;border-radius:50%;background:linear-gradient(135deg,#fbbf24,#d97706);color:#111;font-weight:900;display:flex;align-items:center;justify-content:center;margin:0 auto 10px}
 .spin{animation:rot .6s ease}
@@ -135,26 +119,8 @@ td{padding:6px 0;border-bottom:1px solid rgba(255,255,255,.05)}
       <button type="button" class="sec" style="padding:6px 10px;border-radius:9px;font-size:12px;font-weight:700;cursor:pointer" onclick="resetAll()">New Match</button>
     </div>
   </header>
-  <section id="pHome" class="poster-card">
-    <div class="flood-grid"></div>
-    <div class="stadium-crowd"></div>
-    <div class="poster-top">
-      <div class="poster-crown">&#128081;</div>
-      <div class="poster-art-row"><span>&#127951;</span><span>&#127952;</span><span>&#127951;</span></div>
-    </div>
-    <div class="poster-main">
-      <div class="poster-title">
-        <span class="poster-w">SCORE</span>
-        <span class="poster-y">CHUSKO</span>
-        <span class="poster-w">MAMA!</span>
-      </div>
-      <div class="poster-tag">Every Run. Every Wicket. Every <em>Match.</em></div>
-      <div class="gully-pill">&#9654; LIVE GULLY CRICKET SCORE</div>
-    </div>
-    <div class="poster-foot">
-      <div class="poster-line">YOUR MATCH &bull; YOUR SCORE &bull; YOUR GAME</div>
-      <button type="button" id="letsStartBtn" class="lets-start-btn" onclick="enterFromHome()">Let's Start</button>
-    </div>
+  <section id="pHome" class="home-photo-screen" onclick="enterFromHome()">
+    <img id="homePosterImg" src="" alt="SCORE CHUSKO MAMA">
   </section>
   <section id="pSetup" class="card hide">
     <h2>1. Teams, Players (Max 13) &amp; Captain</h2>
@@ -255,7 +221,8 @@ td{padding:6px 0;border-bottom:1px solid rgba(255,255,255,.05)}
 <div id="searchModal" class="bg hide"><div class="mod wide-mod"><button type="button" class="x-btn" onclick="closeSearch()">&times;</button><h2>&#128269; Search Matches &amp; Live Room</h2><input id="searchInput" placeholder="Search Nani vs Rahul, RR vs MI, player..." oninput="runSearch()" style="margin-bottom:10px"><div class="row" style="margin-bottom:10px"><input id="joinCodeInput" placeholder="Room Code"><button type="button" class="btn amber" style="flex:0 0 auto;width:auto;padding:9px 14px" onclick="requestLiveJoin()">Join Live</button></div><div id="searchStatus" style="font-size:12px;color:var(--bl);margin-bottom:10px"></div><div id="searchResults"></div></div></div>
 <div id="reqModal" class="bg req-bg hide"><div class="mod" style="text-align:center"><h2>Live Scoring Request</h2><p id="reqText" style="font-size:13.5px;color:#e2e8f0;margin:10px 0 16px"></p><div class="row"><button type="button" class="btn green" onclick="respondJoinRequest(true)">Accept</button><button type="button" class="btn redbtn" onclick="respondJoinRequest(false)">Ignore</button></div></div></div>
 <script>
-const N=13,STORE_KEY='scm_state_v7',HIST_KEY='scm_history_v7',DEV_KEY='scm_dev_id_v1',SYNC_API='https://kvdb.io/api/v1/scm_live_';
+const N=13,STORE_KEY='scm_state_v8',HIST_KEY='scm_history_v8',DEV_KEY='scm_dev_id_v1',REQ_BUS_KEY='scm_req_bus_v1',SYNC_API='https://kvdb.io/api/v1/scm_live_';
+const POSTER_SVG="data:image/svg+xml;charset=UTF-8,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280"><defs><radialGradient id="bg" cx="50%" cy="32%" r="65%"><stop offset="0%" stop-color="#15315c"/><stop offset="52%" stop-color="#091224"/><stop offset="100%" stop-color="#050811"/></radialGradient><linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fde047"/><stop offset="55%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#b45309"/></linearGradient><linearGradient id="redb" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ef4444"/><stop offset="100%" stop-color="#991b1b"/></linearGradient></defs><rect width="720" height="1280" fill="url(#bg)"/><g opacity="0.22" fill="#e2e8f0"><rect x="75" y="110" width="90" height="58" rx="8"/><rect x="555" y="110" width="90" height="58" rx="8"/><path d="M120 168 L290 660 L190 660 Z"/><path d="M600 168 L530 660 L430 660 Z"/></g><path d="M135 630 L585 385 L545 535 L165 715 Z" fill="#eab308" opacity="0.88"/><path d="M170 720 L575 565 L520 675 L220 775 Z" fill="#f8fafc" opacity="0.92"/><g fill="#facc15" stroke="#451a03" stroke-width="5"><rect x="112" y="420" width="16" height="165" rx="5"/><rect x="138" y="420" width="16" height="165" rx="5"/><rect x="164" y="420" width="16" height="165" rx="5"/><rect x="106" y="410" width="80" height="11" rx="4"/></g><g fill="#0f172a" stroke="#38bdf8" stroke-width="2"><circle cx="320" cy="330" r="32"/><path d="M268 370 Q325 352 372 395 L352 545 L278 530 Z"/><path d="M352 385 L458 265 L476 280 L368 408 Z"/><rect x="448" y="218" width="28" height="92" rx="6" transform="rotate(34 462 264)" fill="#d97706" stroke="#fde68a" stroke-width="3"/></g><g transform="translate(472,188)"><path d="M12 42 L22 14 L42 26 L62 12 L72 42 Z" fill="url(#gold)" stroke="#451a03" stroke-width="4"/><rect x="10" y="42" width="64" height="10" rx="4" fill="#facc15" stroke="#451a03" stroke-width="3"/></g><g transform="translate(558,432)"><circle cx="48" cy="48" r="46" fill="#dc2626" stroke="#fef2f2" stroke-width="4"/><path d="M14 22 Q48 48 82 22" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="6 4"/><path d="M14 74 Q48 48 82 74" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="6 4"/></g><g transform="translate(360,645) rotate(-6)" text-anchor="middle" font-family="Impact,Anton,Arial Black,sans-serif" font-weight="900" letter-spacing="2"><text y="-52" font-size="88" fill="#ffffff" stroke="#0f172a" stroke-width="10" paint-order="stroke">SCORE</text><text y="38" font-size="108" fill="url(#gold)" stroke="#451a03" stroke-width="12" paint-order="stroke">CHUSKO</text><text y="122" font-size="88" fill="#ffffff" stroke="#0f172a" stroke-width="10" paint-order="stroke">MAMA!</text></g><text x="360" y="825" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="30" fill="#f8fafc">Every Run. Every Wicket. Every <tspan fill="#facc15">Match.</tspan></text><g transform="translate(115,856)"><rect width="490" height="62" rx="12" fill="url(#redb)" stroke="#ffffff" stroke-width="4"/><polygon points="24,16 48,31 24,46" fill="#ffffff"/><text x="262" y="41" text-anchor="middle" font-family="Impact,Anton,Arial Black,sans-serif" font-size="31" letter-spacing="1.5" fill="#ffffff">LIVE GULLY CRICKET SCORE</text></g><text x="360" y="968" text-anchor="middle" font-family="Impact,Anton,Arial Black,sans-serif" font-size="25" letter-spacing="2" fill="#f1f5f9">YOUR MATCH &#8226; YOUR SCORE &#8226; YOUR GAME</text><g transform="translate(155,1035)"><rect width="410" height="96" rx="18" fill="url(#redb)" stroke="#ffffff" stroke-width="5"/><polygon points="36,26 68,48 36,70" fill="#ffffff"/><text x="232" y="64" text-anchor="middle" font-family="Impact,Anton,Arial Black,sans-serif" font-size="48" letter-spacing="2" fill="#ffffff">LET'S START</text></g><g opacity="0.24" fill="#cbd5e1"><path d="M0 1280 L0 1160 Q80 1130 160 1170 Q260 1125 360 1175 Q460 1125 560 1170 Q650 1135 720 1165 L720 1280 Z"/></g></svg>`);
 const g={page:'pSetup',roomId:'',t1:{name:'Team 1',p:Array(N).fill(''),cap:0},t2:{name:'Team 2',p:Array(N).fill(''),cap:0},p1:[],p2:[],c1:'',c2:'',mOv:6,bLim:4,call:'Heads',win:1,bat:1,bowl:2,inn:1,tgt:null,inn1Txt:'',inn1Snap:null,inn2Snap:null,runs:0,wkts:0,balls:0,s:'',ns:'',b:'',lastB:'',lastWkt:'',out:[],outInfo:{},rh:[],inj:[],done:[],fow:[],alert:'',bStat:{},wStat:{},fStat:{},ov:[],prevOv:[],prevOvRuns:null,hist:[],mode:'',editIdx:null,potmName:'',potmPerf:'',resMain:'',resSub:'',savedMatch:false,matchDate:'',canScore:true,pendingReq:null,rev:0};
 const devId=localStorage.getItem(DEV_KEY)||('dev_'+Math.random().toString(36).slice(2,9));
 localStorage.setItem(DEV_KEY,devId);
@@ -490,27 +457,61 @@ function openSearch(){document.getElementById('searchModal').classList.remove('h
 function closeSearch(){document.getElementById('searchModal').classList.add('hide')}
 function runSearch(){const q=(document.getElementById('searchInput').value||'').trim().toLowerCase();const list=matchHistory.filter(m=>{const p1=(m.inn1&&m.inn1.batPlayers||[]).join(' '),p2=(m.inn2&&m.inn2.batPlayers||[]).join(' ');return !q||`${m.teams} ${m.winner} ${m.summary} ${m.potmName} ${m.date} ${m.roomId} ${p1} ${p2}`.toLowerCase().includes(q)});document.getElementById('searchResults').innerHTML=list.length?list.map(renderMatchCardHtml).join(''):`<p style="font-size:12.5px;color:var(--mu);text-align:center;padding:10px 0">Match dorakaledhu.</p>`}
 function quickJoinFromCard(code){document.getElementById('joinCodeInput').value=code;requestLiveJoin()}
+function readReqBus(){try{return JSON.parse(localStorage.getItem(REQ_BUS_KEY)||'{}')}catch(_e){return {}}}
+function writeReqBus(obj){try{localStorage.setItem(REQ_BUS_KEY,JSON.stringify(obj))}catch(_e){}}
+function showPermissionPop(reqObj){
+  if(!reqObj||reqObj.from===devId||reqObj.status!=='pending')return;
+  g.pendingReq=reqObj;
+  document.getElementById('reqText').textContent=`${reqObj.from} live match (${g.roomId}) score veyadaniki permission aduguthunnadu!`;
+  document.getElementById('reqModal').classList.remove('hide');
+}
 function persistState(){g.rev=(g.rev||0)+1;try{localStorage.setItem(STORE_KEY,JSON.stringify(g))}catch(_e){}if(g.page==='pLive'||g.page==='pRes'||g.page==='pOpeners'||g.page==='pToss'){upsertLiveSnapshot();pushCloudSync()}}
-async function pushCloudSync(){if(!g.roomId)return;const payload={rev:g.rev,from:devId,state:g,req:g.pendingReq||null};if(bc)bc.postMessage(payload);try{await fetch(SYNC_API+encodeURIComponent(g.roomId),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})}catch(_e){}}
+async function pushCloudSync(){if(!g.roomId)return;const payload={rev:g.rev,from:devId,state:g};if(bc)bc.postMessage({type:'STATE_SYNC',roomId:g.roomId,payload});try{await fetch(SYNC_API+encodeURIComponent(g.roomId),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})}catch(_e){}}
+async function checkIncomingRequests(){
+  if(!g.roomId||!g.canScore)return;
+  const bus=readReqBus()[g.roomId];
+  if(bus&&bus.from!==devId&&bus.status==='pending'){showPermissionPop(bus);return}
+  try{
+    const r=await fetch(SYNC_API+encodeURIComponent(g.roomId)+'_req',{cache:'no-store'});
+    if(r.ok){const info=await r.json();if(info&&info.from!==devId&&info.status==='pending')showPermissionPop(info)}
+  }catch(_e){}
+}
 async function pullCloudSync(){
   if(!g.roomId)return;
+  await checkIncomingRequests();
   try{
     const res=await fetch(SYNC_API+encodeURIComponent(g.roomId),{cache:'no-store'});if(!res.ok)return;
     const data=await res.json();if(!data||!data.state)return;
-    if(data.req&&data.req.from!==devId&&data.req.status==='pending'){g.pendingReq=data.req;document.getElementById('reqText').textContent=`${data.req.from} live match (${g.roomId}) score veyadaniki permission aduguthunnadu!`;document.getElementById('reqModal').classList.remove('hide')}
     if(data.state.rev>(g.rev||0)&&data.from!==devId){const keep=g.canScore;Object.assign(g,data.state);g.canScore=keep;try{localStorage.setItem(STORE_KEY,JSON.stringify(g))}catch(_e){}if(g.page==='pLive'||g.page==='pRes')render();goPage(g.page||'pLive',{save:false})}
   }catch(_e){}
 }
 async function requestLiveJoin(){
   const code=(document.getElementById('joinCodeInput').value||'').trim().toUpperCase();if(!code)return alert('Room code rayi!');
   g.roomId=code;g.canScore=false;const stEl=document.getElementById('searchStatus');stEl.textContent=`Request sent for ${code}...`;
-  const reqObj={id:Date.now(),from:devId,status:'pending'};if(bc)bc.postMessage({type:'JOIN_REQ',roomId:code,req:reqObj});
+  const reqObj={id:Date.now(),from:devId,status:'pending'};
+  const bus=readReqBus();bus[code]=reqObj;writeReqBus(bus);
+  if(bc)bc.postMessage({type:'JOIN_REQ',roomId:code,req:reqObj});
   try{await fetch(SYNC_API+encodeURIComponent(code)+'_req',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(reqObj)})}catch(_e){}
-  let tries=0;const timer=setInterval(async()=>{tries++;try{const r=await fetch(SYNC_API+encodeURIComponent(code)+'_req',{cache:'no-store'});if(r.ok){const info=await r.json();if(info&&info.from===devId&&info.status==='accepted'){clearInterval(timer);g.canScore=true;stEl.textContent='Accepted!';await pullCloudSync();closeSearch();goPage(g.page||'pLive');render();return}if(info&&info.from===devId&&info.status==='ignored'){clearInterval(timer);g.canScore=false;stEl.textContent='Ignored! View matrame.';return}}}catch(_e){}if(tries>=12){clearInterval(timer);stEl.textContent='No response yet.'}},1500);
+  let tries=0;const timer=setInterval(async()=>{
+    tries++;
+    const localBus=readReqBus()[code];
+    if(localBus&&localBus.from===devId&&localBus.status==='accepted'){clearInterval(timer);g.canScore=true;stEl.textContent='Accepted!';await pullCloudSync();closeSearch();goPage(g.page||'pLive');render();return}
+    if(localBus&&localBus.from===devId&&localBus.status==='ignored'){clearInterval(timer);g.canScore=false;stEl.textContent='Ignored! View matrame.';return}
+    try{const r=await fetch(SYNC_API+encodeURIComponent(code)+'_req',{cache:'no-store'});if(r.ok){const info=await r.json();if(info&&info.from===devId&&info.status==='accepted'){clearInterval(timer);g.canScore=true;stEl.textContent='Accepted!';await pullCloudSync();closeSearch();goPage(g.page||'pLive');render();return}if(info&&info.from===devId&&info.status==='ignored'){clearInterval(timer);g.canScore=false;stEl.textContent='Ignored! View matrame.';return}}}catch(_e){}
+    if(tries>=16){clearInterval(timer);stEl.textContent='No response yet.'}
+  },1500);
 }
-async function respondJoinRequest(accepted){document.getElementById('reqModal').classList.add('hide');const req=g.pendingReq;g.pendingReq=null;if(!req)return;const updated={...req,status:accepted?'accepted':'ignored'};if(bc)bc.postMessage({type:'JOIN_RES',roomId:g.roomId,req:updated});try{await fetch(SYNC_API+encodeURIComponent(g.roomId)+'_req',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(updated)})}catch(_e){}}
-if(bc){bc.onmessage=ev=>{const d=ev.data;if(!d)return;if(d.type==='JOIN_REQ'&&g.roomId&&d.roomId===g.roomId&&d.req.from!==devId&&g.canScore){g.pendingReq=d.req;document.getElementById('reqText').textContent=`${d.req.from} live match (${g.roomId}) score veyadaniki permission aduguthunnadu!`;document.getElementById('reqModal').classList.remove('hide')}else if(d.state&&d.state.rev>(g.rev||0)&&d.from!==devId){const keep=g.canScore;Object.assign(g,d.state);g.canScore=keep;try{localStorage.setItem(STORE_KEY,JSON.stringify(g))}catch(_e){}goPage(g.page||'pLive',{save:false});if(g.page==='pLive')render()}};}
-setInterval(()=>{if(g.roomId)pullCloudSync()},2500);
+async function respondJoinRequest(accepted){
+  document.getElementById('reqModal').classList.add('hide');
+  const req=g.pendingReq;g.pendingReq=null;if(!req||!g.roomId)return;
+  const updated={...req,status:accepted?'accepted':'ignored'};
+  const bus=readReqBus();bus[g.roomId]=updated;writeReqBus(bus);
+  if(bc)bc.postMessage({type:'JOIN_RES',roomId:g.roomId,req:updated});
+  try{await fetch(SYNC_API+encodeURIComponent(g.roomId)+'_req',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(updated)})}catch(_e){}
+}
+if(bc){bc.onmessage=ev=>{const d=ev.data;if(!d)return;if(d.type==='JOIN_REQ'&&g.roomId&&d.roomId===g.roomId&&d.req.from!==devId&&g.canScore){showPermissionPop(d.req)}else if(d.type==='STATE_SYNC'&&d.payload&&d.payload.state&&d.payload.state.rev>(g.rev||0)&&d.payload.from!==devId){const keep=g.canScore;Object.assign(g,d.payload.state);g.canScore=keep;try{localStorage.setItem(STORE_KEY,JSON.stringify(g))}catch(_e){}goPage(g.page||'pLive',{save:false});if(g.page==='pLive')render()}};}
+window.addEventListener('storage',ev=>{if(ev.key===REQ_BUS_KEY)checkIncomingRequests()});
+setInterval(()=>{if(g.roomId)pullCloudSync()},1800);
 function render(){
   document.getElementById('roomCodeLbl').textContent=`Room: ${g.roomId||'-'}`;document.getElementById('accessLbl').textContent=g.canScore?'Scorer Access: Active':'View Only (Locked)';
   document.getElementById('innLbl').textContent=g.inn===1?'1st Innings':'2nd Innings';document.getElementById('batLbl').textContent=tName(g.bat);document.getElementById('scLbl').textContent=`${g.runs}/${g.wkts}`;document.getElementById('ovLbl').textContent=`(${ovFmt(g.balls)}/${g.mOv} ov)`;
@@ -572,6 +573,8 @@ function restoreState(){
   if(restoredActive)goPage(g.page||'pSetup',{save:false});
   else goPage('pHome',{save:false});
 }
+const posterEl=document.getElementById('homePosterImg');
+if(posterEl)posterEl.src=POSTER_SVG;
 buildSlots(1);buildSlots(2);attachSlotListeners(1);attachSlotListeners(2);
 document.getElementById('toTossBtn').addEventListener('click',toToss);
 syncTabs();restoreState();
