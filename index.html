@@ -37,14 +37,22 @@ input,select{width:100%;background:var(--bg);border:1px solid var(--bd);color:va
 .amber{background:var(--am);color:#1c1917}
 .redbtn{background:var(--rd);color:#fff}
 .sec{background:var(--s2);color:var(--tx);border:1px solid var(--bd)}
-.hero-wrap{min-height:84vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 16px;background:radial-gradient(circle at 50% 24%,rgba(251,191,36,.26),rgba(14,116,144,.16) 45%,rgba(11,19,32,.96) 82%),linear-gradient(180deg,#081426 0%,#0b1320 65%,#120d16 100%);border:1px solid #2b3f63;border-radius:20px;position:relative;overflow:hidden}
-.hero-lights{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(12deg,rgba(255,255,255,.03) 0 2px,transparent 2px 26px)}
-.hero-tag{position:relative;z-index:2;font-size:12px;font-weight:900;letter-spacing:1.4px;color:#fde68a;background:rgba(15,23,42,.82);border:1px solid rgba(251,191,36,.45);padding:5px 12px;border-radius:99px;margin-bottom:14px}
-.hero-crown{position:relative;z-index:2;font-size:34px;line-height:1;margin-bottom:4px;filter:drop-shadow(0 4px 12px rgba(245,158,11,.55))}
-.hero-title{position:relative;z-index:2;font-family:'Anton','Teko',Impact,sans-serif;font-size:clamp(46px,12vw,68px);line-height:.96;letter-spacing:1.5px;text-transform:uppercase;color:#facc15;text-shadow:0 3px 0 #92400e,0 7px 0 #451a03,0 14px 28px rgba(0,0,0,.78);transform:skewY(-4deg);padding:6px 10px}
-.hero-title span{display:block;color:#fef08a}
-.hero-sub{position:relative;z-index:2;margin-top:12px;margin-bottom:26px;font-size:13px;font-weight:800;color:#e2e8f0;letter-spacing:.4px}
-.lets-start-btn{position:relative;z-index:2;background:linear-gradient(180deg,#ef4444,#b91c1c);color:#ffffff;border:2.5px solid #ffffff;border-radius:14px;padding:15px 34px;font-family:'Anton','Teko',sans-serif;font-size:24px;letter-spacing:1.2px;text-transform:uppercase;cursor:pointer;box-shadow:0 8px 24px rgba(220,38,38,.48),0 0 0 3px rgba(255,255,255,.16);transition:transform .14s ease}
+.poster-card{min-height:85vh;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;padding:18px 14px 20px;border-radius:20px;border:2px solid #334e78;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 22%,rgba(250,204,21,.28),rgba(14,116,144,.2) 42%,rgba(7,12,24,.98) 84%),linear-gradient(180deg,#071326 0%,#0b1528 58%,#140b12 100%)}
+.flood-grid{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 14% 12%,rgba(255,255,255,.16),transparent 26%),radial-gradient(circle at 86% 12%,rgba(255,255,255,.16),transparent 26%),repeating-linear-gradient(-14deg,rgba(250,204,21,.05) 0 3px,transparent 3px 28px)}
+.stadium-crowd{position:absolute;left:0;right:0;bottom:0;height:96px;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(0,0,0,.78));border-top:1px solid rgba(255,255,255,.06)}
+.poster-top{position:relative;z-index:2;width:100%;display:flex;flex-direction:column;align-items:center;gap:6px}
+.poster-crown{font-size:32px;line-height:1;filter:drop-shadow(0 4px 10px rgba(245,158,11,.65))}
+.poster-art-row{display:flex;align-items:center;justify-content:center;gap:12px;font-size:28px;filter:drop-shadow(0 6px 12px rgba(0,0,0,.65))}
+.poster-main{position:relative;z-index:2;margin:8px 0}
+.poster-title{font-family:'Anton','Teko',Impact,sans-serif;font-size:clamp(46px,12.5vw,68px);line-height:.94;letter-spacing:1.2px;text-transform:uppercase;transform:skewY(-5deg);padding:4px 8px}
+.poster-w{display:block;color:#ffffff;text-shadow:0 3px 0 #1e293b,0 7px 14px rgba(0,0,0,.85)}
+.poster-y{display:block;color:#facc15;font-size:clamp(54px,14.5vw,78px);text-shadow:0 3px 0 #92400e,0 7px 0 #451a03,0 14px 26px rgba(0,0,0,.9)}
+.poster-tag{position:relative;z-index:2;font-size:13px;font-weight:800;font-style:italic;color:#f8fafc;margin-top:8px;text-shadow:0 2px 8px rgba(0,0,0,.9)}
+.poster-tag em{color:#facc15;font-style:italic}
+.gully-pill{position:relative;z-index:2;margin-top:12px;background:linear-gradient(180deg,#dc2626,#7f1d1d);color:#ffffff;border:2px solid #ffffff;border-radius:10px;padding:7px 14px;font-family:'Anton','Teko',sans-serif;font-size:15px;letter-spacing:.9px;text-transform:uppercase;box-shadow:0 6px 16px rgba(0,0,0,.65)}
+.poster-foot{position:relative;z-index:2;width:100%;display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:12px}
+.poster-line{font-size:11px;font-weight:900;letter-spacing:1px;color:#e2e8f0;text-transform:uppercase}
+.lets-start-btn{background:linear-gradient(180deg,#ef4444,#b91c1c);color:#ffffff;border:2.5px solid #ffffff;border-radius:14px;padding:14px 36px;font-family:'Anton','Teko',sans-serif;font-size:24px;letter-spacing:1.2px;text-transform:uppercase;cursor:pointer;box-shadow:0 8px 24px rgba(220,38,38,.52),0 0 0 3px rgba(255,255,255,.16);transition:transform .14s ease}
 .lets-start-btn:active{transform:scale(.96)}
 .coin-box{text-align:center;padding:16px;background:var(--bg);border:1px dashed var(--bd);border-radius:14px;margin:12px 0}
 .coin{width:76px;height:76px;border-radius:50%;background:linear-gradient(135deg,#fbbf24,#d97706);color:#111;font-weight:900;display:flex;align-items:center;justify-content:center;margin:0 auto 10px}
@@ -127,13 +135,26 @@ td{padding:6px 0;border-bottom:1px solid rgba(255,255,255,.05)}
       <button type="button" class="sec" style="padding:6px 10px;border-radius:9px;font-size:12px;font-weight:700;cursor:pointer" onclick="resetAll()">New Match</button>
     </div>
   </header>
-  <section id="pHome" class="hero-wrap">
-    <div class="hero-lights"></div>
-    <div class="hero-tag">LIVE GULLY CRICKET SCORE</div>
-    <div class="hero-crown">&#128081;</div>
-    <div class="hero-title">SCORE<span>CHUSKO MAMA</span></div>
-    <div class="hero-sub">Every Run • Every Wicket • Every Over</div>
-    <button type="button" id="letsStartBtn" class="lets-start-btn" onclick="goPage('pSetup')">Let's Start</button>
+  <section id="pHome" class="poster-card">
+    <div class="flood-grid"></div>
+    <div class="stadium-crowd"></div>
+    <div class="poster-top">
+      <div class="poster-crown">&#128081;</div>
+      <div class="poster-art-row"><span>&#127951;</span><span>&#127952;</span><span>&#127951;</span></div>
+    </div>
+    <div class="poster-main">
+      <div class="poster-title">
+        <span class="poster-w">SCORE</span>
+        <span class="poster-y">CHUSKO</span>
+        <span class="poster-w">MAMA!</span>
+      </div>
+      <div class="poster-tag">Every Run. Every Wicket. Every <em>Match.</em></div>
+      <div class="gully-pill">&#9654; LIVE GULLY CRICKET SCORE</div>
+    </div>
+    <div class="poster-foot">
+      <div class="poster-line">YOUR MATCH &bull; YOUR SCORE &bull; YOUR GAME</div>
+      <button type="button" id="letsStartBtn" class="lets-start-btn" onclick="enterFromHome()">Let's Start</button>
+    </div>
   </section>
   <section id="pSetup" class="card hide">
     <h2>1. Teams, Players (Max 13) &amp; Captain</h2>
@@ -234,8 +255,8 @@ td{padding:6px 0;border-bottom:1px solid rgba(255,255,255,.05)}
 <div id="searchModal" class="bg hide"><div class="mod wide-mod"><button type="button" class="x-btn" onclick="closeSearch()">&times;</button><h2>&#128269; Search Matches &amp; Live Room</h2><input id="searchInput" placeholder="Search Nani vs Rahul, RR vs MI, player..." oninput="runSearch()" style="margin-bottom:10px"><div class="row" style="margin-bottom:10px"><input id="joinCodeInput" placeholder="Room Code"><button type="button" class="btn amber" style="flex:0 0 auto;width:auto;padding:9px 14px" onclick="requestLiveJoin()">Join Live</button></div><div id="searchStatus" style="font-size:12px;color:var(--bl);margin-bottom:10px"></div><div id="searchResults"></div></div></div>
 <div id="reqModal" class="bg req-bg hide"><div class="mod" style="text-align:center"><h2>Live Scoring Request</h2><p id="reqText" style="font-size:13.5px;color:#e2e8f0;margin:10px 0 16px"></p><div class="row"><button type="button" class="btn green" onclick="respondJoinRequest(true)">Accept</button><button type="button" class="btn redbtn" onclick="respondJoinRequest(false)">Ignore</button></div></div></div>
 <script>
-const N=13,STORE_KEY='scm_state_v6',HIST_KEY='scm_history_v6',DEV_KEY='scm_dev_id_v1',SYNC_API='https://kvdb.io/api/v1/scm_live_';
-const g={page:'pHome',roomId:'',t1:{name:'Team 1',p:Array(N).fill(''),cap:0},t2:{name:'Team 2',p:Array(N).fill(''),cap:0},p1:[],p2:[],c1:'',c2:'',mOv:6,bLim:4,call:'Heads',win:1,bat:1,bowl:2,inn:1,tgt:null,inn1Txt:'',inn1Snap:null,inn2Snap:null,runs:0,wkts:0,balls:0,s:'',ns:'',b:'',lastB:'',lastWkt:'',out:[],outInfo:{},rh:[],inj:[],done:[],fow:[],alert:'',bStat:{},wStat:{},fStat:{},ov:[],prevOv:[],prevOvRuns:null,hist:[],mode:'',editIdx:null,potmName:'',potmPerf:'',resMain:'',resSub:'',savedMatch:false,matchDate:'',canScore:true,pendingReq:null,rev:0};
+const N=13,STORE_KEY='scm_state_v7',HIST_KEY='scm_history_v7',DEV_KEY='scm_dev_id_v1',SYNC_API='https://kvdb.io/api/v1/scm_live_';
+const g={page:'pSetup',roomId:'',t1:{name:'Team 1',p:Array(N).fill(''),cap:0},t2:{name:'Team 2',p:Array(N).fill(''),cap:0},p1:[],p2:[],c1:'',c2:'',mOv:6,bLim:4,call:'Heads',win:1,bat:1,bowl:2,inn:1,tgt:null,inn1Txt:'',inn1Snap:null,inn2Snap:null,runs:0,wkts:0,balls:0,s:'',ns:'',b:'',lastB:'',lastWkt:'',out:[],outInfo:{},rh:[],inj:[],done:[],fow:[],alert:'',bStat:{},wStat:{},fStat:{},ov:[],prevOv:[],prevOvRuns:null,hist:[],mode:'',editIdx:null,potmName:'',potmPerf:'',resMain:'',resSub:'',savedMatch:false,matchDate:'',canScore:true,pendingReq:null,rev:0};
 const devId=localStorage.getItem(DEV_KEY)||('dev_'+Math.random().toString(36).slice(2,9));
 localStorage.setItem(DEV_KEY,devId);
 let matchHistory=JSON.parse(localStorage.getItem(HIST_KEY)||'[]');
@@ -272,12 +293,13 @@ function attachSlotListeners(n){
 function showTab(n){document.getElementById('tab1').classList.toggle('on',n===1);document.getElementById('tab2').classList.toggle('on',n===2);document.getElementById('box1').classList.toggle('hide',n!==1);document.getElementById('box2').classList.toggle('hide',n!==2)}
 function syncTabs(){document.getElementById('tab1').textContent=(document.getElementById('t1Name').value.trim()||'Team 1')+' (13)';document.getElementById('tab2').textContent=(document.getElementById('t2Name').value.trim()||'Team 2')+' (13)'}
 function goPage(id,{save=true}={}){
-  g.page=id;
+  if(id!=='pHome')g.page=id;
   ['pHome','pSetup','pToss','pOpeners','pLive','pRes'].forEach(x=>{const el=document.getElementById(x);if(el)el.classList.add('hide')});
   const target=document.getElementById(id);if(target)target.classList.remove('hide');
-  if(save)persistState();
+  if(save&&id!=='pHome')persistState();
   window.scrollTo(0,0);
 }
+function enterFromHome(){goPage(g.page||'pSetup')}
 function readBox(id){return Array.from(document.querySelectorAll('#'+id+' input')).map(e=>(e.value||'').trim()).filter(Boolean)}
 function showSetupMsg(msg){
   let box=document.getElementById('setupErrBox');
@@ -448,7 +470,7 @@ function buildMatchRecord(status='Completed',winnerTxt=''){
   const inn2=g.inn===2?curSnap:g.inn2Snap;
   return {id:g.roomId||('m_'+Date.now()),roomId:g.roomId||'',status,date:g.matchDate||new Date().toLocaleString('en-IN',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}),teams:`${g.t1.name} vs ${g.t2.name}`,overs:`${g.mOv} Ov (${ovFmt(g.balls)} played)`,winner:winnerTxt||g.resMain||'In Progress',summary:g.resSub||`${g.inn1Txt?g.inn1Txt+' | ':''}${tName(g.bat)}: ${g.runs}/${g.wkts} (${ovFmt(g.balls)} ov)`,potmName:p.name,potmPerf:p.perf,inn1,inn2};
 }
-function upsertLiveSnapshot(){if(!g.t1.name||!g.t2.name||g.page==='pSetup'||g.page==='pHome')return;const rec=buildMatchRecord('Live',`${tName(g.bat)} ${g.runs}/${g.wkts} (${ovFmt(g.balls)}/${g.mOv} ov)`);const idx=matchHistory.findIndex(x=>x.id===rec.id);if(idx>=0)matchHistory[idx]=rec;else matchHistory.unshift(rec);matchHistory=matchHistory.slice(0,40);try{localStorage.setItem(HIST_KEY,JSON.stringify(matchHistory))}catch(_e){}}
+function upsertLiveSnapshot(){if(!g.t1.name||!g.t2.name||g.page==='pSetup')return;const rec=buildMatchRecord('Live',`${tName(g.bat)} ${g.runs}/${g.wkts} (${ovFmt(g.balls)}/${g.mOv} ov)`);const idx=matchHistory.findIndex(x=>x.id===rec.id);if(idx>=0)matchHistory[idx]=rec;else matchHistory.unshift(rec);matchHistory=matchHistory.slice(0,40);try{localStorage.setItem(HIST_KEY,JSON.stringify(matchHistory))}catch(_e){}}
 function recordMatchToHistory(){if(g.savedMatch)return;g.savedMatch=true;const rec=buildMatchRecord('Completed',g.resMain);const idx=matchHistory.findIndex(x=>x.id===rec.id);if(idx>=0)matchHistory[idx]=rec;else matchHistory.unshift(rec);matchHistory=matchHistory.slice(0,40);try{localStorage.setItem(HIST_KEY,JSON.stringify(matchHistory))}catch(_e){}}
 function endMatch(msg){g.resMain=msg;g.resSub=`${g.inn1Txt?g.inn1Txt+' | ':''}${tName(g.bat)}: ${g.runs}/${g.wkts} (${ovFmt(g.balls)} ov)`;document.getElementById('resMain').textContent=g.resMain;document.getElementById('resSub').textContent=g.resSub;showPotm();recordMatchToHistory();goPage('pRes')}
 function renderSingleInnHtml(sn){
@@ -518,29 +540,37 @@ function resetAll(){
   Object.assign(g,{page:'pSetup',roomId:'',t1:{name:'Team 1',p:Array(N).fill(''),cap:0},t2:{name:'Team 2',p:Array(N).fill(''),cap:0},p1:[],p2:[],c1:'',c2:'',mOv:6,bLim:4,call:'Heads',win:1,bat:1,bowl:2,inn:1,tgt:null,inn1Txt:'',inn1Snap:null,inn2Snap:null,runs:0,wkts:0,balls:0,s:'',ns:'',b:'',lastB:'',lastWkt:'',out:[],outInfo:{},rh:[],inj:[],done:[],fow:[],alert:'',bStat:{},wStat:{},fStat:{},ov:[],prevOv:[],prevOvRuns:null,hist:[],mode:'',editIdx:null,potmName:'',potmPerf:'',resMain:'',resSub:'',savedMatch:false,matchDate:'',canScore:true,pendingReq:null,rev:0});
   document.getElementById('t1Name').value='';document.getElementById('t2Name').value='';document.getElementById('mOvers').value='6';document.getElementById('bLimit').value='4';
   document.getElementById('tossChoice').classList.add('hide');document.getElementById('coin').textContent='TOSS';document.getElementById('tossMsg').textContent='Heads leda Tails select chesi Flip Coin nokku!';
-  syncSlotValues(1);syncSlotValues(2);syncTabs();showTab(1);goPage('pSetup');
+  syncSlotValues(1);syncSlotValues(2);syncTabs();showTab(1);goPage('pHome',{save:false});
+}
+function hasActiveProgress(){
+  return g.page==='pLive'||g.page==='pRes'||g.page==='pOpeners'||g.page==='pToss'||(g.page==='pSetup'&&((g.t1.name&&g.t1.name!=='Team 1')||(g.t2.name&&g.t2.name!=='Team 2')||g.t1.p.some(Boolean)||g.t2.p.some(Boolean)));
 }
 function restoreState(){
+  let restoredActive=false;
   try{
-    const raw=localStorage.getItem(STORE_KEY);if(!raw)return;
-    Object.assign(g,JSON.parse(raw));
-    g.t1.p=ensure13(g.t1.p);g.t2.p=ensure13(g.t2.p);
-    syncSlotValues(1);syncSlotValues(2);
-    document.getElementById('t1Name').value=g.t1.name==='Team 1'?'':g.t1.name;
-    document.getElementById('t2Name').value=g.t2.name==='Team 2'?'':g.t2.name;
-    document.getElementById('mOvers').value=g.mOv||6;document.getElementById('bLimit').value=g.bLim||4;document.getElementById('capLbl').textContent=g.bLim||4;
-    if(g.p1.length&&g.p2.length){
-      document.getElementById('callerSel').innerHTML=`<option value="1">${g.t1.name} (${g.c1} C)</option><option value="2">${g.t2.name} (${g.c2} C)</option>`;
-      const bp=players(g.bat)||[],wp=players(g.bowl)||[];
-      document.getElementById('sSel').innerHTML=bp.map(p=>`<option value="${p}">${tagC(p,g.bat)}</option>`).join('');
-      document.getElementById('nsSel').innerHTML=bp.map(p=>`<option value="${p}">${tagC(p,g.bat)}</option>`).join('');
-      document.getElementById('bSel').innerHTML=wp.map(p=>`<option value="${p}">${tagC(p,g.bowl)}</option>`).join('');
-      if(g.s)document.getElementById('sSel').value=g.s;if(g.ns)document.getElementById('nsSel').value=g.ns;if(g.b)document.getElementById('bSel').value=g.b;
-      document.getElementById('tossBadge').textContent=`${g.win===1?g.t1.name:g.t2.name} (${g.bat===g.win?'BAT':'BOWL'})`;
+    const raw=localStorage.getItem(STORE_KEY);
+    if(raw){
+      Object.assign(g,JSON.parse(raw));
+      g.t1.p=ensure13(g.t1.p);g.t2.p=ensure13(g.t2.p);
+      syncSlotValues(1);syncSlotValues(2);
+      document.getElementById('t1Name').value=g.t1.name==='Team 1'?'':g.t1.name;
+      document.getElementById('t2Name').value=g.t2.name==='Team 2'?'':g.t2.name;
+      document.getElementById('mOvers').value=g.mOv||6;document.getElementById('bLimit').value=g.bLim||4;document.getElementById('capLbl').textContent=g.bLim||4;
+      if(g.p1.length&&g.p2.length){
+        document.getElementById('callerSel').innerHTML=`<option value="1">${g.t1.name} (${g.c1} C)</option><option value="2">${g.t2.name} (${g.c2} C)</option>`;
+        const bp=players(g.bat)||[],wp=players(g.bowl)||[];
+        document.getElementById('sSel').innerHTML=bp.map(p=>`<option value="${p}">${tagC(p,g.bat)}</option>`).join('');
+        document.getElementById('nsSel').innerHTML=bp.map(p=>`<option value="${p}">${tagC(p,g.bat)}</option>`).join('');
+        document.getElementById('bSel').innerHTML=wp.map(p=>`<option value="${p}">${tagC(p,g.bowl)}</option>`).join('');
+        if(g.s)document.getElementById('sSel').value=g.s;if(g.ns)document.getElementById('nsSel').value=g.ns;if(g.b)document.getElementById('bSel').value=g.b;
+        document.getElementById('tossBadge').textContent=`${g.win===1?g.t1.name:g.t2.name} (${g.bat===g.win?'BAT':'BOWL'})`;
+      }
+      if(g.page==='pLive'||g.page==='pRes'){render();if(g.page==='pRes'){document.getElementById('resMain').textContent=g.resMain;document.getElementById('resSub').textContent=g.resSub;document.getElementById('potmName').textContent=g.potmName||'-';document.getElementById('potmPerf').textContent=g.potmPerf||'-'}}
+      restoredActive=hasActiveProgress();
     }
-    if(g.page==='pLive'||g.page==='pRes'){render();if(g.page==='pRes'){document.getElementById('resMain').textContent=g.resMain;document.getElementById('resSub').textContent=g.resSub;document.getElementById('potmName').textContent=g.potmName||'-';document.getElementById('potmPerf').textContent=g.potmPerf||'-'}}
-    goPage(g.page||'pHome',{save:false});
   }catch(_e){}
+  if(restoredActive)goPage(g.page||'pSetup',{save:false});
+  else goPage('pHome',{save:false});
 }
 buildSlots(1);buildSlots(2);attachSlotListeners(1);attachSlotListeners(2);
 document.getElementById('toTossBtn').addEventListener('click',toToss);
