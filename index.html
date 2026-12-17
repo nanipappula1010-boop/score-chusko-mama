@@ -607,8 +607,9 @@ async function writeRemoteJson(url,obj){
     const marker='/get/';const at=url.indexOf(marker);if(at<0)return false;
     const key=decodeURIComponent(url.slice(at+marker.length).split('?')[0]);
     const value=encodeRoomData(obj);
-    // KeyVal limits each public REST value to 300 characters; split larger score states safely.
-    const chunkSize=220;
+    // Small URL-safe chunks stay below the KeyVal key/value length limit.
+    // The existing reader reassembles these chunks on the other phone.
+    const chunkSize=80;
     if(value.length<=chunkSize)return keyValSet(key,value);
     const chunks=[];
     for(let i=0;i<value.length;i+=chunkSize)chunks.push(value.slice(i,i+chunkSize));
