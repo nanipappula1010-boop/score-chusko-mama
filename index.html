@@ -232,7 +232,7 @@ td{padding:6px 0;border-bottom:1px solid rgba(255,255,255,.05)}
 <div id="searchModal" class="bg hide"><div class="mod wide-mod"><button type="button" class="x-btn" onclick="closeSearch()">&times;</button><h2>&#128269; Search Matches &amp; Live Room</h2><input id="searchInput" placeholder="Search Nani vs Rahul, RR vs MI, player..." oninput="runSearch()" style="margin-bottom:10px"><div class="row" style="margin-bottom:10px"><input id="joinCodeInput" placeholder="Room Code"><button type="button" class="btn amber" style="flex:0 0 auto;width:auto;padding:9px 14px" onclick="requestLiveJoin()">Join Live</button></div><div id="searchStatus" style="font-size:12px;color:var(--bl);margin-bottom:10px"></div><div id="searchResults"></div></div></div>
 <div id="reqModal" class="bg req-bg hide"><div class="mod" style="text-align:center"><h2>Live Scoring Request</h2><p id="reqText" style="font-size:13.5px;color:#e2e8f0;margin:10px 0 16px"></p><div class="row"><button type="button" class="btn green" onclick="respondJoinRequest(true)">Accept</button><button type="button" class="btn redbtn" onclick="respondJoinRequest(false)">Ignore</button></div></div></div>
 <script>
-const N=13,STORE_KEY='scm_state_v9',HIST_KEY='scm_history_v9',DEV_KEY='scm_dev_id_v1',REQ_BUS_KEY='scm_req_bus_v1',NTFY_BASE='https://ntfy.sh/scm_room_';
+const N=13,STORE_KEY='scm_state_v10',HIST_KEY='scm_history_v10',DEV_KEY='scm_dev_id_v1',REQ_BUS_KEY='scm_req_bus_v1',KV_BASE='https://api.keyval.rest/scm_room_';
 const g={page:'pSetup',roomId:'',t1:{name:'Team 1',p:Array(N).fill(''),cap:0},t2:{name:'Team 2',p:Array(N).fill(''),cap:0},p1:[],p2:[],c1:'',c2:'',mOv:6,bLim:4,call:'Heads',win:1,bat:1,bowl:2,inn:1,tgt:null,inn1Txt:'',inn1Snap:null,inn2Snap:null,runs:0,wkts:0,balls:0,s:'',ns:'',b:'',lastB:'',lastWkt:'',out:[],outInfo:{},rh:[],inj:[],done:[],fow:[],alert:'',bStat:{},wStat:{},fStat:{},ov:[],prevOv:[],prevOvRuns:null,hist:[],mode:'',editIdx:null,potmName:'',potmPerf:'',resMain:'',resSub:'',savedMatch:false,matchDate:'',canScore:true,pendingReq:null,rev:0};
 const devId=localStorage.getItem(DEV_KEY)||('dev_'+Math.random().toString(36).slice(2,9));
 localStorage.setItem(DEV_KEY,devId);
@@ -467,26 +467,35 @@ function openSearch(){document.getElementById('searchModal').classList.remove('h
 function closeSearch(){document.getElementById('searchModal').classList.add('hide')}
 function runSearch(){const q=(document.getElementById('searchInput').value||'').trim().toLowerCase();const list=matchHistory.filter(m=>{const p1=(m.inn1&&m.inn1.batPlayers||[]).join(' '),p2=(m.inn2&&m.inn2.batPlayers||[]).join(' ');return !q||`${m.teams} ${m.winner} ${m.summary} ${m.potmName} ${m.date} ${m.roomId} ${p1} ${p2}`.toLowerCase().includes(q)});document.getElementById('searchResults').innerHTML=list.length?list.map(renderMatchCardHtml).join(''):`<p style="font-size:12.5px;color:var(--mu);text-align:center;padding:10px 0">Match dorakaledhu.</p>`}
 function quickJoinFromCard(code){document.getElementById('joinCodeInput').value=code;requestLiveJoin()}
-let seenEventIds=new Set(),joinerPollTimer=null;
+let joinerPollTimer=null,lastHandledReqKey='';
 function cleanCode(c){return String(c||'').trim().toUpperCase().replace(/[^A-Z0-9-]/g,'')}
-function topicUrl(code){return NTFY_BASE+cleanCode(code).toLowerCase()}
+function reqKeyUrl(code){return KV_BASE+encodeURIComponent(cleanCode(code)+'_req')}
+function stateKeyUrl(code){return KV_BASE+encodeURIComponent(cleanCode(code)+'_state')}
 function readReqBus(){try{return JSON.parse(localStorage.getItem(REQ_BUS_KEY)||'{}')}catch(_e){return {}}}
 function writeReqBus(obj){try{localStorage.setItem(REQ_BUS_KEY,JSON.stringify(obj))}catch(_e){}}
-async function sendRoomPacket(code,packet){
-  const c=cleanCode(code);if(!c)return;
-  const msg={...packet,roomId:c,ts:Date.now()};
-  if(bc)bc.postMessage(msg);
-  if(msg.type==='JOIN_REQ'||msg.type==='JOIN_RES'){const bus=readReqBus();bus[c]=msg;writeReqBus(bus)}
-  try{await fetch(topicUrl(c),{method:'POST',body:JSON.stringify(msg)})}catch(_e){}
+
+async function writeRemoteJson(url,obj){
+  try{await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(obj)})}catch(_e){}
 }
+async function readRemoteJson(url){
+  try{
+    const r=await fetch(url+'?t='+Date.now(),{cache:'no-store'});
+    if(!r.ok)return null;
+    const d=await r.json();
+    return (d&&typeof d==='object')?d:null;
+  }catch(_e){return null}
+}
+
 function showPermissionPop(reqObj){
-  if(!reqObj||reqObj.from===devId||reqObj.status!=='pending')return;
-  if(seenEventIds.has('req_'+reqObj.id))return;
-  seenEventIds.add('req_'+reqObj.id);
+  if(!reqObj||!reqObj.id||reqObj.from===devId||reqObj.status!=='pending')return;
+  const sig=cleanCode(g.roomId)+'__'+reqObj.id;
+  if(lastHandledReqKey===sig)return;
+  lastHandledReqKey=sig;
   g.pendingReq=reqObj;
-  document.getElementById('reqText').textContent=`${reqObj.from} live match (${g.roomId}) score veyadaniki permission aduguthunnadu!`;
+  document.getElementById('reqText').textContent=`Friend (${reqObj.from}) room "${g.roomId}" lo live score veyadaniki permission aduguthunnadu!`;
   document.getElementById('reqModal').classList.remove('hide');
 }
+
 function applyIncomingState(data){
   if(!data||!data.state||data.from===devId)return;
   if((data.state.rev||0)>(g.rev||0)){
@@ -498,90 +507,114 @@ function applyIncomingState(data){
     goPage(g.page||'pLive',{save:false});
   }
 }
-function handleRoomMessage(msg){
-  if(!msg||!msg.roomId)return;
-  const c=cleanCode(msg.roomId);
-  if(msg.type==='JOIN_REQ'&&g.roomId&&cleanCode(g.roomId)===c&&g.canScore&&msg.from!==devId){
-    showPermissionPop(msg);
-  }else if(msg.type==='JOIN_RES'&&g.roomId&&cleanCode(g.roomId)===c&&msg.req&&msg.req.from===devId){
-    if(msg.req.status==='accepted'){
-      if(joinerPollTimer){clearInterval(joinerPollTimer);joinerPollTimer=null}
-      g.canScore=true;
-      document.getElementById('searchStatus').textContent='Accepted! Scoring access active.';
-      sendRoomPacket(c,{type:'STATE_PULL',from:devId});
-      closeSearch();goPage(g.page||'pLive');render();
-    }else if(msg.req.status==='ignored'){
-      if(joinerPollTimer){clearInterval(joinerPollTimer);joinerPollTimer=null}
-      g.canScore=false;
-      document.getElementById('searchStatus').textContent='Ignored! View Only mode.';
-      render();
-    }
-  }else if(msg.type==='STATE_PULL'&&g.roomId&&cleanCode(g.roomId)===c&&g.canScore){
+
+function persistState(){
+  g.rev=(g.rev||0)+1;
+  try{localStorage.setItem(STORE_KEY,JSON.stringify(g))}catch(_e){}
+  if(g.page==='pLive'||g.page==='pRes'||g.page==='pOpeners'||g.page==='pToss'){
+    upsertLiveSnapshot();
     pushCloudSync();
-  }else if(msg.type==='STATE_SYNC'&&g.roomId&&cleanCode(g.roomId)===c){
-    applyIncomingState(msg.payload);
   }
 }
-function persistState(){g.rev=(g.rev||0)+1;try{localStorage.setItem(STORE_KEY,JSON.stringify(g))}catch(_e){}if(g.page==='pLive'||g.page==='pRes'||g.page==='pOpeners'||g.page==='pToss'){upsertLiveSnapshot();pushCloudSync()}}
-function pushCloudSync(){if(!g.roomId)return;const payload={rev:g.rev,from:devId,state:g};sendRoomPacket(g.roomId,{type:'STATE_SYNC',from:devId,payload})}
-async function pollRoomFeed(code){
-  const c=cleanCode(code);if(!c)return;
-  try{
-    const r=await fetch(`${topicUrl(c)}/json?poll=1&since=3m`,{cache:'no-store'});
-    if(!r.ok)return;
-    const txt=await r.text();
-    const lines=txt.split('\n').map(x=>x.trim()).filter(Boolean);
-    for(const line of lines){
-      try{
-        const env=JSON.parse(line);
-        if(!env||!env.message)continue;
-        if(seenEventIds.has(env.id))continue;
-        seenEventIds.add(env.id);
-        handleRoomMessage(JSON.parse(env.message));
-      }catch(_p){}
-    }
-  }catch(_e){}
+
+async function pushCloudSync(){
+  if(!g.roomId)return;
+  const c=cleanCode(g.roomId);
+  const payload={rev:g.rev,from:devId,state:g};
+  if(bc)bc.postMessage({type:'STATE_SYNC',roomId:c,payload});
+  await writeRemoteJson(stateKeyUrl(c),payload);
 }
+
+async function checkHostPermissionQueue(){
+  if(!g.roomId||!g.canScore)return;
+  const c=cleanCode(g.roomId);
+  const localReq=readReqBus()[c];
+  if(localReq&&localReq.from!==devId&&localReq.status==='pending'){showPermissionPop(localReq);return}
+  const remoteReq=await readRemoteJson(reqKeyUrl(c));
+  if(remoteReq&&remoteReq.from!==devId&&remoteReq.status==='pending'){showPermissionPop(remoteReq)}
+}
+
 async function pullCloudSync(){
   if(!g.roomId)return;
-  const bus=readReqBus()[cleanCode(g.roomId)];
-  if(bus&&bus.type==='JOIN_REQ'&&bus.from!==devId&&bus.status==='pending'&&g.canScore){showPermissionPop(bus)}
-  await pollRoomFeed(g.roomId);
+  const c=cleanCode(g.roomId);
+  await checkHostPermissionQueue();
+  const data=await readRemoteJson(stateKeyUrl(c));
+  if(data)applyIncomingState(data);
 }
+
 async function requestLiveJoin(){
   const code=cleanCode(document.getElementById('joinCodeInput').value);
-  if(!code)return alert('Room code rayi!');
+  if(!code)return alert('Room code rayi mama!');
   if(joinerPollTimer){clearInterval(joinerPollTimer);joinerPollTimer=null}
-  g.roomId=code;g.canScore=false;
+  g.roomId=code;g.canScore=false;lastHandledReqKey='';
   const stEl=document.getElementById('searchStatus');
-  stEl.textContent=`Request sent for ${code}... Host Accept kosam chudu.`;
-  const reqObj={id:Date.now()+'_'+Math.random().toString(36).slice(2,6),type:'JOIN_REQ',from:devId,status:'pending'};
-  await sendRoomPacket(code,reqObj);
-  await sendRoomPacket(code,{type:'STATE_PULL',from:devId});
+  stEl.textContent=`Join request sent for ${code}... Host phone lo Accept nokkamani cheppu.`;
+  const reqObj={id:Date.now()+'_'+Math.random().toString(36).slice(2,7),from:devId,status:'pending'};
+  const bus=readReqBus();bus[code]=reqObj;writeReqBus(bus);
+  if(bc)bc.postMessage({type:'JOIN_REQ',roomId:code,req:reqObj});
+  await writeRemoteJson(reqKeyUrl(code),reqObj);
   render();
+  await pullCloudSync();
+
   let tries=0;
   joinerPollTimer=setInterval(async()=>{
     tries++;
     const localBus=readReqBus()[code];
-    if(localBus&&localBus.type==='JOIN_RES'&&localBus.req&&localBus.req.from===devId){
-      if(localBus.req.status==='accepted'){clearInterval(joinerPollTimer);joinerPollTimer=null;g.canScore=true;stEl.textContent='Accepted!';closeSearch();goPage(g.page||'pLive');render();return}
-      if(localBus.req.status==='ignored'){clearInterval(joinerPollTimer);joinerPollTimer=null;g.canScore=false;stEl.textContent='Ignored! View matrame.';render();return}
+    const remoteReq=await readRemoteJson(reqKeyUrl(code));
+    const latest=(remoteReq&&remoteReq.id===reqObj.id)?remoteReq:((localBus&&localBus.id===reqObj.id)?localBus:null);
+    if(latest&&latest.status==='accepted'){
+      clearInterval(joinerPollTimer);joinerPollTimer=null;
+      g.canScore=true;
+      stEl.textContent='Accepted! Scoring access active.';
+      await pullCloudSync();
+      closeSearch();goPage(g.page||'pLive');render();
+      return;
     }
-    await pollRoomFeed(code);
-    if(tries>=25){clearInterval(joinerPollTimer);joinerPollTimer=null;stEl.textContent='Host response raledhu. Room code check chesi malli try cheyyi.'}
-  },1500);
+    if(latest&&latest.status==='ignored'){
+      clearInterval(joinerPollTimer);joinerPollTimer=null;
+      g.canScore=false;
+      stEl.textContent='Ignored! View Only mode.';
+      render();
+      return;
+    }
+    await pullCloudSync();
+    if(tries>=30){
+      clearInterval(joinerPollTimer);joinerPollTimer=null;
+      stEl.textContent='Response raledhu. Host phone lo same room code open lo undho chudu.';
+    }
+  },1400);
 }
+
 async function respondJoinRequest(accepted){
   document.getElementById('reqModal').classList.add('hide');
   const req=g.pendingReq;g.pendingReq=null;
   if(!req||!g.roomId)return;
-  const updatedReq={...req,status:accepted?'accepted':'ignored'};
-  await sendRoomPacket(g.roomId,{type:'JOIN_RES',from:devId,req:updatedReq});
-  if(accepted)pushCloudSync();
+  const c=cleanCode(g.roomId);
+  const updatedReq={...req,status:accepted?'accepted':'ignored',by:devId};
+  const bus=readReqBus();bus[c]=updatedReq;writeReqBus(bus);
+  if(bc)bc.postMessage({type:'JOIN_RES',roomId:c,req:updatedReq});
+  await writeRemoteJson(reqKeyUrl(c),updatedReq);
+  if(accepted)await pushCloudSync();
 }
-if(bc){bc.onmessage=ev=>handleRoomMessage(ev.data)}
-window.addEventListener('storage',ev=>{if(ev.key===REQ_BUS_KEY){const bus=readReqBus();if(g.roomId&&bus[cleanCode(g.roomId)])handleRoomMessage(bus[cleanCode(g.roomId)])}});
-setInterval(()=>{if(g.roomId)pullCloudSync()},1800);
+
+if(bc){
+  bc.onmessage=ev=>{
+    const d=ev.data;if(!d||!d.roomId)return;
+    if(d.type==='JOIN_REQ'&&g.roomId&&cleanCode(d.roomId)===cleanCode(g.roomId)&&g.canScore&&d.req&&d.req.from!==devId){
+      showPermissionPop(d.req);
+    }else if(d.type==='STATE_SYNC'&&d.payload&&cleanCode(d.roomId)===cleanCode(g.roomId)){
+      applyIncomingState(d.payload);
+    }
+  };
+}
+window.addEventListener('storage',ev=>{
+  if(ev.key===REQ_BUS_KEY&&g.roomId){
+    const req=readReqBus()[cleanCode(g.roomId)];
+    if(req&&req.status==='pending'&&g.canScore)showPermissionPop(req);
+  }
+});
+setInterval(()=>{if(g.roomId)pullCloudSync()},1200);
+
 function render(){
   document.getElementById('roomCodeLbl').textContent=`Room: ${g.roomId||'-'}`;document.getElementById('accessLbl').textContent=g.canScore?'Scorer Access: Active':'View Only (Locked)';
   document.getElementById('innLbl').textContent=g.inn===1?'1st Innings':'2nd Innings';document.getElementById('batLbl').textContent=tName(g.bat);document.getElementById('scLbl').textContent=`${g.runs}/${g.wkts}`;document.getElementById('ovLbl').textContent=`(${ovFmt(g.balls)}/${g.mOv} ov)`;
