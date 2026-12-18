@@ -722,7 +722,19 @@ function encodeRoomData(obj){return btoa(unescape(encodeURIComponent(JSON.string
 function decodeRoomData(value){try{const b64=String(value||'').replace(/-/g,'+').replace(/_/g,'/');const padded=b64+'='.repeat((4-b64.length%4)%4);return JSON.parse(decodeURIComponent(escape(atob(padded))))}catch(_e){return null}}
 const remoteReadCache=new Map();
 let lastKVError='No response details',cloudPushTimer=null;
-function scheduleCloudSync(){if(!g.roomId||!g.canScore)return;if(cloudPushTimer)clearTimeout(cloudPushTimer);cloudPushTimer=setTimeout(()=>{cloudPushTimer=null;pushCloudSync()},650)}
+function scheduleCloudSync(){
+  if(!g.roomId||!g.canScore)return;
+  if(cloudPushTimer)clearTimeout(cloudPushTimer);
+  cloudPushTimer=setTimeout(()=>{
+    cloudPushTimer=null;
+    // Every scorer-side render after a score change gets a fresh revision.
+    // Without this, score updates can be uploaded with the same revision and
+    // the friend phone rejects them as already-seen data.
+    g.rev=(g.rev||0)+1;
+    try{localStorage.setItem(STORE_KEY,JSON.stringify(g))}catch(_e){}
+    pushCloudSync();
+  },650);
+}
 function shareRoomWhatsApp(){if(!g.roomId)return alert('Room code inka generate avvaledu mama. Match setup complete cheyyi.');const base=location.origin+location.pathname;const link=base+'?room='+encodeURIComponent(g.roomId);const msg=`SCORE CHUSKO MAMA - Live Match\nRoom Code: ${g.roomId}\nOpen this link and Join Live Match: ${link}`;window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank')}
 
 async function keyValSet(key,value){
