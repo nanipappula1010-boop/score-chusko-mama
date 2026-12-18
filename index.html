@@ -63,6 +63,20 @@ input,textarea,[contenteditable="true"]{
 }
 
 </style>
+
+/* App-style opening intro: shown on every fresh page load */
+#scmIntro{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;background:radial-gradient(ellipse at 50% 30%,#3a2a0b 0%,#15110a 42%,#030303 100%);transition:opacity .45s ease,visibility .45s ease}
+#scmIntro.done{opacity:0;visibility:hidden;pointer-events:none}
+#scmIntro img{height:min(35vh,260px);max-width:70vw;object-fit:contain;filter:drop-shadow(0 0 24px rgba(230,184,75,.35));animation:introPlayer .75s ease both}
+#scmIntro .intro-logo{font-family:'Orbitron',sans-serif;font-weight:900;text-align:center;line-height:1.18;letter-spacing:1px;color:#ffe5a0;text-shadow:0 3px 0 #775016,0 8px 22px #000;animation:introLogo .7s .15s ease both}
+#scmIntro .intro-logo strong{display:block;font-size:clamp(30px,8vw,48px)}
+#scmIntro .intro-logo span{display:block;font-size:clamp(22px,6vw,34px);color:#f3ca69}
+#scmIntro .intro-line{width:110px;height:3px;border-radius:9px;background:linear-gradient(90deg,transparent,#f3ca69,transparent);animation:introLine .8s .3s ease both}
+@keyframes introPlayer{from{opacity:0;transform:translateY(24px) scale(.88)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes introLogo{from{opacity:0;transform:scale(.75);letter-spacing:7px}to{opacity:1;transform:scale(1);letter-spacing:1px}}
+@keyframes introLine{from{width:0;opacity:0}to{width:110px;opacity:1}}
+@media(prefers-reduced-motion:reduce){#scmIntro img,#scmIntro .intro-logo,#scmIntro .intro-line{animation:none}}
+
 </head>
 <style>
 .banner{background:linear-gradient(135deg,#102a2e,#16243b);border:1px solid #264852;border-radius:16px;padding:14px}
@@ -226,6 +240,13 @@ input,select{background:#090908;border-color:#665020;color:#fff4d8}
 
 </style>
 <body>
+
+<div id="scmIntro" aria-label="Score Chusko Mama opening animation">
+  <img src="https://images.icc-cricket.com/image/upload/t_player-headshot-portrait-lg-webp/prd/assets/players/generic/colored/63751.png" alt="Hardik Pandya" onerror="this.style.display='none'">
+  <div class="intro-logo"><strong>SCORE CHUSKO</strong><span>MAMA!</span></div>
+  <div class="intro-line"></div>
+</div>
+
 <div id="wktBlink" class="wkt-blink hide"></div>
 <div id="fourCelem" class="four-pop hide"><div class="four-card"><div class="four-txt">&#128293; FOUR! &#128293;</div><div id="fourBatter" class="four-sub">Crisp Boundary!</div></div></div>
 <div id="sixCelem" class="six-pop hide"><div id="confettiLayer"></div><div id="sixCard" class="six-banner"><div class="six-txt">SIX!</div><div id="sixBatter" class="six-sub">Party Time!</div></div></div>
@@ -902,6 +923,13 @@ function restoreState(){
 buildSlots(1);buildSlots(2);attachSlotListeners(1);attachSlotListeners(2);
 document.getElementById('toTossBtn').addEventListener('click',toToss);
 syncTabs();restoreState();
+// Keep the saved page/match state underneath; only the intro is temporary.
+(function(){
+  const intro=document.getElementById('scmIntro');
+  if(!intro)return;
+  const dismiss=()=>{intro.classList.add('done');setTimeout(()=>intro.remove(),500)};
+  window.setTimeout(dismiss,2600);
+})();
 
 // Disable browser copy/cut/context menus from long-pressing non-editable page content.
 document.addEventListener('contextmenu',function(e){
