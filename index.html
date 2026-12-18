@@ -242,6 +242,7 @@ input,select{background:#090908;border-color:#665020;color:#fff4d8}
 .scm-innings-copy{font-size:13px;color:#c9b98f;margin-bottom:15px}
 .scm-target-label{font-size:10px;font-weight:800;letter-spacing:2px;color:#b8a47a}
 .scm-target-number{margin:2px 0 17px;font-family:'Orbitron','Rajdhani',sans-serif;font-size:46px;line-height:1.15;font-weight:900;color:#f6d783;text-shadow:0 0 20px rgba(230,184,75,.22)}
+.scm-innings-scorecard{display:inline-flex;align-items:center;justify-content:center;gap:7px;margin:0 auto 13px;padding:8px 13px;border:1px solid rgba(230,184,75,.58);border-radius:10px;background:rgba(230,184,75,.07);color:#f3d17e;font-size:11px;font-weight:800;letter-spacing:.35px;cursor:pointer;transition:background .18s ease,border-color .18s ease}.scm-innings-scorecard:active{background:rgba(230,184,75,.18);border-color:#f6d783}
 .scm-innings-continue{width:100%;padding:12px 16px;border:1px solid #ffedb8;border-radius:12px;background:linear-gradient(135deg,#ffe8a6,#c58b27);color:#171006;font-size:14px;font-weight:900;letter-spacing:.4px;cursor:pointer;box-shadow:0 7px 20px rgba(193,135,33,.2)}
 @keyframes scmOverlayIn{from{opacity:0}to{opacity:1}}
 @keyframes scmDialogIn{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
@@ -370,7 +371,16 @@ input,select{background:#090908;border-color:#665020;color:#fff4d8}
     <p class="scm-innings-copy">Great innings! Second innings ki ready avvu.</p>
     <div class="scm-target-label">TARGET</div>
     <div id="scmInningsTarget" class="scm-target-number">0</div>
+    <button type="button" class="scm-innings-scorecard" onclick="openFirstInningsScorecard()">📊 &nbsp;1ST INNINGS SCORECARD</button>
     <button type="button" class="scm-innings-continue" onclick="closeInningsPopup()">CONTINUE TO 2ND INNINGS&nbsp; →</button>
+  </div>
+</div>
+
+<div id="scmFirstInningsCard" class="bg hide" style="z-index:10001">
+  <div class="mod wide-mod">
+    <button type="button" class="x-btn" onclick="closeFirstInningsScorecard()">&times;</button>
+    <h2 style="color:#f3ca69">📊 1st Innings Scorecard</h2>
+    <div id="scmFirstInningsCardContent"></div>
   </div>
 </div>
 <div id="modal" class="bg hide">
@@ -616,6 +626,20 @@ function showInningsPopup(target){
 }
 function closeInningsPopup(){
   document.getElementById('scmInningsPopup').classList.add('hide');
+}
+function openFirstInningsScorecard(){
+  const snap=g.inn1Snap;
+  const content=document.getElementById('scmFirstInningsCardContent');
+  if(!snap){
+    content.innerHTML='<p style="color:var(--mu);font-size:13px;padding:12px 0">1st innings scorecard available kaaledhu.</p>';
+  }else{
+    const stats=matchInningStats(snap);
+    content.innerHTML=`<div class="card" style="margin:10px 0;padding:12px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><strong>${snap.battingTeam||'1st Innings'}</strong><strong style="font-size:20px;color:var(--ac)">${stats.runs}/${stats.wickets}</strong></div><div style="font-size:11px;color:var(--mu);margin-top:6px">Overs: ${stats.overs} · Target: ${g.tgt}</div>${renderSingleInnHtml(snap)}</div>`;
+  }
+  document.getElementById('scmFirstInningsCard').classList.remove('hide');
+}
+function closeFirstInningsScorecard(){
+  document.getElementById('scmFirstInningsCard').classList.add('hide');
 }
 function checkEnd(){
   const maxB=g.mOv*6,maxW=players(g.bat).length-1;
