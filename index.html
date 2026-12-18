@@ -276,6 +276,12 @@ input,select{background:#090908;border-color:#665020;color:#fff4d8}
     </div>
     <p class="home-tagline">YOUR MATCH. <b>YOUR SCORE.</b> YOUR GAME.</p>
     <button type="button" id="letsStartBtn" class="lets-start-btn" onclick="enterFromHome()">LET'S START <span>➜</span></button>
+    <div class="card" style="margin:14px auto 0;max-width:420px;padding:12px;background:rgba(8,18,32,.88);border:1px solid rgba(56,189,248,.3)">
+      <div style="font-weight:800;font-size:13px;margin-bottom:7px">JOIN FRIEND'S LIVE MATCH</div>
+      <input id="joinCodeInput" type="text" placeholder="Enter Room Code" autocomplete="off" style="margin-bottom:7px;text-transform:uppercase">
+      <button type="button" class="btn green" onclick="requestLiveJoin()">Join Live Match</button>
+      <div id="searchStatus" style="font-size:11px;margin-top:7px;color:#bae6fd"></div>
+    </div>
     <div class="home-foot">BUILT FOR EVERY BOUNDARY <span>✦</span> MADE FOR CRICKET LOVERS</div>
   </section>
   <section id="pSetup" class="card hide">
@@ -318,7 +324,7 @@ input,select{background:#090908;border-color:#665020;color:#fff4d8}
     <button type="button" class="btn green" onclick="startGame()">Match Start Cheyyi</button>
   </section>
   <section id="pLive" class="hide" style="display:flex;flex-direction:column;gap:10px">
-    <div class="sync-bar"><span id="roomCodeLbl">Room: -</span><span id="accessLbl">Scorer Access: Active</span></div>
+    <div class="sync-bar" style="gap:8px;flex-wrap:wrap"><span id="roomCodeLbl">Room: -</span><span id="accessLbl">Scorer Access: Active</span><button type="button" class="btn sec" style="width:auto;padding:6px 9px;font-size:11px" onclick="shareRoomWhatsApp()">WhatsApp Share</button></div>
     <div class="banner">
       <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--mu)"><span style="color:var(--ac);font-weight:800">LIVE - <span id="innLbl">1st Innings</span></span><span id="tossBadge"></span></div>
       <div class="sc-row"><strong id="batLbl" style="font-size:18px">Team</strong><div><span id="scLbl" class="big">0/0</span> <span id="ovLbl" style="font-size:13px;color:var(--mu)">(0.0/6)</span></div></div>
@@ -715,7 +721,10 @@ function writeReqBus(obj){try{localStorage.setItem(REQ_BUS_KEY,JSON.stringify(ob
 function encodeRoomData(obj){return btoa(unescape(encodeURIComponent(JSON.stringify(obj)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 function decodeRoomData(value){try{const b64=String(value||'').replace(/-/g,'+').replace(/_/g,'/');const padded=b64+'='.repeat((4-b64.length%4)%4);return JSON.parse(decodeURIComponent(escape(atob(padded))))}catch(_e){return null}}
 const remoteReadCache=new Map();
-let lastKVError='No response details';
+let lastKVError='No response details',cloudPushTimer=null;
+function scheduleCloudSync(){if(!g.roomId||!g.canScore)return;if(cloudPushTimer)clearTimeout(cloudPushTimer);cloudPushTimer=setTimeout(()=>{cloudPushTimer=null;pushCloudSync()},650)}
+function shareRoomWhatsApp(){if(!g.roomId)return alert('Room code inka generate avvaledu mama. Match setup complete cheyyi.');const base=location.origin+location.pathname;const link=base+'?room='+encodeURIComponent(g.roomId);const msg=`SCORE CHUSKO MAMA - Live Match\nRoom Code: ${g.roomId}\nOpen this link and Join Live Match: ${link}`;window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank')}
+
 async function keyValSet(key,value){
   lastKVError='No response details';
   for(let attempt=0;attempt<3;attempt++){
@@ -780,9 +789,10 @@ function showPermissionPop(reqObj){
 function applyIncomingState(data){
   if(!data||!data.state||data.from===devId)return;
   if((data.state.rev||0)>(g.rev||0)){
-    const keepScore=g.canScore;
+    const keepScore=g.canScore,keepHist=g.hist;
     Object.assign(g,data.state);
     g.canScore=keepScore;
+    if(!Array.isArray(data.state.hist)||!data.state.hist.length)g.hist=keepHist;
     try{localStorage.setItem(STORE_KEY,JSON.stringify(g))}catch(_e){}
     if(g.page==='pLive'||g.page==='pRes')render();
     goPage(g.page||'pLive',{save:false});
@@ -794,14 +804,14 @@ function persistState(){
   try{localStorage.setItem(STORE_KEY,JSON.stringify(g))}catch(_e){}
   if(g.page==='pLive'||g.page==='pRes'||g.page==='pOpeners'||g.page==='pToss'){
     upsertLiveSnapshot();
-    pushCloudSync();
+    scheduleCloudSync();
   }
 }
 
 async function pushCloudSync(){
-  if(!g.roomId)return;
+  if(!g.roomId||!g.canScore)return;
   const c=cleanCode(g.roomId);
-  const payload={rev:g.rev,from:devId,state:g};
+  const remoteState={...g,hist:[]};const payload={rev:g.rev,from:devId,state:remoteState};
   if(bc)bc.postMessage({type:'STATE_SYNC',roomId:c,payload});
   await writeRemoteJson(stateKeyUrl(c),payload);
 }
@@ -906,7 +916,7 @@ window.addEventListener('storage',ev=>{
     if(req&&req.status==='pending'&&g.canScore)showPermissionPop(req);
   }
 });
-setInterval(()=>{if(g.roomId)pullCloudSync()},1800);
+setInterval(()=>{if(g.roomId)pullCloudSync()},3500);
 
 function render(){
   document.getElementById('roomCodeLbl').textContent=`Room: ${g.roomId||'-'}`;document.getElementById('accessLbl').textContent=g.canScore?'Scorer Access: Active':'View Only (Locked)';
@@ -930,7 +940,7 @@ function render(){
   document.getElementById('fullBowlBody').innerHTML=bowledList.length?bowledList.map(p=>{const bw=g.wStat[p],bEco=bw.b?((bw.r/bw.b)*6).toFixed(2):'0.00',injTxt=g.inj.includes(p)?' (Injured)':'';return `<tr><td><strong>${tagC(p,g.bowl)}${injTxt}</strong></td><td class="r">${ovFmt(bw.b)}</td><td class="r">${bw.r}</td><td class="r"><strong>${bw.w}</strong></td><td class="r">${bEco}</td></tr>`}).join(''):`<tr><td colspan="5" style="color:var(--mu);font-size:12px">Inka bowling start avvaledhu</td></tr>`;
   if(g.page==='pLive'||g.page==='pRes'||g.page==='pOpeners'||g.page==='pToss')upsertLiveSnapshot();
   try{localStorage.setItem(STORE_KEY,JSON.stringify(g))}catch(_e){}
-  pushCloudSync();
+  scheduleCloudSync();
 }
 function resetAll(){
   if(hasActiveProgress()&&!g.savedMatch)upsertLiveSnapshot();
@@ -973,6 +983,7 @@ function restoreState(){
 buildSlots(1);buildSlots(2);attachSlotListeners(1);attachSlotListeners(2);
 document.getElementById('toTossBtn').addEventListener('click',toToss);
 syncTabs();restoreState();
+try{const sharedRoom=new URLSearchParams(location.search).get('room');if(sharedRoom){document.getElementById('joinCodeInput').value=cleanCode(sharedRoom);document.getElementById('searchStatus').textContent='Room code ready. Tap Join Live Match.'}}catch(_e){}
 
 // Disable browser copy/cut/context menus from long-pressing non-editable page content.
 document.addEventListener('contextmenu',function(e){
