@@ -849,7 +849,10 @@ async function requestLiveJoin(){
   const code=cleanCode(document.getElementById('joinCodeInput').value);
   if(!code)return alert('Room code rayi mama!');
   if(joinerPollTimer){clearInterval(joinerPollTimer);joinerPollTimer=null}
-  g.roomId=code;g.canScore=false;lastHandledReqKey='';
+  g.roomId=code;g.canScore=false;g.rev=-1;lastHandledReqKey='';
+  // A joining phone may have a larger revision from its own old/local match.
+  // Start this room below the host revision so the first host snapshot is accepted.
+  try{localStorage.setItem(STORE_KEY,JSON.stringify(g))}catch(_e){}
   const stEl=document.getElementById('searchStatus');
   stEl.textContent=`Join request sent for ${code}... Host phone lo Accept nokkamani cheppu.`;
   const reqObj={id:Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,6),from:devId,status:'pending'};
